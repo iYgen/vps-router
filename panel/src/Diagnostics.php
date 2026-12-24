@@ -315,6 +315,10 @@ class Diagnostics
         $nodes = [];
         foreach ($result as $nodeName => $entries) {
             $entry = $entries[0] ?? null;
+            // null означает, что узел ещё не ответил. Не считаем его отказом.
+            if (!is_array($entry)) {
+                continue;
+            }
             $country = $nodeMeta[$nodeName][1] ?? '';
             if ($entry && empty($entry['error'])) {
                 $nodes[] = ['node' => $nodeName, 'country' => $country, 'ok' => true, 'note' => I18n::t('diag.node_ms', round(($entry['time'] ?? 0) * 1000))];
@@ -323,7 +327,9 @@ class Diagnostics
             }
         }
 
-        return ['available' => true, 'nodes' => $nodes, 'error' => null];
+        return $nodes
+            ? ['available' => true, 'nodes' => $nodes, 'error' => null]
+            : ['available' => false, 'nodes' => [], 'error' => I18n::t('diag.ext_noresult')];
     }
 
     private static function httpGetJson(string $url): ?array

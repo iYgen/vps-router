@@ -67,12 +67,13 @@ class SecurityAuditTest extends TestCase
         $this->assertSame([], SecurityAudit::affectingAdvisories(self::advisories(), '8.2.35'));
     }
 
-    public function testAffectingAdvisoriesFlagsEolBranchWithoutFix(): void
+    public function testAdvisoriesForOtherBranchesDoNotFlagCurrentVersion(): void
     {
-        $v = SecurityAudit::affectingAdvisories(self::advisories(), '7.1.33');
-        $ids = array_column($v, 'id');
-        $this->assertSame(['GHSA-crit', 'GHSA-old'], $ids);
-        $this->assertNull($v[0]['fixed']);
+        $this->assertSame([], SecurityAudit::affectingAdvisories(self::advisories(), '7.1.33'));
+        $this->assertSame([], SecurityAudit::affectingAdvisories([[
+            'ghsa_id' => 'GHSA-85', 'severity' => 'critical',
+            'vulnerabilities' => [['patched_versions' => '8.5.13', 'vulnerable_version_range' => '< 8.5.13']],
+        ]], '8.4.29'));
     }
 
     public function testScanPhpUpstreamStoresLatestAndVulns(): void

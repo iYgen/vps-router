@@ -166,7 +166,13 @@ class SecurityAudit
             'eol' => $eol,
             'latest' => $latest,
             'outdated' => $latest !== null && version_compare(PHP_VERSION, $latest, '<'),
-            'vulns' => is_array($up['vulns'] ?? null) ? $up['vulns'] : [],
+            // Старый кэш мог содержать исправления другой ветки.
+            'vulns' => array_values(array_filter(
+                is_array($up['vulns'] ?? null) ? $up['vulns'] : [],
+                fn($v) => is_string($v['fixed'] ?? null)
+                    && str_starts_with($v['fixed'], $branch . '.')
+                    && version_compare(PHP_VERSION, $v['fixed'], '<')
+            )),
             'checked_at' => $up['checked_at'] ?? null,
             'error' => $up['error'] ?? null,
         ];
@@ -210,10 +216,8 @@ class SecurityAudit
     }
 
     /**
-     * Отбирает advisories, которые затрагивают $version. Для ветки, у которой
-     * есть исправленная версия, — уязвима, если текущая ниже её. Для ветки без
-     * исправления (снята с поддержки) — уязвима, если она старше всех веток с
-     * исправлением: патча для неё не будет.
+     * Сравнивает версию только с исправлениями её ветки. Поддержка старых
+     * веток проверяется отдельно через PHP_EOL.
      *
      * @return array<int,array{id:string,cve:string,severity:string,summary:string,fixed:?string}>
      */
@@ -227,7 +231,7 @@ class SecurityAudit
             }
             $fixes = [];
             foreach ((array) ($a['vulnerabilities'] ?? []) as $v) {
-                $src = ($v['patched_versions'] ?? '') ?: ($v['vulnerable_version_range'] ?? '');
+                $src = $v['patched_versions'] ?? '';
                 if (preg_match_all('/\d+\.\d+\.\d+/', (string) $src, $m)) {
                     array_push($fixes, ...$m[0]);
                 }
@@ -245,8 +249,7 @@ class SecurityAudit
                 }
             }
             if ($fixed === null) {
-                usort($fixes, 'version_compare');
-                $affected = version_compare($version, $fixes[0], '<');
+                continue;
             }
             if (!$affected) {
                 continue;
