@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_servers_b3e94f8f65">（面板）</string>
+ <string name="cat_servers_503b980607">AmneziaWG 服务器 · UDP %1$s · 客户端：%1$s</string>
+ <string name="cat_servers_8e4848b3cc">无角色</string>
+ <string name="cat_servers_e866622caf">添加服务器</string>
+ <string name="cat_servers_3e79e5a99e">点击“添加服务器”，输入 VPS 的 IP 和 root 密码 — 向导会检查访问权限并提供可安装的服务。</string>
+ <string name="cat_servers_8a83e79349">未连接</string>
+ <string name="cat_servers_be7f94e32f">没有服务器</string>
+ <string name="cat_servers_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_servers_e8ff3a1f3a">VPS Router 面板和自有 VPS。应用可通过 SSH 直接管理，即使面板不可用也能使用。</string>
+ <string name="cat_servers_e8803bf826">检查于 %1$s</string>
+ <string name="cat_servers_3238d3a4de">面板中继</string>
+ <string name="cat_servers_9fb33aa2d1">中继 → %1$s（%1$s）</string>
+ <string name="cat_servers_556626e273">自有服务器</string>
+ <string name="cat_servers_9d243943e6">通过 SSH 管理自有 VPS（向导）</string>
+ <string name="cat_servers_0b28d3207a">服务器</string>
+ <string name="cat_servers_97ba26a51c">面板中的服务器</string>
+ <string name="cat_servers_2d42c52337">使用地址或二维码登录</string>
+ <string name="cat_servers_4982526b47">未检查</string>
+ <string name="cat_servers_18a921b91e">不可用</string>
+ <string name="cat_servers_0976e83aa1">不可用 — 显示缓存数据（%1$s）</string>
+ <string name="cat_servers_46c9380413">需要 2FA 验证码</string>
+ <string name="cat_servers_d4e2d81d0f">在线</string>
+ <string name="cat_servers_f56ad78aaf">在线 · 设备 %1$s，服务器 %1$s</string>
+ <string name="cat_servers_b394e855b3">连接中…</string>
+</resources>

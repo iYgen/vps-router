@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_panel_relay_031c246782">，已导入隧道：$imported</string>
+ <string name="cat_panel_relay_0e7b42f604">IP 或域名</string>
+ <string name="cat_panel_relay_2c30a4e36b">SSH 端口</string>
+ <string name="cat_panel_relay_2af47fa5e0">面板中没有路由器 — 请在“服务器”标签页刷新列表。</string>
+ <string name="cat_panel_relay_176e44dd22">正在执行…</string>
+ <string name="cat_panel_relay_ef05d57959">完成</string>
+ <string name="cat_panel_relay_ce8d754cd6">完成：中继已配置</string>
+ <string name="cat_panel_relay_b847c69f59">转发目标（路由器）</string>
+ <string name="cat_panel_relay_0918b4ba92">名称</string>
+ <string name="cat_panel_relay_d22cf64631">请记得在中继云服务的外部防火墙中开放转发端口。</string>
+ <string name="cat_panel_relay_d67a3d2443">面板未连接</string>
+ <string name="cat_panel_relay_761b074a58">SSH 密码</string>
+ <string name="cat_panel_relay_3983055369">密码仅发送给面板一次：面板会创建自己的 SSH 密钥，之后使用密钥连接。密码不会被保存。</string>
+ <string name="cat_panel_relay_0d63f4c0ce">转发未配置 — 请查看日志</string>
+ <string name="cat_panel_relay_2a5c42af7c">用户</string>
+ <string name="cat_panel_relay_3238d3a4de">通过面板配置中继</string>
+ <string name="cat_panel_relay_c5354833f2">创建并配置</string>
+ <string name="cat_panel_relay_71d6cb294c">中继节点（具有公网 IP 的 VPS）</string>
+ <string name="cat_panel_relay_95f3d6c296">→ 正在配置转发（relay-forward.sh），可能需要一分钟…</string>
+ <string name="cat_panel_relay_8a7e4cb5a1">→ 面板正在使用密码登录并安装自己的 SSH 密钥</string>
+ <string name="cat_panel_relay_99de55291c">→ 正在创建中继到路由器的连接</string>
+ <string name="cat_panel_relay_0cef901f06">→ 正在面板中创建节点“$name”</string>
+</resources>

@@ -91,12 +91,12 @@ fun RoutesScreen(nav: NavController) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Spacer(Modifier.height(12.dp))
-            Text("Маршруты", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Muted("Какие приложения этого телефона идут через VPN. Действует для любого сервера; включённый VPN переподключится сам.")
+            Text(localizedUiText("Маршруты"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Muted(localizedUiText("Какие приложения этого телефона идут через VPN. Действует для любого сервера; включённый VPN переподключится сам."))
         }
         item {
             SectionCard {
-                Text("Через VPN идут", fontWeight = FontWeight.SemiBold)
+                Text(localizedUiText("Через VPN идут"), fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(4.dp))
                 listOf(
                     Triple(RouteMode.ALL, "Все приложения", "Самый простой и надёжный вариант"),
@@ -105,7 +105,7 @@ fun RoutesScreen(nav: NavController) {
                 ).forEach { (mode, label, hint) ->
                     Row(Modifier.fillMaxWidth().clickable { scope.launch { applySettings { it.copy(routeMode = mode) } } }, verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(s.routeMode == mode, { scope.launch { applySettings { it.copy(routeMode = mode) } } })
-                        Column { Text(label); Muted(hint) }
+                        Column { Text(localizedUiText(label)); Muted(localizedUiText(hint)) }
                     }
                 }
                 val list = when (s.routeMode) { RouteMode.EXCLUDE_APPS -> s.apps; RouteMode.ONLY_APPS -> s.viaApps; else -> null }
@@ -117,7 +117,7 @@ fun RoutesScreen(nav: NavController) {
                             else -> "Напрямую: ${list.size} прил."
                         })
                     }
-                    if (list.isEmpty()) Muted("Пока ничего не выбрано — через VPN идут все приложения.", Modifier.padding(start = 12.dp, top = 4.dp))
+                    if (list.isEmpty()) Muted(localizedUiText("Пока ничего не выбрано — через VPN идут все приложения."), Modifier.padding(start = 12.dp, top = 4.dp))
                 }
             }
         }
@@ -126,8 +126,8 @@ fun RoutesScreen(nav: NavController) {
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Домашняя сеть напрямую", fontWeight = FontWeight.SemiBold)
-                        Muted("Роутер, принтер, NAS (192.168.x.x, 10.x.x.x) доступны при включённом VPN")
+                        Text(localizedUiText("Домашняя сеть напрямую"), fontWeight = FontWeight.SemiBold)
+                        Muted(localizedUiText("Роутер, принтер, NAS (192.168.x.x, 10.x.x.x) доступны при включённом VPN"))
                     }
                     Switch(s.bypassLan, { v -> scope.launch { applySettings { it.copy(bypassLan = v) } } }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
@@ -138,35 +138,35 @@ fun RoutesScreen(nav: NavController) {
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Российские сайты мимо VPN", fontWeight = FontWeight.SemiBold)
-                        Muted("Сайты .ru/.su/.рф, российские адреса и сервисы проверки IP открываются напрямую с телефона: адрес VPN-сервера им не виден, а приложения видят ваш обычный IP. Работает с соединениями sing-box.")
+                        Text(localizedUiText("Российские сайты мимо VPN"), fontWeight = FontWeight.SemiBold)
+                        Muted(localizedUiText("Сайты .ru/.su/.рф, российские адреса и сервисы проверки IP открываются напрямую с телефона: адрес VPN-сервера им не виден, а приложения видят ваш обычный IP. Работает с соединениями sing-box."))
                     }
                     Switch(s.ruDirect, { v -> scope.launch { applySettings { it.copy(ruDirect = v) } } }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
                 if (s.ruDirect) TextButton(onClick = { editExcept = true }) {
-                    Text(if (s.ruDirectExcept.isEmpty()) "Исключения: всё равно через VPN" else "Через VPN всё равно: ${s.ruDirectExcept.size}")
+                    Text(if (s.ruDirectExcept.isEmpty()) localizedUiText("Исключения: всё равно через VPN") else localizedUiTextFormat("Через VPN всё равно: \${s.ruDirectExcept.size}", s.ruDirectExcept.size))
                 }
             }
         }
 
         item {
             SectionCard {
-                Text("Только РФ для приложений", fontWeight = FontWeight.SemiBold)
-                Muted("Российские приложения (Ozon, банки, МЭШ…) никогда не ходят через VPN-сервер; зарубежные адреса — наблюдать или блокировать. Журнал: куда ходит каждое приложение.")
+                Text(localizedUiText("Только РФ для приложений"), fontWeight = FontWeight.SemiBold)
+                Muted(localizedUiText("Российские приложения (Ozon, банки, МЭШ…) никогда не ходят через VPN-сервер; зарубежные адреса — наблюдать или блокировать. Журнал: куда ходит каждое приложение."))
                 Spacer(Modifier.height(6.dp))
                 OutlinedButton(onClick = { nav.navigate("rfonly") }) {
-                    Text(if (s.rfOnlyApps.isEmpty()) "Настроить" else "Приложений: ${s.rfOnlyApps.size} · " + if (s.rfOnlyBlock) "запрет" else "наблюдение")
+                    Text(if (s.rfOnlyApps.isEmpty()) localizedUiText("Настроить") else localizedUiTextFormat("Приложений: \${s.rfOnlyApps.size} · ", s.rfOnlyApps.size) + if (s.rfOnlyBlock) localizedUiText("запрет") else localizedUiText("наблюдение"))
                 }
             }
         }
 
         item {
             SectionCard {
-                Text("Скрыть VPN от приложений", fontWeight = FontWeight.SemiBold)
-                Muted("МЭШ, банки, Госуслуги проверяют, включён ли VPN. Отмеченные приложения всегда идут напрямую и VPN не замечают — при любом режиме выше.")
+                Text(localizedUiText("Скрыть VPN от приложений"), fontWeight = FontWeight.SemiBold)
+                Muted(localizedUiText("МЭШ, банки, Госуслуги проверяют, включён ли VPN. Отмеченные приложения всегда идут напрямую и VPN не замечают — при любом режиме выше."))
                 Spacer(Modifier.height(6.dp))
                 OutlinedButton(onClick = { nav.navigate("apps/hidden") }) {
-                    Text(if (s.hiddenApps.isEmpty()) "Выбрать приложения" else "Скрыто от: ${s.hiddenApps.size} прил.")
+                    Text(if (s.hiddenApps.isEmpty()) localizedUiText("Выбрать приложения") else localizedUiTextFormat("Скрыто от: \${s.hiddenApps.size} прил.", s.hiddenApps.size))
                 }
             }
         }
@@ -175,34 +175,34 @@ fun RoutesScreen(nav: NavController) {
         if (data.panel != null) item {
             val cur = app.tunnels.status.value.activeId ?: data.lastTunnelId
             if (data.tunnels.firstOrNull { it.id == cur }?.source.let { it != null && it != "panel" }) {
-                Muted("Выбранный сейчас сервер — не VPS Router: маршруты ниже действуют только при подключении через VPS Router.", Modifier.padding(bottom = 6.dp))
+                Muted(localizedUiText("Выбранный сейчас сервер — не VPS Router: маршруты ниже действуют только при подключении через VPS Router."), Modifier.padding(bottom = 6.dp))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Маршруты VPS Router", fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                Text(localizedUiText("Маршруты VPS Router"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.weight(1f))
                 when (panelState) {
-                    PanelState.ONLINE -> StatusPill("панель онлайн", Pal.ok)
+                    PanelState.ONLINE -> StatusPill(localizedUiText("панель онлайн"), Pal.ok)
                     PanelState.NOT_CONFIGURED -> {}
-                    else -> StatusPill("только просмотр", Pal.warn)
+                    else -> StatusPill(localizedUiText("только просмотр"), Pal.warn)
                 }
             }
             when {
-                !online -> Muted("Панель недоступна — показаны сохранённые маршруты (${ago(data.panelCache.fetchedAt)}). Изменения станут доступны, когда панель ответит.")
+                !online -> Muted(localizedUiTextFormat("Панель недоступна — показаны сохранённые маршруты (\${ago(data.panelCache.fetchedAt)}). Изменения станут доступны, когда панель ответит.", ago(data.panelCache.fetchedAt)))
             }
             busy?.let { Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted(it) } }
         }
         if (data.panel != null) {
-            if (data.panelCache.routes.isEmpty()) item { Muted(if (online) "В панели нет групп маршрутов." else "Маршруты ещё не загружались.") }
+            if (data.panelCache.routes.isEmpty()) item { Muted(if (online) localizedUiText("В панели нет групп маршрутов.") else localizedUiText("Маршруты ещё не загружались.")) }
             else {
                 item {
-                    Field(query, { query = it }, "Поиск: группа или домен")
+                    Field(query, { query = it }, localizedUiText("Поиск: группа или домен"))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(enabled = online && busy == null, onClick = { act("Обновление…") { app.panel.refresh() } }) { Text("Обновить") }
-                        OutlinedButton(enabled = online && busy == null, onClick = { act("Применение на сервере…") { ctx.toast(app.panel.client!!.apply()) } }) { Text("Применить") }
+                        OutlinedButton(enabled = online && busy == null, onClick = { act("Обновление…") { app.panel.refresh() } }) { Text(localizedUiText("Обновить")) }
+                        OutlinedButton(enabled = online && busy == null, onClick = { act("Применение на сервере…") { ctx.toast(app.panel.client!!.apply()) } }) { Text(localizedUiText("Применить")) }
                     }
                 }
                 val q = query.trim().lowercase()
                 val list = data.panelCache.routes.filter { r -> q.isEmpty() || r.name.lowercase().contains(q) || r.rules.any { it.lowercase().contains(q) } }
-                if (list.isEmpty()) item { Muted("Ничего не найдено") }
+                if (list.isEmpty()) item { Muted(localizedUiText("Ничего не найдено")) }
                 items(list, key = { it.id }) { r ->
                     val open = r.id in expanded || (q.isNotEmpty() && r.rules.any { it.lowercase().contains(q) })
                     SectionCard {
@@ -218,14 +218,14 @@ fun RoutesScreen(nav: NavController) {
                         }
                         if (open) {
                             r.rules.take(60).forEach { Text(it.substringAfter(':'), fontSize = 13.sp, color = Pal.text.copy(alpha = .85f)) }
-                            if (r.rules.size > 60) Muted("… ещё ${r.rules.size - 60}")
-                            TextButton(enabled = online, onClick = { addDomainTo = r }) { Text("+ Добавить домен") }
+                            if (r.rules.size > 60) Muted(localizedUiTextFormat("… ещё \${r.rules.size - 60}", r.rules.size - 60))
+                            TextButton(enabled = online, onClick = { addDomainTo = r }) { Text(localizedUiText("+ Добавить домен")) }
                         }
                     }
                 }
             }
             item {
-                Muted("Маршрутизация по доменам работает через DNS: если приложение ходит по IP напрямую или использует свой DoH, правило может не сработать.")
+                Muted(localizedUiText("Маршрутизация по доменам работает через DNS: если приложение ходит по IP напрямую или использует свой DoH, правило может не сработать."))
                 Spacer(Modifier.height(24.dp))
             }
         }
@@ -235,11 +235,11 @@ fun RoutesScreen(nav: NavController) {
         var text by remember { mutableStateOf(s.ruDirectExcept.joinToString("\n")) }
         AlertDialog(
             onDismissRequest = { editExcept = false },
-            title = { Text("Через VPN всё равно") },
+            title = { Text(localizedUiText("Через VPN всё равно")) },
             text = {
                 Column {
-                    Field(text, { text = it }, "Домены, по одному в строке", singleLine = false, minLines = 4, placeholder = "example.ru")
-                    Muted("Российские сайты, которые заблокированы у провайдера или должны видеть адрес сервера. Поддомены включаются.")
+                    Field(text, { text = it }, localizedUiText("Домены, по одному в строке"), singleLine = false, minLines = 4, placeholder = "example.ru")
+                    Muted(localizedUiText("Российские сайты, которые заблокированы у провайдера или должны видеть адрес сервера. Поддомены включаются."))
                 }
             },
             confirmButton = {
@@ -248,9 +248,9 @@ fun RoutesScreen(nav: NavController) {
                         .filter { Regex("""^([a-z0-9-]+\.)+[a-z0-9-]{2,}$""").matches(it) }.distinct()
                     editExcept = false
                     scope.launch { applySettings { it.copy(ruDirectExcept = list) } }
-                }) { Text("Сохранить") }
+                }) { Text(localizedUiText("Сохранить")) }
             },
-            dismissButton = { TextButton(onClick = { editExcept = false }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { editExcept = false }) { Text(localizedUiText("Отмена")) } },
         )
     }
 
@@ -259,15 +259,15 @@ fun RoutesScreen(nav: NavController) {
         val valid = Regex("""^([a-z0-9-]+\.)+[a-z]{2,}$""").matches(domain.trim().lowercase())
         AlertDialog(
             onDismissRequest = { addDomainTo = null },
-            title = { Text("Домен в «${r.name}»") },
-            text = { Column { Field(domain, { domain = it }, "Домен", placeholder = "example.com"); Muted("Поддомены тоже попадут в группу. После добавления нажмите «Применить».") } },
+            title = { Text(localizedUiTextFormat("Домен в «\${r.name}»", r.name)) },
+            text = { Column { Field(domain, { domain = it }, localizedUiText("Домен"), placeholder = "example.com"); Muted(localizedUiText("Поддомены тоже попадут в группу. После добавления нажмите «Применить».")) } },
             confirmButton = {
                 TextButton(enabled = valid, onClick = {
                     addDomainTo = null
-                    act("Добавление ${domain.trim()}…") { app.panel.client!!.addDomain(r.id, domain); app.panel.refresh(); ctx.toast("Добавлено. Нажмите «Применить», чтобы сервер начал использовать правило.") }
-                }) { Text("Добавить") }
+                    act("Добавление ${domain.trim()}…") { app.panel.client!!.addDomain(r.id, domain); app.panel.refresh(); ctx.toast(localizedUiText(ctx, "Добавлено. Нажмите «Применить», чтобы сервер начал использовать правило.")) }
+                }) { Text(localizedUiText("Добавить")) }
             },
-            dismissButton = { TextButton(onClick = { addDomainTo = null }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { addDomainTo = null }) { Text(localizedUiText("Отмена")) } },
         )
     }
 }
@@ -313,9 +313,9 @@ fun AppPickerScreen(nav: NavController, hidden: Boolean = false, rfOnly: Boolean
                     }
                 }
                 nav.popBackStack()
-            }) { Text("Готово (${selected.size})") }
+            }) { Text(localizedUiTextFormat("Готово (\${selected.size})", selected.size)) }
         }
-        Field(query, { query = it }, "Поиск приложения", modifier = Modifier.padding(horizontal = 16.dp))
+        Field(query, { query = it }, localizedUiText("Поиск приложения"), modifier = Modifier.padding(horizontal = 16.dp))
         val list = apps
         if (list == null) Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         else {
@@ -324,10 +324,10 @@ fun AppPickerScreen(nav: NavController, hidden: Boolean = false, rfOnly: Boolean
             val shown = list.filter { q.isEmpty() || it.label.lowercase().contains(q) || it.pkg.contains(q) }
                 .sortedWith(compareByDescending<AppInfo> { it.pkg in selected }.thenByDescending { it.pkg in suggested })
             if ((hidden || rfOnly) && suggested.any { it !in selected }) TextButton(onClick = { selected = selected + suggested }, modifier = Modifier.padding(horizontal = 8.dp)) {
-                Text("Отметить российские приложения (${suggested.count { it !in selected }})")
+                Text(localizedUiTextFormat("Отметить российские приложения (\${suggested.count { it !in selected }})", suggested.count { it !in selected }))
             }
             LazyColumn(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
-                if (shown.isEmpty()) item { Muted("Ничего не найдено", Modifier.padding(16.dp)) }
+                if (shown.isEmpty()) item { Muted(localizedUiText("Ничего не найдено"), Modifier.padding(16.dp)) }
                 items(shown, key = { it.pkg }) { a ->
                     val on = a.pkg in selected
                     Row(
@@ -339,7 +339,7 @@ fun AppPickerScreen(nav: NavController, hidden: Boolean = false, rfOnly: Boolean
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(a.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(if (a.pkg in suggested) "${a.pkg} · " + (if (rfOnly) "российское приложение" else "обычно проверяет VPN") else a.pkg, fontSize = 11.sp, color = if (a.pkg in suggested) Pal.warn else Pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(if (a.pkg in suggested) "${a.pkg} · " + (if (rfOnly) localizedUiText("российское приложение") else localizedUiText("обычно проверяет VPN")) else a.pkg, fontSize = 11.sp, color = if (a.pkg in suggested) Pal.warn else Pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Checkbox(on, { selected = if (on) selected - a.pkg else selected + a.pkg })
                     }

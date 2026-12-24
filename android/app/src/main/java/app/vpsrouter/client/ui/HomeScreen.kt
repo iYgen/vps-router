@@ -60,6 +60,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -118,8 +119,8 @@ fun HomeScreen(nav: NavController) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
         if (current == null) {
             Spacer(Modifier.height(24.dp))
-            Text("Нет подключений", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Muted("Добавьте сервер — после этого здесь появится кнопка подключения.")
+            Text(stringResource(R.string.home_no_connections), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Muted(localizedUiText("Добавьте сервер — после этого здесь появится кнопка подключения."))
             Spacer(Modifier.height(16.dp))
             StartChoices(nav)
             return@Column
@@ -139,17 +140,17 @@ fun HomeScreen(nav: NavController) {
                     .clip(CircleShape).background(color.copy(alpha = .14f)).border(3.dp, color, CircleShape)
                     .clickable(enabled = !st.busy) { toggle(current) },
                 contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Filled.PowerSettingsNew, if (up) "Отключить" else "Подключить", tint = color, modifier = Modifier.size(60.dp)) }
+            ) { Icon(Icons.Filled.PowerSettingsNew, stringResource(if (up) R.string.home_disconnect else R.string.home_connect), tint = color, modifier = Modifier.size(60.dp)) }
         }
         Spacer(Modifier.height(16.dp))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                when { up -> "Подключено"; connecting -> "Подключение…"; else -> "Отключено" },
+                stringResource(when { up -> R.string.home_connected; connecting -> R.string.home_connecting; else -> R.string.home_disconnected }),
                 fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = if (up) Pal.ok else Pal.text,
             )
             if (up) {
                 Text(duration(now - st.connectedAt), fontSize = 15.sp, color = Pal.muted)
-                if (st.lastHandshake == 0L) Muted("Ждём ответа сервера…", Modifier.padding(top = 2.dp))
+                if (st.lastHandshake == 0L) Muted(stringResource(R.string.home_waiting_server), Modifier.padding(top = 2.dp))
             }
             val curGroup = groups.firstOrNull { g -> g.items.any { it.id == current.id } }
             Text(
@@ -157,22 +158,22 @@ fun HomeScreen(nav: NavController) {
                 fontSize = 13.sp, color = Pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp),
             )
             st.error?.let { Text(it, color = Pal.danger, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp)) }
-            st.note?.let { Text("Автовыбор: " + it, color = Pal.accent2, fontSize = 13.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 6.dp)) }
+            st.note?.let { Text(localizedUiText("Автовыбор: ") + it, color = Pal.accent2, fontSize = 13.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 6.dp)) }
         }
 
         if (up) {
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SpeedTile("Приём", "${formatBytes(st.rxRate)}/с", "всего ${formatBytes(st.rx)}", Pal.ok, Modifier.weight(1f))
-                SpeedTile("Передача", "${formatBytes(st.txRate)}/с", "всего ${formatBytes(st.tx)}", Pal.accent2, Modifier.weight(1f))
+                SpeedTile(stringResource(R.string.home_download), "${formatBytes(st.rxRate)}/с", stringResource(R.string.cat_645d4056ce83, formatBytes(st.rx)), Pal.ok, Modifier.weight(1f))
+                SpeedTile(stringResource(R.string.home_upload), "${formatBytes(st.txRate)}/с", stringResource(R.string.cat_7445b5c36416, formatBytes(st.tx)), Pal.accent2, Modifier.weight(1f))
             }
         }
 
         // --- Список серверов: нажали на сервер — выбираете тип соединения.
         Spacer(Modifier.height(20.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Серверы", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            IconButton(onClick = { nav.navigate("add") }) { Icon(Icons.Filled.AddCircleOutline, "Добавить сервер", tint = Pal.accent) }
+            Text(localizedUiText("Серверы"), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            IconButton(onClick = { nav.navigate("add") }) { Icon(Icons.Filled.AddCircleOutline, stringResource(R.string.home_add_server), tint = Pal.accent) }
         }
         groups.forEach { g ->
             val def = groupDefault(g, data)
@@ -184,8 +185,8 @@ fun HomeScreen(nav: NavController) {
                 selected = isCur, active = up && isCur,
                 onClick = { if (many) sheet = g.key else choose(g, def) },
                 trailing = {
-                    if (many) Icon(Icons.Filled.ChevronRight, "Типы соединения", tint = Pal.muted, modifier = Modifier.padding(end = 8.dp))
-                    else IconButton(onClick = { nav.navigate("tunnel/${def.id}") }) { Icon(Icons.Filled.Info, "Подробнее", tint = Pal.muted) }
+                    if (many) Icon(Icons.Filled.ChevronRight, localizedUiText("Типы соединения"), tint = Pal.muted, modifier = Modifier.padding(end = 8.dp))
+                    else IconButton(onClick = { nav.navigate("tunnel/${def.id}") }) { Icon(Icons.Filled.Info, localizedUiText("Подробнее"), tint = Pal.muted) }
                 },
             )
             Spacer(Modifier.height(8.dp))
@@ -196,7 +197,7 @@ fun HomeScreen(nav: NavController) {
     val g = groups.firstOrNull { it.key == sheet }
     if (g != null) ModalBottomSheet(onDismissRequest = { sheet = null }, containerColor = Pal.surface) {
         Text(g.title, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Muted("Выберите тип соединения — он станет основным для этого сервера", Modifier.padding(horizontal = 20.dp))
+        Muted(localizedUiText("Выберите тип соединения — он станет основным для этого сервера"), Modifier.padding(horizontal = 20.dp))
         LazyColumn(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
             val selId = groupDefault(g, data).id
             items(g.items, key = { it.id }) { t ->
@@ -208,9 +209,9 @@ fun HomeScreen(nav: NavController) {
                     Column(Modifier.weight(1f)) {
                         val fmt = if (t.source == "panel") t.origin?.split(':')?.getOrNull(2)?.substringBefore('@') else null
                         Text(protoOf(t, fmt), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (t.source == "panel" || t.source == "local") Muted(if (t.via != null) "через ретранслятор ${t.via}" else "без ретранслятора")
+                        if (t.source == "panel" || t.source == "local") Muted(if (t.via != null) "через ретранслятор ${t.via}" else localizedUiText("без ретранслятора"))
                     }
-                    IconButton(onClick = { sheet = null; nav.navigate("tunnel/${t.id}") }) { Icon(Icons.Filled.Info, "Подробнее", tint = Pal.muted) }
+                    IconButton(onClick = { sheet = null; nav.navigate("tunnel/${t.id}") }) { Icon(Icons.Filled.Info, localizedUiText("Подробнее"), tint = Pal.muted) }
                 }
             }
             // Протоколы этого устройства из панели, которые подключить не удалось, — с причиной.
@@ -259,7 +260,7 @@ private fun ServerCard(title: String, sub: String, selected: Boolean, active: Bo
         Text(title, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(sub, fontSize = 12.sp, color = Pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-    if (selected) Icon(Icons.Filled.Check, "Выбран", tint = if (active) Pal.ok else Pal.accent, modifier = Modifier.padding(horizontal = 4.dp))
+    if (selected) Icon(Icons.Filled.Check, localizedUiText("Выбран"), tint = if (active) Pal.ok else Pal.accent, modifier = Modifier.padding(horizontal = 4.dp))
     trailing()
 }
 

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_boost_7c9d802770">BBR + fq：使用不同于默认设置的 TCP 速度算法，在移动网络和远距离服务器上效果明显。还会自动调整数据包大小，减少网页加载不完整的情况。</string>
+ <string name="cat_boost_d323528066">请在主页选择服务器。</string>
+ <string name="cat_boost_5fa6942617">还可以尝试：网页加载不完整时在设置中调低 MTU，并选择距离更近的服务器。</string>
+ <string name="cat_boost_c4d3f3631d">需要 VPS Router 面板，或可通过 SSH 访问的自有服务器。通过链接添加的第三方服务器无法更改设置。</string>
+ <string name="cat_boost_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_boost_a6634df361">切换到“%1$s”</string>
+ <string name="cat_boost_1ac93c11da">正在连接服务器…</string>
+ <string name="cat_boost_c6bfc92de3">无法让自己的连接在他人网络中获得更高优先级，因为运营商会清除优先级标记。但可以优化你这边的网络性能。</string>
+ <string name="cat_boost_29405ba92a">当前为“%1$s”（TCP）。在丢包的移动网络上，“%1$s”通常更快 — UDP 在丢包时速度损失较少。如果运营商限制 UDP，请切回原协议。</string>
+ <string name="cat_boost_2217d30a60">当前为“%1$s” — UDP 协议，在移动网络上通常能保持较好的速度。</string>
+ <string name="cat_boost_4a76febe8f">当前为“%1$s”。此服务器没有 UDP 类型（AmneziaWG、Hysteria2），可在面板中添加。</string>
+ <string name="cat_boost_afaca3a52a">连接类型</string>
+ <string name="cat_boost_c2ccfcfe69">加速</string>
+ <string name="cat_boost_48d14dc124">服务器加速</string>
+ <string name="cat_boost_393ef6e7f6">已关闭（${r.cc ?: </string>
+ <string name="cat_boost_e7d8944241">面板当前不可用</string>
+ <string name="cat_boost_16ab078313">面板版本过旧 — 请更新</string>
+ <string name="cat_boost_8d54d6e36f">运行中：%1$s + %1$s</string>
+</resources>

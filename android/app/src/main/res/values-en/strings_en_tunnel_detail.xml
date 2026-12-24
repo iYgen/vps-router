@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_tunnel_detail_1395576d4a"> · Xray core</string>
+ <string name="cat_tunnel_detail_4bc8484bba"> · sing-box core</string>
+ <string name="cat_tunnel_detail_2ec159f201">QR codes and files work with the official AmneziaWG / AmneziaVPN apps on other devices.</string>
+ <string name="cat_tunnel_detail_b1b6daf4fb">QR code</string>
+ <string name="cat_tunnel_detail_c159d81764">SNI (TLS server name)</string>
+ <string name="cat_tunnel_detail_da82e80563">Address</string>
+ <string name="cat_tunnel_detail_4289b17137">Server address</string>
+ <string name="cat_tunnel_detail_572f8ba3db">Warning: %1$s does not forward UDP %1$s — add the port in relay settings</string>
+ <string name="cat_tunnel_detail_a7a4033657">Close</string>
+ <string name="cat_tunnel_detail_56e46960c1">Source</string>
+ <string name="cat_tunnel_detail_9d89aabf62">Configuration</string>
+ <string name="cat_tunnel_detail_2a8646e79a">Configuration copied</string>
+ <string name="cat_tunnel_detail_1ecddf40bf">Copy</string>
+ <string name="cat_tunnel_detail_74a57e5d91">Copy via relay</string>
+ <string name="cat_tunnel_detail_1a9fb1f3cf">Back</string>
+ <string name="cat_tunnel_detail_0918b4ba92">Name</string>
+ <string name="cat_tunnel_detail_114eb8fe54">Invalid configuration: %1$s</string>
+ <string name="cat_tunnel_detail_c2fe2b6e1c">No relays configured. Add a server with the Relay role on the Servers tab — it will forward this tunnel’s port to the original server.</string>
+ <string name="cat_tunnel_detail_b5198f4a9d">Below, tap “Edit” to view the full outbound JSON for advanced configuration.</string>
+ <string name="cat_tunnel_detail_f6f7258c3a">AWG obfuscation</string>
+ <string name="cat_tunnel_detail_c371174b88">Fingerprint (chrome, firefox, safari, edge, random…)</string>
+ <string name="cat_tunnel_detail_75160b86a8">Settings</string>
+ <string name="cat_tunnel_detail_dc120821c2">Share</string>
+ <string name="cat_tunnel_detail_90947197f8">Port</string>
+ <string name="cat_tunnel_detail_b3680d4b20">Protocol</string>
+ <string name="cat_tunnel_detail_60922d8434">Profile “%1$s” will be removed from this phone. The client will remain on the server.</string>
+ <string name="cat_tunnel_detail_e1aa12fc5f">Path / service name</string>
+ <string name="cat_tunnel_detail_59792556fd">Edit</string>
+ <string name="cat_tunnel_detail_1297befc37">XHTTP mode</string>
+ <string name="cat_tunnel_detail_418def70a2">Relay</string>
+ <string name="cat_tunnel_detail_5a03382f19">Server</string>
+ <string name="cat_tunnel_detail_4d20757ff3">Connection from the VPS Router panel: settings are provided by the server.</string>
+ <string name="cat_tunnel_detail_2fe8f2fd72">Saved</string>
+ <string name="cat_tunnel_detail_b4d30cae52">Save</string>
+ <string name="cat_tunnel_detail_c5c9cd047a">Save settings</string>
+ <string name="cat_tunnel_detail_be99b13612">Remove</string>
+ <string name="cat_tunnel_detail_aa047cb493">Remove tunnel?</string>
+ <string name="cat_tunnel_detail_a6ab0ad214">Via relay…</string>
+ <string name="cat_tunnel_detail_a861092dcf">enabled</string>
+ <string name="cat_tunnel_detail_269e2fccc5">added manually</string>
+ <string name="cat_tunnel_detail_4771176506">none (WireGuard)</string>
+ <string name="cat_tunnel_detail_d5b287b237">VPS Router panel</string>
+ <string name="cat_tunnel_detail_7f95d673e1">own server</string>
+</resources>

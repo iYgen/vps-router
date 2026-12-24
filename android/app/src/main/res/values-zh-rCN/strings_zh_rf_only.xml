@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_rf_only_d1d8c6a7ad">阻止。可在日志中允许所需地址。</string>
+ <string name="cat_rf_only_215816bf42">全部</string>
+ <string name="cat_rf_only_67bf1d42cc">选择应用</string>
+ <string name="cat_rf_only_97c459a6bb">日志</string>
+ <string name="cat_rf_only_60cca8de64">暂无记录。请启用 VPN（sing-box）并打开已选应用。</string>
+ <string name="cat_rf_only_246777608b">阻止</string>
+ <string name="cat_rf_only_135e8eeb73">境外</string>
+ <string name="cat_rf_only_22fbc997e0">境外地址</string>
+ <string name="cat_rf_only_45c2dc0c44">没有境外访问。</string>
+ <string name="cat_rf_only_a2893139f9">编辑（%1$s）</string>
+ <string name="cat_rf_only_574d43b449">监控</string>
+ <string name="cat_rf_only_42796a42da">选中的应用不会通过 VPN 服务器。俄罗斯地址由手机直接访问（使用你的俄罗斯 IP），境外地址按下方模式处理。VPN 开启时会自动记录日志。</string>
+ <string name="cat_rf_only_8965271d3c">清除</string>
+ <string name="cat_rf_only_61a39072a4">尚未选择任何应用。</string>
+ <string name="cat_rf_only_39c4b42c8d">应用</string>
+ <string name="cat_rf_only_3caa594797">允许直连（绕过 VPN）并写入日志。建议先使用此模式，查看应用需要访问哪些地址。</string>
+ <string name="cat_rf_only_d934f2a821">已允许：%1$s</string>
+ <string name="cat_rf_only_241ed4211a">允许</string>
+ <string name="cat_rf_only_f0252ab4f2">当前连接使用 AmneziaWG —“仅俄罗斯”规则仅适用于 sing-box 连接（VLESS、XHTTP、Hysteria2 等）。</string>
+ <string name="cat_rf_only_0d0f3b4a30">对 VPN 隐藏（绕过隧道，不应用规则）：</string>
+ <string name="cat_rf_only_ed5f830d04">应用仅限俄罗斯</string>
+ <string name="cat_rf_only_07cb650874">移除</string>
+ <string name="cat_rf_only_8d8f5aa47d">地址：%1$s</string>
+ <string name="cat_rf_only_0cf38b0205">已阻止：$it</string>
+ <string name="cat_rf_only_f59a737eee">已放行的境外请求：$it</string>
+ <string name="cat_rf_only_efc7668df3">已允许</string>
+</resources>

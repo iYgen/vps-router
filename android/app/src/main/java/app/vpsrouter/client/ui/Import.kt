@@ -22,8 +22,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import app.vpsrouter.client.App
+import app.vpsrouter.client.R
 import app.vpsrouter.client.data.TunnelProfile
 import app.vpsrouter.client.tunnel.BoxConfig
 import app.vpsrouter.client.tunnel.ShareLinks
@@ -53,11 +55,11 @@ fun rememberImporter(onPanelLink: () -> Unit = {}, onImported: (TunnelProfile) -
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         text = runCatching { ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()
-            ?: run { ctx.toast("Не удалось прочитать файл"); null }
+            ?: run { ctx.toast(ctx.getString(R.string.import_read_failed)); null }
     }
     val importer = remember {
         Importer(
-            scan = { askFirst(Perm.CAMERA) { scan.launch(ScanOptions().setPrompt("Наведите на QR-код конфигурации").setBeepEnabled(false).setOrientationLocked(false)) } },
+            scan = { askFirst(Perm.CAMERA) { scan.launch(ScanOptions().setPrompt(ctx.getString(R.string.import_scan_prompt)).setBeepEnabled(false).setOrientationLocked(false)) } },
             file = { pick.launch(arrayOf("*/*")) },
             // Вставить: если в буфере ссылка или JSON — сразу подставляем.
             paste = {
@@ -66,7 +68,7 @@ fun rememberImporter(onPanelLink: () -> Unit = {}, onImported: (TunnelProfile) -
                 val panel = app.vpsrouter.client.panel.PanelLink.parse(clip)
                 if (panel != null) { App.instance.panel.prefill.value = panel; onPanelLink() }
                 else {
-                    if (clip.isEmpty()) ctx.toast("В буфере обмена нет ссылки — вставьте её вручную")
+                    if (clip.isEmpty()) ctx.toast(ctx.getString(R.string.import_clipboard_empty))
                     text = if (ShareLinks.isLink(clip) || clip.startsWith("{") || clip.contains("[Interface]")) clip else ""
                 }
             },
@@ -77,7 +79,7 @@ fun rememberImporter(onPanelLink: () -> Unit = {}, onImported: (TunnelProfile) -
             ImportDialog(t, onDismiss = { text = null }) { list ->
                 list.forEach { App.instance.repo.upsertTunnel(it) }
                 text = null
-                if (list.size > 1) ctx.toast("Добавлено серверов: ${list.size}")
+                if (list.size > 1) ctx.toast(ctx.getString(R.string.import_added_count, list.size))
                 onImported(list.first())
             }
         }
@@ -88,9 +90,9 @@ fun rememberImporter(onPanelLink: () -> Unit = {}, onImported: (TunnelProfile) -
 @Composable
 fun ImportMenu(expanded: Boolean, onDismiss: () -> Unit, importer: Importer) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        DropdownMenuItem(text = { Text("Сканировать QR") }, leadingIcon = { Icon(Icons.Filled.QrCodeScanner, null) }, onClick = { onDismiss(); importer.scan() })
-        DropdownMenuItem(text = { Text("Импорт из файла") }, leadingIcon = { Icon(Icons.Filled.FileOpen, null) }, onClick = { onDismiss(); importer.file() })
-        DropdownMenuItem(text = { Text("Вставить текст") }, leadingIcon = { Icon(Icons.Filled.ContentPaste, null) }, onClick = { onDismiss(); importer.paste() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.import_scan_qr)) }, leadingIcon = { Icon(Icons.Filled.QrCodeScanner, null) }, onClick = { onDismiss(); importer.scan() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.import_from_file)) }, leadingIcon = { Icon(Icons.Filled.FileOpen, null) }, onClick = { onDismiss(); importer.file() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.import_paste_text)) }, leadingIcon = { Icon(Icons.Filled.ContentPaste, null) }, onClick = { onDismiss(); importer.paste() })
     }
 }
 
@@ -101,12 +103,12 @@ fun ImportDialog(initial: String, onDismiss: () -> Unit, onSave: (List<TunnelPro
     var err by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Добавить соединение") },
+        title = { Text(stringResource(R.string.import_add_connection)) },
         text = {
             Column {
-                Field(name, { name = it }, "Название (необязательно)")
-                Field(text, { text = it }, "Ссылка, JSON или .conf", singleLine = false, minLines = 6)
-                Muted("Подходят: vless://, vmess://, trojan://, ss://, hysteria2://, tuic://, подписка (несколько ссылок или base64), JSON sing-box/Xray, конфиг AmneziaWG/WireGuard.")
+                Field(name, { name = it }, stringResource(R.string.import_name_optional))
+                Field(text, { text = it }, stringResource(R.string.import_link_json_conf), singleLine = false, minLines = 6)
+                Muted(stringResource(R.string.import_supported_formats))
                 err?.let { Text(it, color = Pal.danger, fontSize = 12.sp) }
             }
         },
@@ -115,9 +117,9 @@ fun ImportDialog(initial: String, onDismiss: () -> Unit, onSave: (List<TunnelPro
                 runCatching { parseImport(text, name) }
                     .onSuccess { onSave(it) }
                     .onFailure { err = it.message ?: "Не удалось разобрать" }
-            }) { Text("Сохранить") }
+            }) { Text(stringResource(R.string.import_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.import_cancel)) } },
     )
 }
 
@@ -157,7 +159,7 @@ fun rememberVpnToggle(): (TunnelProfile) -> Unit {
         val p = pending
         pending = null
         if (res.resultCode == Activity.RESULT_OK && p != null) scope.launch { app.tunnels.start(p) }
-        else ctx.toast("Без разрешения на VPN подключение невозможно")
+        else ctx.toast(ctx.getString(R.string.import_vpn_permission_required))
     }
     return { t ->
         val st = app.tunnels.status.value

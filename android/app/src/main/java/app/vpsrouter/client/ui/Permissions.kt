@@ -119,16 +119,16 @@ fun rememberAskFirst(): (Perm, () -> Unit) -> Unit {
         AlertDialog(
             onDismissRequest = { ask = null },
             icon = { Icon(p.icon, null, tint = Pal.accent) },
-            title = { Text("Нужно разрешение: ${p.title.lowercase()}") },
+            title = { Text(localizedUiTextFormat("Нужно разрешение: \${p.title.lowercase()}", p.title.lowercase())) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(p.why)
                     Muted(p.ifDenied)
-                    Muted("Дальше Android спросит сам — решение всегда можно изменить в «Настройки → Права и данные».")
+                    Muted(localizedUiText("Дальше Android спросит сам — решение всегда можно изменить в «Настройки → Права и данные»."))
                 }
             },
-            confirmButton = { Button(onClick = { ask = null; go() }) { Text("Разрешить") } },
-            dismissButton = { TextButton(onClick = { ask = null }) { Text("Не сейчас") } },
+            confirmButton = { Button(onClick = { ask = null; go() }) { Text(localizedUiText("Разрешить")) } },
+            dismissButton = { TextButton(onClick = { ask = null }) { Text(localizedUiText("Не сейчас")) } },
         )
     }
     return { p, go -> if (p.granted(ctx)) go() else ask = p to go }
@@ -149,9 +149,9 @@ fun PermissionsScreen(nav: NavController) {
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
     Column(Modifier.fillMaxSize()) {
-        BackBar("Права и данные", nav)
+        BackBar(localizedUiText("Права и данные"), nav)
         LazyColumn(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            item { Muted("Приложение просит только то, без чего не работает нужная вам функция. Обязательное — одно: VPN.") }
+            item { Muted(localizedUiText("Приложение просит только то, без чего не работает нужная вам функция. Обязательное — одно: VPN.")) }
             Perm.entries.forEach { p ->
                 item(key = p.name + tick) { PermCard(p, p.granted(ctx)) { ctx.startActivity(p.settingsIntent(ctx)) } }
             }
@@ -165,17 +165,17 @@ fun PermissionsScreen(nav: NavController) {
             }
             item {
                 SectionCard {
-                    Text("Куда приложение подключается", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                    Muted("• Ваши серверы и ваша панель VPS Router — по адресам, которые вы добавили.")
-                    Muted("• GitHub (raw.githubusercontent.com) — проверка и загрузка обновлений, если включено ниже.")
-                    Muted("• Больше никуда: нет рекламы, аналитики, сбора статистики и сторонних SDK.")
+                    Text(localizedUiText("Куда приложение подключается"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                    Muted(localizedUiText("• Ваши серверы и ваша панель VPS Router — по адресам, которые вы добавили."))
+                    Muted(localizedUiText("• GitHub (raw.githubusercontent.com) — проверка и загрузка обновлений, если включено ниже."))
+                    Muted(localizedUiText("• Больше никуда: нет рекламы, аналитики, сбора статистики и сторонних SDK."))
                     Spacer(Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.CloudDownload, null, tint = Pal.muted, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Проверять обновления в GitHub")
-                            Muted("Раз в 6 часов при запуске. GitHub видит ваш IP-адрес, как при открытии любого сайта.")
+                            Text(localizedUiText("Проверять обновления в GitHub"))
+                            Muted(localizedUiText("Раз в 6 часов при запуске. GitHub видит ваш IP-адрес, как при открытии любого сайта."))
                         }
                         Switch(data.settings.githubUpdates, { on -> app.repo.update { it.copy(settings = it.settings.copy(githubUpdates = on)) } })
                     }
@@ -183,15 +183,15 @@ fun PermissionsScreen(nav: NavController) {
             }
             item {
                 SectionCard {
-                    Text("Что хранится на телефоне", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                    Muted("Ключи туннелей, SSH-доступы к серверам и вход в панель хранятся зашифрованными (AES-256, ключ в защищённом хранилище Android). В облачный бэкап Android они не попадают.")
-                    Muted("Резервную копию вы делаете сами — файл шифруется вашим паролем.")
-                    Muted("При входе в панель по QR-коду пароль не хранится: приложение получает отдельный ключ, его можно отозвать в панели.")
+                    Text(localizedUiText("Что хранится на телефоне"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                    Muted(localizedUiText("Ключи туннелей, SSH-доступы к серверам и вход в панель хранятся зашифрованными (AES-256, ключ в защищённом хранилище Android). В облачный бэкап Android они не попадают."))
+                    Muted(localizedUiText("Резервную копию вы делаете сами — файл шифруется вашим паролем."))
+                    Muted(localizedUiText("При входе в панель по QR-коду пароль не хранится: приложение получает отдельный ключ, его можно отозвать в панели."))
                 }
             }
             item {
                 OutlinedButton(onClick = { app.repo.update { it.copy(settings = it.settings.copy(consentVersion = 0)) } }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Показать условия ещё раз")
+                    Text(localizedUiText("Показать условия ещё раз"))
                 }
                 Spacer(Modifier.height(24.dp))
             }
@@ -205,15 +205,15 @@ private fun PermCard(p: Perm, granted: Boolean, open: () -> Unit) = SectionCard 
         Icon(p.icon, null, tint = if (granted) Pal.ok else Pal.muted)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(p.title, fontWeight = FontWeight.Medium)
-            Text(if (p.required) "обязательно" else "по желанию", color = if (p.required) Pal.accent else Pal.muted, fontSize = 12.sp)
+            Text(localizedUiText(p.title), fontWeight = FontWeight.Medium)
+            Text(if (p.required) localizedUiText("обязательно") else localizedUiText("по желанию"), color = if (p.required) Pal.accent else Pal.muted, fontSize = 12.sp)
         }
-        StatusPill(if (granted) "разрешено" else "не выдано", if (granted) Pal.ok else Pal.muted)
+        StatusPill(if (granted) localizedUiText("разрешено") else localizedUiText("не выдано"), if (granted) Pal.ok else Pal.muted)
     }
     Spacer(Modifier.height(6.dp))
-    Text(p.why, fontSize = 14.sp)
-    Muted(p.ifDenied)
-    TextButton(onClick = open, modifier = Modifier.padding(top = 2.dp)) { Text(if (granted) "Отозвать в настройках Android" else "Открыть настройки Android") }
+    Text(localizedUiText(p.why), fontSize = 14.sp)
+    Muted(localizedUiText(p.ifDenied))
+    TextButton(onClick = open, modifier = Modifier.padding(top = 2.dp)) { Text(if (granted) localizedUiText("Отозвать в настройках Android") else localizedUiText("Открыть настройки Android")) }
 }
 
 @Composable
@@ -246,22 +246,22 @@ fun ConsentGate(nav: NavController, route: String?) {
     LaunchedEffect(Unit) { github = data.settings.githubUpdates }
     AlertDialog(
         onDismissRequest = {},
-        title = { Text("Прежде чем начать") },
+        title = { Text(localizedUiText("Прежде чем начать")) },
         text = {
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("VPS Router подключает телефон к вашему собственному серверу через VPN.")
-                Text("Обязательно", fontWeight = FontWeight.SemiBold, color = Pal.accent)
-                Muted("• VPN-подключение — Android спросит при первом включении.")
-                Text("По желанию — спросим, когда понадобится", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                Muted("• Камера — только для сканирования QR.")
-                Muted("• Уведомления — скорость в строке состояния.")
-                Muted("• Установка обновлений — каждую установку подтверждаете вы.")
-                Text("Чего приложение не делает", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                Muted("Нет рекламы, аналитики и сбора данных. Не читает контакты, SMS и местоположение; из файлов — только тот, что вы сами выберете для импорта. Ключи и доступы хранятся на телефоне в зашифрованном виде.")
+                Text(localizedUiText("VPS Router подключает телефон к вашему собственному серверу через VPN."))
+                Text(localizedUiText("Обязательно"), fontWeight = FontWeight.SemiBold, color = Pal.accent)
+                Muted(localizedUiText("• VPN-подключение — Android спросит при первом включении."))
+                Text(localizedUiText("По желанию — спросим, когда понадобится"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                Muted(localizedUiText("• Камера — только для сканирования QR."))
+                Muted(localizedUiText("• Уведомления — скорость в строке состояния."))
+                Muted(localizedUiText("• Установка обновлений — каждую установку подтверждаете вы."))
+                Text(localizedUiText("Чего приложение не делает"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                Muted(localizedUiText("Нет рекламы, аналитики и сбора данных. Не читает контакты, SMS и местоположение; из файлов — только тот, что вы сами выберете для импорта. Ключи и доступы хранятся на телефоне в зашифрованном виде."))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Проверять обновления в GitHub")
-                        Muted("Обращение к github.com раз в 6 часов")
+                        Text(localizedUiText("Проверять обновления в GitHub"))
+                        Muted(localizedUiText("Обращение к github.com раз в 6 часов"))
                     }
                     Switch(github, { github = it })
                 }
@@ -270,12 +270,12 @@ fun ConsentGate(nav: NavController, route: String?) {
         confirmButton = {
             Button(onClick = {
                 app.repo.update { it.copy(settings = it.settings.copy(consentVersion = CONSENT_VERSION, githubUpdates = github)) }
-            }) { Text("Согласен") }
+            }) { Text(localizedUiText("Согласен")) }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = { nav.navigate("permissions") }) { Text("Подробнее") }
-                TextButton(onClick = { (ctx as? Activity)?.finish() }) { Text("Не согласен") }
+                TextButton(onClick = { nav.navigate("permissions") }) { Text(localizedUiText("Подробнее")) }
+                TextButton(onClick = { (ctx as? Activity)?.finish() }) { Text(localizedUiText("Не согласен")) }
             }
         },
     )

@@ -1,6 +1,7 @@
 package app.vpsrouter.client.ui
 
 import android.net.VpnService
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CallSplit
@@ -9,11 +10,13 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -29,6 +32,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.vpsrouter.client.App
+import app.vpsrouter.client.R
 import app.vpsrouter.client.MainActivity
 import app.vpsrouter.client.data.TunnelProfile
 import app.vpsrouter.client.panel.PanelState
@@ -53,7 +57,15 @@ fun AppRoot(activity: MainActivity) {
     val route = entry?.destination?.route
     val appData by app.repo.data.collectAsState()
     // Вкладка «Серверы» — только когда у пользователя есть свои серверы: пустое не показываем.
-    val shown = tabs.filter { it.route != "servers" || appData.servers.isNotEmpty() }
+    val shown = tabs.filter { it.route != "servers" || appData.servers.isNotEmpty() }.map { tab ->
+        tab.copy(label = ctx.getString(when (tab.route) {
+            "home" -> R.string.tab_home
+            "servers" -> R.string.tab_servers
+            "routes" -> R.string.tab_routes
+            "links" -> R.string.tab_links
+            else -> R.string.tab_settings
+        }))
+    }
 
     // Первый запуск — онбординг; если уже что-то настроено (обновление со старой версии) — сразу главная.
     val start = remember {
@@ -82,7 +94,7 @@ fun AppRoot(activity: MainActivity) {
             app.repo.update { it.copy(settings = it.settings.copy(onboarded = true)) }
             if (app.panel.state.value != PanelState.NOT_CONFIGURED) {
                 app.panel.prefill.value = null
-                ctx.toast("Панель уже подключена. Чтобы сменить её, нажмите «Выйти» на экране панели.")
+                ctx.toast(localizedUiText(ctx, "Панель уже подключена. Чтобы сменить её, нажмите «Выйти» на экране панели."))
             }
             nav.navigate("panel")
         }
@@ -136,6 +148,33 @@ fun AppRoot(activity: MainActivity) {
         }
     }
 
+    val showFirstRunLanguage = !appData.settings.languageChosen && !appData.settings.onboarded &&
+        appData.tunnels.isEmpty() && appData.servers.isEmpty() && appData.panel == null
+    if (showFirstRunLanguage) {
+        AlertDialog(
+            onDismissRequest = {
+                app.repo.update { it.copy(settings = it.settings.copy(languageChosen = true)) }
+            },
+            title = { Text(ctx.getString(R.string.language)) },
+            text = {
+                Column {
+                    listOf(
+                        "ru" to ctx.getString(R.string.language_russian),
+                        "en" to ctx.getString(R.string.language_english),
+                        "zh" to ctx.getString(R.string.language_chinese),
+                    ).forEach { (code, label) ->
+                        TextButton(onClick = {
+                            app.repo.update { it.copy(settings = it.settings.copy(languageCode = code, languageChosen = true)) }
+                            activity.applyLanguage(code)
+                            activity.recreate()
+                        }) { Text(label) }
+                    }
+                }
+            },
+            confirmButton = {},
+        )
+    }
+
     // После входа в панель (QR или пароль) — сразу на главную с нижним меню, без онбординга в истории.
     val loggedIn by app.panel.justLoggedIn.collectAsState()
     LaunchedEffect(loggedIn) {
@@ -145,7 +184,7 @@ fun AppRoot(activity: MainActivity) {
         nav.navigate("home") { popUpTo(0) { inclusive = true } }
     }
     DeviceChoiceDialog()
-    ConsentGate(nav, route)
+    if (!showFirstRunLanguage) ConsentGate(nav, route)
 
     // .conf, открытый из файлового менеджера/мессенджера
     val pending by activity.pendingImport

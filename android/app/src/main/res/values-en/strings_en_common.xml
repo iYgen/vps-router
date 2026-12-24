@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_common_fe376959c9">$b B</string>
+ <string name="cat_common_c0e2756870">$s seconds ago</string>
+ <string name="cat_common_3ce17d7c19">%1$s hours ago</string>
+ <string name="cat_common_58827d2d43">%1$s minutes ago</string>
+ <string name="cat_common_064001b070">%1$s days ago</string>
+ <string name="cat_common_22312b04dd">%.1f KB</string>
+ <string name="cat_common_79e8d998c6">%.1f MB</string>
+ <string name="cat_common_e5efdab449">%.2f GB</string>
+ <string name="cat_common_ef05d57959">Done</string>
+ <string name="cat_common_a7a4033657">Close</string>
+ <string name="cat_common_ae8ace1e35">Configuration is too large for a QR code — use “Share”</string>
+ <string name="cat_common_a21331de8e">No app can open this link — copy it into v2rayNG / Hiddify / Happ</string>
+ <string name="cat_common_8fbe9b75cb">Cancel</string>
+ <string name="cat_common_8501a65c68">Forwarding:</string>
+ <string name="cat_common_f9c2f5274d">Scannable by AmneziaWG / AmneziaVPN / v2rayNG</string>
+ <string name="cat_common_d2d08c715e">Copied</string>
+ <string name="cat_common_be99b13612">Remove</string>
+ <string name="cat_common_dfb2b45534">never</string>
+ <string name="cat_common_556f1e91d5">just now</string>
+</resources>

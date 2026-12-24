@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_connections_a3eada77d1">VPN on</string>
+ <string name="cat_connections_d88fd68b6b">VPN off</string>
+ <string name="cat_connections_983824d9ca">Status bar speed requires notification permission</string>
+ <string name="cat_connections_914a35c8bd">No relay · $proto</string>
+ <string name="cat_connections_a6468ef844">Only connections for this device will be added: direct and through each relay.</string>
+ <string name="cat_connections_97c459a6bb">Log</string>
+ <string name="cat_connections_82e7f26168">Which device is this phone?</string>
+ <string name="cat_connections_122f717650">Menu</string>
+ <string name="cat_connections_1f6664ec39">New device</string>
+ <string name="cat_connections_bf22dfeeba">Error</string>
+ <string name="cat_connections_3643a3bf7c">VPS Router panel</string>
+ <string name="cat_connections_19e4802956">Connecting connections…</string>
+ <string name="cat_connections_7996f71149">Later</string>
+ <string name="cat_connections_e0dd5c17fb">Show speed by camera</string>
+ <string name="cat_connections_93275ac8c5">Check connection</string>
+ <string name="cat_connections_7221806199">Status bar speed is hidden</string>
+ <string name="cat_connections_001fbcb3b1">Speed is shown in the status bar while VPN is on</string>
+ <string name="cat_connections_a0f5267975">Hide speed by camera</string>
+ <string name="cat_connections_c2ccfcfe69">Boost</string>
+ <string name="cat_connections_179e8abe5a">Via %1$s · $proto</string>
+ <string name="cat_connections_c70be26e97">no supported connections</string>
+ <string name="cat_connections_32dd2425ef">connections: $n</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_tunnel_detail_1395576d4a"> · Xray 核心</string>
+ <string name="cat_tunnel_detail_4bc8484bba"> · sing-box 核心</string>
+ <string name="cat_tunnel_detail_2ec159f201">二维码和文件也适用于其他设备上的官方 AmneziaWG / AmneziaVPN。</string>
+ <string name="cat_tunnel_detail_b1b6daf4fb">二维码</string>
+ <string name="cat_tunnel_detail_c159d81764">SNI（TLS 服务器名称）</string>
+ <string name="cat_tunnel_detail_da82e80563">地址</string>
+ <string name="cat_tunnel_detail_4289b17137">服务器地址</string>
+ <string name="cat_tunnel_detail_572f8ba3db">注意：%1$s 未转发 UDP %1$s — 请在中继设置中添加该端口</string>
+ <string name="cat_tunnel_detail_a7a4033657">关闭</string>
+ <string name="cat_tunnel_detail_56e46960c1">来源</string>
+ <string name="cat_tunnel_detail_9d89aabf62">配置</string>
+ <string name="cat_tunnel_detail_2a8646e79a">配置已复制</string>
+ <string name="cat_tunnel_detail_1ecddf40bf">复制</string>
+ <string name="cat_tunnel_detail_74a57e5d91">通过中继的副本</string>
+ <string name="cat_tunnel_detail_1a9fb1f3cf">返回</string>
+ <string name="cat_tunnel_detail_0918b4ba92">名称</string>
+ <string name="cat_tunnel_detail_114eb8fe54">配置无效：%1$s</string>
+ <string name="cat_tunnel_detail_c2fe2b6e1c">尚未配置中继。请在“服务器”标签页添加中继角色的服务器，它会将此隧道端口转发到原始服务器。</string>
+ <string name="cat_tunnel_detail_b5198f4a9d">下方“编辑”中可调整完整的 JSON outbound 配置。</string>
+ <string name="cat_tunnel_detail_f6f7258c3a">AWG 混淆</string>
+ <string name="cat_tunnel_detail_c371174b88">指纹（chrome、firefox、safari、edge、random…）</string>
+ <string name="cat_tunnel_detail_75160b86a8">参数</string>
+ <string name="cat_tunnel_detail_dc120821c2">分享</string>
+ <string name="cat_tunnel_detail_90947197f8">端口</string>
+ <string name="cat_tunnel_detail_b3680d4b20">协议</string>
+ <string name="cat_tunnel_detail_60922d8434">配置“%1$s”将从手机删除，服务器上的客户端仍会保留。</string>
+ <string name="cat_tunnel_detail_e1aa12fc5f">路径 / 服务名称</string>
+ <string name="cat_tunnel_detail_59792556fd">编辑</string>
+ <string name="cat_tunnel_detail_1297befc37">XHTTP 模式</string>
+ <string name="cat_tunnel_detail_418def70a2">中继</string>
+ <string name="cat_tunnel_detail_5a03382f19">服务器</string>
+ <string name="cat_tunnel_detail_4d20757ff3">此连接来自 VPS Router 面板，设置由服务器下发。</string>
+ <string name="cat_tunnel_detail_2fe8f2fd72">已保存</string>
+ <string name="cat_tunnel_detail_b4d30cae52">保存</string>
+ <string name="cat_tunnel_detail_c5c9cd047a">保存参数</string>
+ <string name="cat_tunnel_detail_be99b13612">删除</string>
+ <string name="cat_tunnel_detail_aa047cb493">删除隧道？</string>
+ <string name="cat_tunnel_detail_a6ab0ad214">通过中继…</string>
+ <string name="cat_tunnel_detail_a861092dcf">已启用</string>
+ <string name="cat_tunnel_detail_269e2fccc5">手动添加</string>
+ <string name="cat_tunnel_detail_4771176506">无（WireGuard）</string>
+ <string name="cat_tunnel_detail_d5b287b237">VPS Router 面板</string>
+ <string name="cat_tunnel_detail_7f95d673e1">自有服务器</string>
+</resources>

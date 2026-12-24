@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_root_d328e53dc4">Home</string><string name="cat_root_f817ef079e">Servers added: %1$s</string><string name="cat_root_73d358432b">Routes</string><string name="cat_root_985b5e0f2c">Settings</string><string name="cat_root_758b016814">Panel is already connected. To switch it, tap “Sign out” on the panel screen.</string><string name="cat_root_7840c9a54c">Connections</string><string name="cat_root_7ddcd2a13c">Server “%1$s” added</string><string name="cat_root_0b28d3207a">Servers</string>
+</resources>

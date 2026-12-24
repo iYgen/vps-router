@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_477e0814526a"> · types: %1$s</string>
+ <string name="cat_7a61014ec59c"> · via $via</string>
+ <string name="cat_ae17c1c9c366">%1$s/s</string>
+ <string name="cat_83f8370e32d3">%1$s/s</string>
+ <string name="cat_96340cb5f3a8">Auto-select: </string>
+ <string name="cat_7da677ad90ed">Paste a link, JSON, or configuration</string>
+ <string name="cat_0c6f38bb48b7">Choose a connection type to make it the default for this server</string>
+ <string name="cat_45ec81da8a83">Selected</string>
+ <string name="cat_2fa400837b94">Add a server to see the connect button here.</string>
+ <string name="cat_fd30527ac224">My servers</string>
+ <string name="cat_e8513f3263d2">This does not look like a link, JSON, or WireGuard configuration: %1$s</string>
+ <string name="cat_fff295d81593">Could not parse</string>
+ <string name="cat_940a024355c6">VPS Router panel</string>
+ <string name="cat_7e427795b548">Details</string>
+ <string name="cat_bd5e9cf0e8df">Servers</string>
+ <string name="cat_64dcc2295f7e">Link not recognized</string>
+ <string name="cat_34c8c3480c69">Connection types</string>
+ <string name="cat_174f5e79ca94">without relay</string>
+ <string name="cat_645d4056ce83">total %1$s</string>
+ <string name="cat_7445b5c36416">total %1$s</string>
+ <string name="cat_ac6f0c3cca64">import</string>
+ <string name="cat_126b4179c0e5">own server</string>
+ <string name="cat_315365541aa1">via $it</string>
+ <string name="cat_bace19d8cd6f">via relay %1$s</string>
+</resources>

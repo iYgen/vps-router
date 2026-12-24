@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_servers_b3e94f8f65" translatable="false"> (панель)</string>
+ <string name="cat_servers_503b980607" translatable="false">AmneziaWG-сервер · UDP %1$s · клиентов: %1$s</string>
+ <string name="cat_servers_8e4848b3cc" translatable="false">Без роли</string>
+ <string name="cat_servers_e866622caf" translatable="false">Добавить сервер</string>
+ <string name="cat_servers_3e79e5a99e" translatable="false">Нажмите «Добавить сервер»: укажите IP и пароль root от VPS — мастер проверит доступ и предложит, что на нём поднять.</string>
+ <string name="cat_servers_8a83e79349" translatable="false">Не подключена</string>
+ <string name="cat_servers_be7f94e32f" translatable="false">Нет серверов</string>
+ <string name="cat_servers_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_servers_e8ff3a1f3a" translatable="false">Панель VPS Router и свои VPS, которыми приложение управляет напрямую по SSH — даже когда панель недоступна.</string>
+ <string name="cat_servers_e8803bf826" translatable="false">Проверен %1$s</string>
+ <string name="cat_servers_3238d3a4de" translatable="false">Ретранслятор через панель</string>
+ <string name="cat_servers_9fb33aa2d1" translatable="false">Ретранслятор → %1$s (%1$s)</string>
+ <string name="cat_servers_556626e273" translatable="false">Свои серверы</string>
+ <string name="cat_servers_9d243943e6" translatable="false">Свой VPS по SSH (мастер)</string>
+ <string name="cat_servers_0b28d3207a" translatable="false">Серверы</string>
+ <string name="cat_servers_97ba26a51c" translatable="false">Серверы в панели</string>
+ <string name="cat_servers_2d42c52337" translatable="false">вход по адресу или QR</string>
+ <string name="cat_servers_4982526b47" translatable="false">не проверен</string>
+ <string name="cat_servers_18a921b91e" translatable="false">недоступен</string>
+ <string name="cat_servers_0976e83aa1" translatable="false">недоступна — данные из кэша (%1$s)</string>
+ <string name="cat_servers_46c9380413" translatable="false">нужен код 2FA</string>
+ <string name="cat_servers_d4e2d81d0f" translatable="false">онлайн</string>
+ <string name="cat_servers_f56ad78aaf" translatable="false">онлайн · устройств %1$s, серверов %1$s</string>
+ <string name="cat_servers_b394e855b3" translatable="false">подключение…</string>
+</resources>

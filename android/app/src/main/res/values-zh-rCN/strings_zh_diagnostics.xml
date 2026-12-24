@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_diagnostics_e3d66c860e">SSH %1$s:%1$s 无响应。</string>
+ <string name="cat_diagnostics_f53a955346">SSH %1$s:%1$s 有响应，耗时 %1$s 毫秒。</string>
+ <string name="cat_diagnostics_8e743b1da1">VPN 隧道</string>
+ <string name="cat_diagnostics_e408e738c3">VPN 隧道“%1$s”</string>
+ <string name="cat_diagnostics_4cd8540090">地址 %1$s</string>
+ <string name="cat_diagnostics_ad7979097a">诊断： </string>
+ <string name="cat_diagnostics_e0f61dc143">无法解析隧道“%1$s”中的域名。</string>
+ <string name="cat_diagnostics_4159fcff91">可用：%1$s</string>
+ <string name="cat_diagnostics_7066b86608">域名解析正常。</string>
+ <string name="cat_diagnostics_58bbc5a838">请点击主屏幕上的连接按钮。</string>
+ <string name="cat_diagnostics_5cf5cbe653">所有地址均无响应。</string>
+ <string name="cat_diagnostics_96afed090c">无法解析任何域名。</string>
+ <string name="cat_diagnostics_a6194c0a95">没有互联网连接或 DNS 被阻止。请使用服务器 IP 地址，或在设置中指定自定义 DNS。</string>
+ <string name="cat_diagnostics_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_diagnostics_b258889663">转发不可用：请在中继云防火墙中开放端口，或在服务器卡片中点击“重新应用”。</string>
+ <string name="cat_diagnostics_78f30f8039">%1$s 上的端口 %1$s 无响应。</string>
+ <string name="cat_diagnostics_09ad8ed14e">中继上的端口 %1$s 正在接受连接。</string>
+ <string name="cat_diagnostics_fdf919cb46">最近一次握手：%1$s 分钟前。</string>
+ <string name="cat_diagnostics_a4bff75b8b">请检查域名 DNS 记录，或在 Endpoint 中使用服务器 IP。</string>
+ <string name="cat_diagnostics_6ad6b9c9a1">中继 %1$s</string>
+ <string name="cat_diagnostics_0de7602004">握手：%1$s 秒前，已接收 %1$s KB。</string>
+ <string name="cat_diagnostics_88f55ac85d">服务器连接不稳定：运营商可能限制了 UDP。请尝试使用中继。</string>
+ <string name="cat_diagnostics_cdf7389730">服务器已关闭、SSH 使用其他端口，或此网络屏蔽了该地址（白名单限制）。管理服务器需要可用的连接方式，例如其他网络或中继。</string>
+ <string name="cat_diagnostics_d34ed0ab1b">此网络无法访问服务器，或 UDP 端口已关闭。请检查主机商防火墙，尝试“通过中继”或切换网络。</string>
+ <string name="cat_diagnostics_edb94c673b">隧道和自有服务器无需面板也能工作。如果面板受白名单限制，请添加中继地址作为备用地址。</string>
+ <string name="cat_diagnostics_137ae4fcce">隧道已启用，但尚未与服务器完成握手。</string>
+ <string name="cat_diagnostics_0044b91d72">隧道未连接。</string>
+ <string name="cat_diagnostics_7ec3959150">面板</string>
+ <string name="cat_diagnostics_6b9e6c2866">中继</string>
+ <string name="cat_diagnostics_98f5cacdb4">服务器</string>
+</resources>

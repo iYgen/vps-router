@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_update_20269f3cd6">}. Installed version — %1$s.</string>
+ <string name="cat_update_6f9f7d45af">The app cannot be updated without permission to install updates</string>
+ <string name="cat_update_8d8da2219a">Panel version</string>
+ <string name="cat_update_29ee0b18f6">Built-in</string>
+ <string name="cat_update_4dea2bba65">Version %1$s (%1$s) is available</string>
+ <string name="cat_update_1e316f17c6">Update %1$s available</string>
+ <string name="cat_update_e611152abf">Downloading %1$s%</string>
+ <string name="cat_update_9304573e6b">Source: ${st.source?.label ?: </string>
+ <string name="cat_update_1e4f33713f">Version %1$s found</string>
+ <string name="cat_update_603e460bf5">Update</string>
+ <string name="cat_update_c94eb82407">Update</string>
+ <string name="cat_update_d9b3f9c794">No updates — see details below the button</string>
+ <string name="cat_update_ee8eafb3c4">Updates come from GitHub and the VPS Router panel.</string>
+ <string name="cat_update_bd54852c08">Download error</string>
+ <string name="cat_update_e4424a6df6">Check</string>
+ <string name="cat_update_638f8008a1">Checking…</string>
+ <string name="cat_update_4fb77f3937">Installation scripts</string>
+ <string name="cat_update_086850a965">Installed</string>
+ <string name="cat_update_fce4149189">Latest version installed (checked %1$s)</string>
+ <string name="cat_update_d299d0493d">built into the app</string>
+</resources>

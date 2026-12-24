@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_connections_a3eada77d1">VPN 已开启</string>
+ <string name="cat_connections_d88fd68b6b">VPN 已关闭</string>
+ <string name="cat_connections_983824d9ca">未授予通知权限，无法在状态栏显示速度</string>
+ <string name="cat_connections_914a35c8bd">直连 · $proto</string>
+ <string name="cat_connections_a6468ef844">应用中只会显示此设备的连接：直连以及通过各个中继的连接。</string>
+ <string name="cat_connections_97c459a6bb">日志</string>
+ <string name="cat_connections_82e7f26168">哪台设备是这部手机？</string>
+ <string name="cat_connections_122f717650">菜单</string>
+ <string name="cat_connections_1f6664ec39">新设备</string>
+ <string name="cat_connections_bf22dfeeba">错误</string>
+ <string name="cat_connections_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_connections_19e4802956">正在连接…</string>
+ <string name="cat_connections_7996f71149">稍后</string>
+ <string name="cat_connections_e0dd5c17fb">在相机旁显示速度</string>
+ <string name="cat_connections_93275ac8c5">检查连接</string>
+ <string name="cat_connections_7221806199">状态栏速度显示已隐藏</string>
+ <string name="cat_connections_001fbcb3b1">VPN 开启时，速度会显示在状态栏中</string>
+ <string name="cat_connections_a0f5267975">隐藏相机旁的速度</string>
+ <string name="cat_connections_c2ccfcfe69">加速</string>
+ <string name="cat_connections_179e8abe5a">通过 %1$s · $proto</string>
+ <string name="cat_connections_c70be26e97">没有受支持的连接</string>
+ <string name="cat_connections_32dd2425ef">连接数：$n</string>
+</resources>

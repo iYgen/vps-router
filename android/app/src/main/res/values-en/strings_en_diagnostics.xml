@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_diagnostics_e3d66c860e">SSH %1$s:%1$s is not responding.</string>
+ <string name="cat_diagnostics_f53a955346">SSH %1$s:%1$s responds, %1$s ms.</string>
+ <string name="cat_diagnostics_8e743b1da1">VPN tunnel</string>
+ <string name="cat_diagnostics_e408e738c3">VPN tunnel “%1$s”</string>
+ <string name="cat_diagnostics_4cd8540090">Address %1$s</string>
+ <string name="cat_diagnostics_ad7979097a">Diagnostics: </string>
+ <string name="cat_diagnostics_e0f61dc143">The domain from tunnel “%1$s” cannot be resolved.</string>
+ <string name="cat_diagnostics_4159fcff91">Available: %1$s</string>
+ <string name="cat_diagnostics_7066b86608">Names resolve successfully.</string>
+ <string name="cat_diagnostics_58bbc5a838">Tap the connect button on the home screen.</string>
+ <string name="cat_diagnostics_5cf5cbe653">No address responds.</string>
+ <string name="cat_diagnostics_96afed090c">Unable to resolve any names.</string>
+ <string name="cat_diagnostics_a6194c0a95">No internet connection or DNS is blocked. Use server IP addresses or set custom DNS in settings.</string>
+ <string name="cat_diagnostics_3643a3bf7c">VPS Router panel</string>
+ <string name="cat_diagnostics_b258889663">Forwarding is not working: open the port in the relay’s cloud firewall or tap “Apply again” in its card.</string>
+ <string name="cat_diagnostics_78f30f8039">Port %1$s on %1$s is not responding.</string>
+ <string name="cat_diagnostics_09ad8ed14e">The relay port %1$s accepts connections.</string>
+ <string name="cat_diagnostics_fdf919cb46">Last handshake %1$s minutes ago.</string>
+ <string name="cat_diagnostics_a4bff75b8b">Check the domain’s DNS record or use the server IP in Endpoint.</string>
+ <string name="cat_diagnostics_6ad6b9c9a1">Relay %1$s</string>
+ <string name="cat_diagnostics_0de7602004">Handshake %1$s ago, received %1$s KB.</string>
+ <string name="cat_diagnostics_88f55ac85d">Connection to the server is unstable: UDP may be throttled by your carrier. Try a relay.</string>
+ <string name="cat_diagnostics_cdf7389730">The server is off, SSH uses another port, or its address is blocked on this network (allowlists). Management requires an available connection, such as another network or a relay.</string>
+ <string name="cat_diagnostics_d34ed0ab1b">The server is unreachable from this network or its UDP port is closed. Check the hosting provider’s firewall, try “via relay”, or use another network.</string>
+ <string name="cat_diagnostics_edb94c673b">Tunnels and your own servers work without the panel. If the panel is behind allowlists, add a relay address as a backup.</string>
+ <string name="cat_diagnostics_137ae4fcce">Tunnel is on, but there is no handshake with the server.</string>
+ <string name="cat_diagnostics_0044b91d72">Tunnel is not connected.</string>
+ <string name="cat_diagnostics_7ec3959150">panel</string>
+ <string name="cat_diagnostics_6b9e6c2866">relay</string>
+ <string name="cat_diagnostics_98f5cacdb4">server</string>
+</resources>

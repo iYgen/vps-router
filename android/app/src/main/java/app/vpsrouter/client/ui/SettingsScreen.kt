@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import app.vpsrouter.client.tunnel.BoxVpnService
 import app.vpsrouter.client.App
+import app.vpsrouter.client.MainActivity
+import app.vpsrouter.client.R
 import app.vpsrouter.client.BuildConfig
 import app.vpsrouter.client.data.AppLog
 import app.vpsrouter.client.diag.CheckResult
@@ -66,7 +68,7 @@ private fun SettingRow(title: String, sub: String?, onClick: (() -> Unit)? = nul
     verticalAlignment = Alignment.CenterVertically,
 ) {
     Column(Modifier.weight(1f)) {
-        Text(title)
+        Text(localizedUiText(title))
         sub?.let { Muted(it) }
     }
     trailing()
@@ -81,6 +83,7 @@ fun SettingsScreen(nav: NavController) {
     val scope = rememberCoroutineScope()
     val s = data.settings
     var dnsDialog by remember { mutableStateOf(false) }
+    var languageDialog by remember { mutableStateOf(false) }
     var mtuDialog by remember { mutableStateOf(false) }
     var killInfo by remember { mutableStateOf(false) }
     // Резервная копия: сначала пароль, затем выбор файла.
@@ -102,75 +105,85 @@ fun SettingsScreen(nav: NavController) {
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         pendingImport = runCatching { ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()
-        if (pendingImport == null) ctx.toast("Не удалось прочитать файл") else backupMode = "import"
+        if (pendingImport == null) ctx.toast(localizedUiText(ctx, "Не удалось прочитать файл")) else backupMode = "import"
     }
 
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Spacer(Modifier.height(12.dp))
-            Text("Настройки", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(localizedUiText("Настройки"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
         item {
             SectionCard {
-                Text("Подключение", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                SettingRow("Автоподключение", "При запуске приложения подключать последний туннель") {
+                SettingRow(ctx.getString(R.string.language), when (s.languageCode) {
+                    "en" -> ctx.getString(R.string.language_english)
+                    "zh" -> ctx.getString(R.string.language_chinese)
+                    else -> ctx.getString(R.string.language_russian)
+                }, onClick = { languageDialog = true })
+            }
+        }
+        item {
+            SectionCard {
+                Text(localizedUiText("Подключение"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                SettingRow(localizedUiText("Автоподключение"), localizedUiText("При запуске приложения подключать последний туннель")) {
                     Switch(s.autoConnect, { v -> app.repo.update { it.copy(settings = it.settings.copy(autoConnect = v)) } }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
-                SettingRow("Автовыбор протокола", "Если тип соединения заблокирован или «замораживается», перейти на следующий тип того же сервера") {
+                SettingRow(localizedUiText("Автовыбор протокола"), localizedUiText("Если тип соединения заблокирован или «замораживается», перейти на следующий тип того же сервера")) {
                     Switch(s.autoSwitch, { v -> app.repo.update { it.copy(settings = it.settings.copy(autoSwitch = v)) } }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
-                SettingRow("Резервный вход через CDN", "Если прямые типы заблокированы (мобильная сеть), автовыбор переходит на вход через CDN. Трафик через CDN платный") {
+                SettingRow(localizedUiText("Резервный вход через CDN"), localizedUiText("Если прямые типы заблокированы (мобильная сеть), автовыбор переходит на вход через CDN. Трафик через CDN платный")) {
                     Switch(s.cdnFront, { v -> app.repo.update { it.copy(settings = it.settings.copy(cdnFront = v)) } }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
                 val toggleSpeed = rememberSpeedToggle()
-                SettingRow("Скорость у камеры", "Входящая и исходящая скорость VPN в строке состояния") {
+                SettingRow(localizedUiText("Скорость у камеры"), localizedUiText("Входящая и исходящая скорость VPN в строке состояния")) {
                     Switch(s.speedInStatusBar, { toggleSpeed() }, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
-                SettingRow("Kill Switch", "Блокировать интернет, если VPN отключился", onClick = { killInfo = true })
-                SettingRow("DNS", s.dnsOverride.ifBlank { "Из конфигурации туннеля" }, onClick = { dnsDialog = true })
-                SettingRow("MTU", if (s.mtu > 0) s.mtu.toString() else "Автоматически", onClick = { mtuDialog = true })
-                SettingRow("Маршрутизация", "Профиль устройства и маршруты панели", onClick = { nav.navigate("routes") })
+                SettingRow("Kill Switch", localizedUiText("Блокировать интернет, если VPN отключился"), onClick = { killInfo = true })
+                SettingRow("DNS", if (s.dnsOverride.isBlank()) localizedUiText("Из конфигурации туннеля") else s.dnsOverride, onClick = { dnsDialog = true })
+                SettingRow("MTU", if (s.mtu > 0) s.mtu.toString() else localizedUiText("Автоматически"), onClick = { mtuDialog = true })
+                SettingRow(localizedUiText("Маршрутизация"), localizedUiText("Профиль устройства и маршруты панели"), onClick = { nav.navigate("routes") })
             }
         }
         item {
             SectionCard {
-                Text("Инфраструктура", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                Text(localizedUiText("Инфраструктура"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
                 SettingRow(
                     "Панель VPS Router",
                     when (panelState) {
-                        PanelState.ONLINE -> "Онлайн · ${app.panel.activeUrl}"
-                        PanelState.NOT_CONFIGURED -> "Не подключена"
-                        PanelState.NEED_2FA -> "Нужен код 2FA"
-                        PanelState.CONNECTING -> "Подключение…"
-                        PanelState.OFFLINE -> "Недоступна — автономный режим"
+                        PanelState.ONLINE -> localizedUiTextFormat(ctx, "Онлайн · \${app.panel.activeUrl}", app.panel.activeUrl.orEmpty())
+                        PanelState.NOT_CONFIGURED -> localizedUiText("Не подключена")
+                        PanelState.NEED_2FA -> localizedUiText("Нужен код 2FA")
+                        PanelState.CONNECTING -> localizedUiText("Подключение…")
+                        PanelState.OFFLINE -> localizedUiText("Недоступна — автономный режим")
                     },
                     onClick = { nav.navigate("panel") },
                 )
-                SettingRow("Проверить соединение", "DNS, серверы, ретрансляторы, панель", onClick = { nav.navigate("diagnostics") })
-                SettingRow("Журнал", "События подключения и операций на серверах", onClick = { nav.navigate("log") })
-                SettingRow("Права и данные", "Какие разрешения выданы, что хранится и куда приложение подключается", onClick = { nav.navigate("permissions") })
+                SettingRow(localizedUiText("Проверить соединение"), localizedUiText("DNS, серверы, ретрансляторы, панель"), onClick = { nav.navigate("diagnostics") })
+                SettingRow(localizedUiText("Журнал"), localizedUiText("События подключения и операций на серверах"), onClick = { nav.navigate("log") })
+                SettingRow(localizedUiText("Права и данные"), localizedUiText("Какие разрешения выданы, что хранится и куда приложение подключается"), onClick = { nav.navigate("permissions") })
             }
         }
         item {
             SectionCard {
-                Text("Резервная копия", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                Muted("Туннели, свои серверы (с SSH-ключами), панель и настройки — в одном файле, зашифрованном вашим паролем.")
+                Text(localizedUiText("Резервная копия"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                Muted(localizedUiText("Туннели, свои серверы (с SSH-ключами), панель и настройки — в одном файле, зашифрованном вашим паролем."))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    OutlinedButton(onClick = { backupMode = "export" }) { Text("Сохранить") }
-                    OutlinedButton(onClick = { importLauncher.launch(arrayOf("*/*")) }) { Text("Восстановить") }
+                    OutlinedButton(onClick = { backupMode = "export" }) { Text(localizedUiText("Сохранить")) }
+                    OutlinedButton(onClick = { importLauncher.launch(arrayOf("*/*")) }) { Text(localizedUiText("Восстановить")) }
                 }
             }
         }
         item { UpdateSection() }
         item {
             SectionCard {
-                Text("О приложении", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                Row2("Версия", BuildConfig.VERSION_NAME)
+                Text(localizedUiText("О приложении"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                Row2(localizedUiText("Версия"), BuildConfig.VERSION_NAME)
                 // Версии ядер не спрашиваем у нативных библиотек: их загрузка в главном потоке
                 // подвешивала экран и роняла приложение (два Go-ядра в одном процессе).
-                Row2("AmneziaWG", app.tunnels.backendVersion())
-                Row2("Ядра", BuildConfig.CORE_VERSIONS)
-                Row2("Туннелей / серверов", "${data.tunnels.size} / ${data.servers.size}")
+                val backendVersion = app.tunnels.backendVersion()
+                Row2(localizedUiText("AmneziaWG"), if (backendVersion == "загрузится при подключении") ctx.getString(R.string.backend_pending) else backendVersion)
+                Row2(localizedUiText("Ядра"), BuildConfig.CORE_VERSIONS)
+                Row2(localizedUiText("Туннелей / серверов"), "${data.tunnels.size} / ${data.servers.size}")
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -179,9 +192,31 @@ fun SettingsScreen(nav: NavController) {
     if (killInfo) AlertDialog(
         onDismissRequest = { killInfo = false },
         title = { Text("Kill Switch") },
-        text = { Muted("Android включает его системно: в настройках VPN откройте шестерёнку у «VPS Router» и включите «Постоянная VPN» и «Блокировать подключения без VPN». Тогда при обрыве туннеля трафик не уйдёт мимо него.") },
-        confirmButton = { TextButton(onClick = { killInfo = false; runCatching { ctx.startActivity(Intent(Settings.ACTION_VPN_SETTINGS)) }.onFailure { ctx.toast("Откройте Настройки → Сеть → VPN") } }) { Text("Открыть настройки VPN") } },
-        dismissButton = { TextButton(onClick = { killInfo = false }) { Text("Закрыть") } },
+        text = { Muted(localizedUiText("Android включает его системно: в настройках VPN откройте шестерёнку у «VPS Router» и включите «Постоянная VPN» и «Блокировать подключения без VPN». Тогда при обрыве туннеля трафик не уйдёт мимо него.")) },
+        confirmButton = { TextButton(onClick = { killInfo = false; runCatching { ctx.startActivity(Intent(Settings.ACTION_VPN_SETTINGS)) }.onFailure { ctx.toast(localizedUiText(ctx, "Откройте Настройки → Сеть → VPN")) } }) { Text(localizedUiText("Открыть настройки VPN")) } },
+        dismissButton = { TextButton(onClick = { killInfo = false }) { Text(localizedUiText("Закрыть")) } },
+    )
+
+    if (languageDialog) AlertDialog(
+        onDismissRequest = { languageDialog = false },
+        title = { Text(ctx.getString(R.string.language)) },
+        text = {
+            Column {
+                listOf(
+                    "ru" to ctx.getString(R.string.language_russian),
+                    "en" to ctx.getString(R.string.language_english),
+                    "zh" to ctx.getString(R.string.language_chinese),
+                ).forEach { (code, label) ->
+                    TextButton(onClick = {
+                        languageDialog = false
+                        scope.launch { app.repo.update { it.copy(settings = it.settings.copy(languageCode = code, languageChosen = true)) } }
+                        (ctx as? MainActivity)?.applyLanguage(code)
+                        (ctx as? MainActivity)?.recreate()
+                    }) { Text(if (s.languageCode == code) "✓ $label" else label) }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { languageDialog = false }) { Text(localizedUiText("Закрыть")) } },
     )
 
     if (dnsDialog) {
@@ -189,20 +224,20 @@ fun SettingsScreen(nav: NavController) {
         val valid = dns.isBlank() || dns.split(',').map { it.trim() }.all { Regex("""^[\d.]+$|^[0-9a-fA-F:]+$""").matches(it) }
         AlertDialog(
             onDismissRequest = { dnsDialog = false },
-            title = { Text("DNS-серверы") },
+            title = { Text(localizedUiText("DNS-серверы")) },
             text = {
                 Column {
-                    Field(dns, { dns = it }, "Через запятую", placeholder = "1.1.1.1, 8.8.8.8")
-                    Muted("Пусто — использовать DNS из конфигурации. Для туннелей панели VPS Router лучше оставить пустым: маршруты по доменам работают через DNS панели.")
+                    Field(dns, { dns = it }, localizedUiText("Через запятую"), placeholder = "1.1.1.1, 8.8.8.8")
+                    Muted(localizedUiText("Пусто — использовать DNS из конфигурации. Для туннелей панели VPS Router лучше оставить пустым: маршруты по доменам работают через DNS панели."))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf("1.1.1.1", "8.8.8.8", "9.9.9.9").forEach { d -> TextButton(onClick = { dns = d }) { Text(d, fontSize = 12.sp) } }
                     }
                 }
             },
             confirmButton = {
-                TextButton(enabled = valid, onClick = { dnsDialog = false; scope.launch { applySettings { it.copy(dnsOverride = dns.trim()) } } }) { Text("Сохранить") }
+                TextButton(enabled = valid, onClick = { dnsDialog = false; scope.launch { applySettings { it.copy(dnsOverride = dns.trim()) } } }) { Text(localizedUiText("Сохранить")) }
             },
-            dismissButton = { TextButton(onClick = { dnsDialog = false }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { dnsDialog = false }) { Text(localizedUiText("Отмена")) } },
         )
     }
 
@@ -216,17 +251,17 @@ fun SettingsScreen(nav: NavController) {
             title = { Text("MTU") },
             text = {
                 Column {
-                    Field(mtu, { mtu = it.filter(Char::isDigit) }, "От 1000 до 1500", placeholder = "1400")
-                    Muted("Пусто — автоматически. Уменьшите (1280–1380), если сайты открываются частично или зависают загрузки — так бывает в мобильных сетях.")
+                    Field(mtu, { mtu = it.filter(Char::isDigit) }, localizedUiText("От 1000 до 1500"), placeholder = "1400")
+                    Muted(localizedUiText("Пусто — автоматически. Уменьшите (1280–1380), если сайты открываются частично или зависают загрузки — так бывает в мобильных сетях."))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf("1280", "1380", "1420").forEach { d -> TextButton(onClick = { mtu = d }) { Text(d, fontSize = 12.sp) } }
                     }
                 }
             },
             confirmButton = {
-                TextButton(enabled = valid, onClick = { mtuDialog = false; scope.launch { applySettings { it.copy(mtu = n ?: 0) } } }) { Text("Сохранить") }
+                TextButton(enabled = valid, onClick = { mtuDialog = false; scope.launch { applySettings { it.copy(mtu = n ?: 0) } } }) { Text(localizedUiText("Сохранить")) }
             },
-            dismissButton = { TextButton(onClick = { mtuDialog = false }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { mtuDialog = false }) { Text(localizedUiText("Отмена")) } },
         )
     }
     backupMode?.let { mode ->
@@ -236,14 +271,14 @@ fun SettingsScreen(nav: NavController) {
         val export = mode == "export"
         AlertDialog(
             onDismissRequest = { backupMode = null; pendingImport = null },
-            title = { Text(if (export) "Пароль для копии" else "Восстановить из копии") },
+            title = { Text(if (export) localizedUiText("Пароль для копии") else localizedUiText("Восстановить из копии")) },
             text = {
                 Column {
-                    if (!export) Muted("Текущие туннели, серверы и настройки будут заменены данными из копии.")
-                    Field(pass, { pass = it }, "Пароль", password = true)
+                    if (!export) Muted(localizedUiText("Текущие туннели, серверы и настройки будут заменены данными из копии."))
+                    Field(pass, { pass = it }, localizedUiText("Пароль"), password = true)
                     if (export) {
-                        Field(pass2, { pass2 = it }, "Повторите пароль", password = true)
-                        Muted("Без этого пароля копию не восстановить.")
+                        Field(pass2, { pass2 = it }, localizedUiText("Повторите пароль"), password = true)
+                        Muted(localizedUiText("Без этого пароля копию не восстановить."))
                     }
                     err?.let { Text(it, color = Pal.danger, fontSize = 13.sp) }
                 }
@@ -260,14 +295,14 @@ fun SettingsScreen(nav: NavController) {
                             r.onSuccess {
                                 backupMode = null; pendingImport = null
                                 AppLog.i("Восстановлено из резервной копии")
-                                ctx.toast("Данные восстановлены")
+                                ctx.toast(localizedUiText(ctx, "Данные восстановлены"))
                                 if (app.repo.data.value.panel != null) app.panel.connect() else app.panel.forget()
                             }.onFailure { err = it.message }
                         }
                     }
-                }) { Text(if (export) "Выбрать файл" else "Восстановить") }
+                }) { Text(if (export) localizedUiText("Выбрать файл") else localizedUiText("Восстановить")) }
             },
-            dismissButton = { TextButton(onClick = { backupMode = null; pendingImport = null }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { backupMode = null; pendingImport = null }) { Text(localizedUiText("Отмена")) } },
         )
     }
 }
@@ -282,11 +317,11 @@ fun DiagnosticsScreen(nav: NavController) {
     LaunchedEffect(Unit) { run() }
 
     Column(Modifier.fillMaxSize()) {
-        BackBar("Проверка соединения", nav) { TextButton(enabled = !running, onClick = { run() }) { Text("Повторить") } }
+        BackBar(localizedUiText("Проверка соединения"), nav) { TextButton(enabled = !running, onClick = { run() }) { Text(localizedUiText("Повторить")) } }
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (running) item {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)); Muted("Проверяем DNS, серверы и панель…")
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)); Muted(localizedUiText("Проверяем DNS, серверы и панель…"))
                 }
             }
             results?.let { list ->
@@ -306,10 +341,10 @@ fun DiagnosticsScreen(nav: NavController) {
                                 CheckState.FAIL -> Icons.Filled.Error to Pal.danger
                             }
                             Icon(icon, null, tint = color, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(10.dp))
-                            Text(r.title, fontWeight = FontWeight.Medium)
+                            Text(localizedUiText(r.title), fontWeight = FontWeight.Medium)
                         }
-                        Muted(r.detail, Modifier.padding(top = 4.dp))
-                        r.fix?.let { Text("Что сделать: $it", fontSize = 13.sp, color = Pal.text, modifier = Modifier.padding(top = 4.dp)) }
+                        Muted(localizedUiText(r.detail), Modifier.padding(top = 4.dp))
+                        r.fix?.let { Text(localizedUiTextFormat("Что сделать: \$it", localizedUiText(it)), fontSize = 13.sp, color = Pal.text, modifier = Modifier.padding(top = 4.dp)) }
                     }
                 }
             }
@@ -323,11 +358,11 @@ fun LogScreen(nav: NavController) {
     val entries by AppLog.entries.collectAsState()
     val ctx = LocalContext.current
     Column(Modifier.fillMaxSize()) {
-        BackBar("Журнал", nav) {
-            TextButton(enabled = entries.isNotEmpty(), onClick = { ctx.shareText(entries.joinToString("\n"), "Журнал VPS Router") }) { Text("Поделиться") }
-            TextButton(enabled = entries.isNotEmpty(), onClick = { AppLog.clear() }) { Text("Очистить") }
+        BackBar(localizedUiText("Журнал"), nav) {
+            TextButton(enabled = entries.isNotEmpty(), onClick = { ctx.shareText(entries.joinToString("\n"), "Журнал VPS Router") }) { Text(localizedUiText("Поделиться")) }
+            TextButton(enabled = entries.isNotEmpty(), onClick = { AppLog.clear() }) { Text(localizedUiText("Очистить")) }
         }
-        if (entries.isEmpty()) Muted("Журнал пуст. Здесь появятся подключения, вход в панель и операции на серверах.", Modifier.padding(16.dp))
+        if (entries.isEmpty()) Muted(localizedUiText("Журнал пуст. Здесь появятся подключения, вход в панель и операции на серверах."), Modifier.padding(16.dp))
         else LogView(entries.map { e -> if (e.level == 'E') "ERROR " + e.toString() else e.toString() }, Modifier.padding(horizontal = 16.dp))
     }
 }

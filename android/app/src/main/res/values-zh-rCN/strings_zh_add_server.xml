@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_add_server_9b9a4ab28b">%1$s：报头已加密，S1–S4 填充 %1$s/%1$s/%1$s/%1$s，Jc=%1$s，首个数据包模拟 DNS 响应。可使用本应用、AmneziaVPN 5.0.1.5+ 或 AmneziaWG 3.1.4+ 连接。</string>
+ <string name="cat_add_server_0e7b42f604">IP 或域名</string>
+ <string name="cat_add_server_0bef8bc0bf">目标 IPv4 地址</string>
+ <string name="cat_add_server_940941a590">UDP 端口</string>
+ <string name="cat_add_server_3494b3599a">AmneziaWG VPN 服务器</string>
+ <string name="cat_add_server_443658dd2a">具有公网 IP 的 VPS 会将端口转发到你的主服务器（nftables DNAT，类似 VPS Router 的 relay-forward.sh）。采用端到端加密，中继上不运行 VPN 软件。</string>
+ <string name="cat_add_server_5433c9bf04">\n登录方式已切换为 SSH 密钥</string>
+ <string name="cat_add_server_93e3dbe82b">git clone + deploy/bootstrap.sh。安装后会打开向导链接，随后可在“面板”标签页连接面板。</string>
+ <string name="cat_add_server_5520e44fa4">面板地址已复制</string>
+ <string name="cat_add_server_b818a55e53">正在服务器上执行…</string>
+ <string name="cat_add_server_ef05d57959">完成</string>
+ <string name="cat_add_server_dc9450d2c2">下一步</string>
+ <string name="cat_add_server_005fb625b7">对于 VPS Router，请填写路由器入口端口（设置 →“设备连接协议”）：通常为 VLESS+Reality 的 443/tcp 和 AmneziaWG 的 UDP 端口。不要转发中继的 SSH 端口。</string>
+ <string name="cat_add_server_3eb6e4688a">面板域名（可选）</string>
+ <string name="cat_add_server_ef31b2c0b2">SSH 访问</string>
+ <string name="cat_add_server_48a568c314">其他服务器 — 手动输入 IP</string>
+ <string name="cat_add_server_a7a4033657">关闭</string>
+ <string name="cat_add_server_957e577ce2">首个客户端名称（此手机）</string>
+ <string name="cat_add_server_c2e313591c">前往隧道</string>
+ <string name="cat_add_server_4ab8a632f4">密钥（OpenSSH / PEM）</string>
+ <string name="cat_add_server_1ecddf40bf">复制</string>
+ <string name="cat_add_server_b8648edbfc">流量转发目标</string>
+ <string name="cat_add_server_e1f73e35ef">我的 AmneziaWG：%1$s（%1$s）</string>
+ <string name="cat_add_server_0918b4ba92">名称</string>
+ <string name="cat_add_server_e1b2e98883">非 root 用户：命令通过 sudo 执行（需要 sudo 密码或 NOPASSWD）。</string>
+ <string name="cat_add_server_03a077dd69">端口无效</string>
+ <string name="cat_add_server_f64e21e9cd">新服务器 · 第 %1$s 步，共 3 步</string>
+ <string name="cat_add_server_a27b21aa25">需要全新安装的 Ubuntu/Debian/RHEL VPS。安装程序会安装 PHP、nginx 和面板代码；sing-box、AmneziaWG 和证书等较复杂步骤由浏览器向导完成。</string>
+ <string name="cat_add_server_9b126710ba">打开向导</string>
+ <string name="cat_add_server_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_add_server_cb1a2074b3">密码</string>
+ <string name="cat_add_server_abbf1ffc6a">前往面板</string>
+ <string name="cat_add_server_1d4abb6dc3">连接已建立</string>
+ <string name="cat_add_server_2a5c42af7c">用户</string>
+ <string name="cat_add_server_90947197f8">端口</string>
+ <string name="cat_add_server_bf941c42d8">端口</string>
+ <string name="cat_add_server_57e72b5372">完成向导后，请在“面板”标签页登录。</string>
+ <string name="cat_add_server_39d67617cb">在此 VPS 上安装 AmneziaWG 并立即获取手机隧道。类似 AmneziaVPN 应用，但无需面板。</string>
+ <string name="cat_add_server_fc8c758ee6">私钥</string>
+ <string name="cat_add_server_d6d828dc88">测试连接</string>
+ <string name="cat_add_server_510df62b8d">中继（用于白名单网络）</string>
+ <string name="cat_add_server_c8ef877372">中继将流量从 %1$s 转发到 $targetIp。</string>
+ <string name="cat_add_server_dd56777a23">稍后可在服务器卡片中选择角色。</string>
+ <string name="cat_add_server_21ce36c65f">重新生成</string>
+ <string name="cat_add_server_e787406bed">创建 SSH 密钥并使用它登录（不会保存 root 密码）</string>
+ <string name="cat_add_server_28575000be">请在上方日志中查找向导链接。</string>
+ <string name="cat_add_server_43a9ecd421">仅保存访问凭据</string>
+ <string name="cat_add_server_79bae67314">此服务器的隧道已创建“通过中继”的副本。</string>
+ <string name="cat_add_server_fe4aaf13c9">隧道已添加到“隧道”标签页。如果主机商提供外部防火墙，请开放 UDP %1$s。</string>
+ <string name="cat_add_server_71612f1331">请至少指定一个端口</string>
+ <string name="cat_add_server_b7cd6fae08">安装</string>
+ <string name="cat_add_server_f5fd89874d">安装 VPS Router 面板</string>
+ <string name="cat_add_server_55709fb3c8">目标必须是 IPv4 地址</string>
+ <string name="cat_add_server_404b0d15d1">要在服务器上执行什么操作？</string>
+ <string name="cat_add_server_dfe1653ab1">要通过中继连接，请打开隧道 →“通过中继…”，或将中继地址添加为面板备用地址。</string>
+ <string name="cat_add_server_d4baa97cab">留空 = 使用 IP</string>
+</resources>

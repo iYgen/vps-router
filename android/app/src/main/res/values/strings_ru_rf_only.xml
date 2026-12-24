@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_rf_only_d1d8c6a7ad" translatable="false">Блокировать. Нужные адреса можно разрешить в журнале.</string>
+ <string name="cat_rf_only_215816bf42" translatable="false">Все</string>
+ <string name="cat_rf_only_67bf1d42cc" translatable="false">Выбрать приложения</string>
+ <string name="cat_rf_only_97c459a6bb" translatable="false">Журнал</string>
+ <string name="cat_rf_only_60cca8de64" translatable="false">Записей пока нет. Включите VPN (sing-box) и откройте отмеченные приложения.</string>
+ <string name="cat_rf_only_246777608b" translatable="false">Запрет</string>
+ <string name="cat_rf_only_135e8eeb73" translatable="false">Зарубежные</string>
+ <string name="cat_rf_only_22fbc997e0" translatable="false">Зарубежные адреса</string>
+ <string name="cat_rf_only_45c2dc0c44" translatable="false">Зарубежных обращений нет.</string>
+ <string name="cat_rf_only_a2893139f9" translatable="false">Изменить (%1$s)</string>
+ <string name="cat_rf_only_574d43b449" translatable="false">Наблюдение</string>
+ <string name="cat_rf_only_42796a42da" translatable="false">Отмеченные приложения никогда не ходят через VPN-сервер. Российские адреса — напрямую с телефона (с вашим российским IP), зарубежные — по режиму ниже. Журнал собирается сам, пока включён VPN.</string>
+ <string name="cat_rf_only_8965271d3c" translatable="false">Очистить</string>
+ <string name="cat_rf_only_61a39072a4" translatable="false">Пока не выбрано ни одного.</string>
+ <string name="cat_rf_only_39c4b42c8d" translatable="false">Приложения</string>
+ <string name="cat_rf_only_3caa594797" translatable="false">Пропускать напрямую (не через VPN) и записывать в журнал. Начните с этого: посмотрите, что нужно приложениям.</string>
+ <string name="cat_rf_only_d934f2a821" translatable="false">Разрешено: %1$s</string>
+ <string name="cat_rf_only_241ed4211a" translatable="false">Разрешить</string>
+ <string name="cat_rf_only_f0252ab4f2" translatable="false">Сейчас подключён AmneziaWG — правила «Только РФ» работают только с соединениями sing-box (VLESS, XHTTP, Hysteria2 и др.).</string>
+ <string name="cat_rf_only_0d0f3b4a30" translatable="false">Скрыты от VPN (идут мимо туннеля, правило к ним не применяется): </string>
+ <string name="cat_rf_only_ed5f830d04" translatable="false">Только РФ для приложений</string>
+ <string name="cat_rf_only_07cb650874" translatable="false">Убрать</string>
+ <string name="cat_rf_only_8d8f5aa47d" translatable="false">адресов: %1$s</string>
+ <string name="cat_rf_only_0cf38b0205" translatable="false">заблокировано: $it</string>
+ <string name="cat_rf_only_f59a737eee" translatable="false">зарубежных пропущено: $it</string>
+ <string name="cat_rf_only_efc7668df3" translatable="false">разрешено</string>
+</resources>

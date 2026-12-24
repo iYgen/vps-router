@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_root_d328e53dc4">主页</string>
+ <string name="cat_root_f817ef079e">已添加服务器：%1$s</string>
+ <string name="cat_root_73d358432b">路由</string>
+ <string name="cat_root_985b5e0f2c">设置</string>
+ <string name="cat_root_758b016814">面板已连接。如需更换，请在面板页面点击“退出”。</string>
+ <string name="cat_root_7840c9a54c">连接</string>
+ <string name="cat_root_7ddcd2a13c">服务器“%1$s”已添加</string>
+ <string name="cat_root_0b28d3207a">服务器</string>
+</resources>

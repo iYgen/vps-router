@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_read_failed">Не удалось прочитать файл</string>
+    <string name="import_scan_prompt">Наведите на QR-код конфигурации</string>
+    <string name="import_clipboard_empty">В буфере обмена нет ссылки — вставьте её вручную</string>
+    <string name="import_added_count">Добавлено серверов: %1$d</string>
+    <string name="import_scan_qr">Сканировать QR</string>
+    <string name="import_from_file">Импорт из файла</string>
+    <string name="import_paste_text">Вставить текст</string>
+    <string name="import_add_connection">Добавить соединение</string>
+    <string name="import_name_optional">Название (необязательно)</string>
+    <string name="import_link_json_conf">Ссылка, JSON или .conf</string>
+    <string name="import_supported_formats">Подходят: vless://, vmess://, trojan://, ss://, hysteria2://, tuic://, подписка (несколько ссылок или base64), JSON sing-box/Xray, конфиг AmneziaWG/WireGuard.</string>
+    <string name="import_save">Сохранить</string>
+    <string name="import_cancel">Отмена</string>
+    <string name="import_vpn_permission_required">Без разрешения на VPN подключение невозможно</string>
+</resources>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_panel_b3e94f8f65" translatable="false"> (панель)</string>
+ <string name="cat_panel_548e67f0e5" translatable="false">+ Ретранслятор через панель</string>
+ <string name="cat_panel_35d6d58e96" translatable="false">+ Устройство</string>
+ <string name="cat_panel_83a5ce4ecc" translatable="false">AmneziaWG (туннель в этом приложении)</string>
+ <string name="cat_panel_d1c3c3729c" translatable="false">Hysteria2 (ссылка)</string>
+ <string name="cat_panel_dd4c118c52" translatable="false">QR входа — в панели на странице «Приложение» или в этом приложении на другом телефоне (Панель → «QR для другого телефона»). Пароль вводить не нужно, сразу подтянутся соединения этого телефона.</string>
+ <string name="cat_panel_ab1f627451" translatable="false">QR для другого телефона</string>
+ <string name="cat_panel_12b812c213" translatable="false">QR не похож на адрес панели VPS Router</string>
+ <string name="cat_panel_f814b4dd0f" translatable="false">QR панели VPS Router</string>
+ <string name="cat_panel_abe071418a" translatable="false">VLESS+Reality (ссылка)</string>
+ <string name="cat_panel_8ad26bc51d" translatable="false">https://panel.example.com или http://1.2.3.4</string>
+ <string name="cat_panel_b98a83987b" translatable="false">«%1$s» будет удалено в панели, его конфиги перестанут работать.</string>
+ <string name="cat_panel_5031148c9d" translatable="false">«%1$s» — теперь этот телефон</string>
+ <string name="cat_panel_363fb881b7" translatable="false">«%1$s»: туннелей добавлено/обновлено $ok</string>
+ <string name="cat_panel_063e62e721" translatable="false">Адрес панели</string>
+ <string name="cat_panel_74dc166c9e" translatable="false">Адрес панели получен — введите пароль</string>
+ <string name="cat_panel_6748852413" translatable="false">В туннелях · обновить</string>
+ <string name="cat_panel_d5144287a9" translatable="false">Введите код из приложения-аутентификатора или код восстановления.</string>
+ <string name="cat_panel_8fc9ab2eeb" translatable="false">Войти</string>
+ <string name="cat_panel_df9d98ae5c" translatable="false">Вход в панель · 10 минут, один раз</string>
+ <string name="cat_panel_5690c2e63b" translatable="false">Выйти</string>
+ <string name="cat_panel_308dbe13ae" translatable="false">Выйти из панели?</string>
+ <string name="cat_panel_6aecfed782" translatable="false">Двухфакторная аутентификация</string>
+ <string name="cat_panel_4837d614f0" translatable="false">Добавить в туннели</string>
+ <string name="cat_panel_55d5903044" translatable="false">Добавление «%1$s» в туннели…</string>
+ <string name="cat_panel_894f342f8f" translatable="false">Добавлено $ok, ошибок $failed — см. журнал</string>
+ <string name="cat_panel_4dd0710707" translatable="false">Доверять самоподписанному сертификату (панель по IP)</string>
+ <string name="cat_panel_a9b5598fba" translatable="false">Если протокол выключен в панели, он будет включён автоматически.</string>
+ <string name="cat_panel_73befed253" translatable="false">Загрузка ссылки…</string>
+ <string name="cat_panel_dda58f68a1" translatable="false">Запасные адреса (по одному в строке)</string>
+ <string name="cat_panel_9b39cdffe6" translatable="false">Импорт %1$s…</string>
+ <string name="cat_panel_d54db3c5b1" translatable="false">Имя устройства</string>
+ <string name="cat_panel_1b3a63b288" translatable="false">Код</string>
+ <string name="cat_panel_1ecddf40bf" translatable="false">Копировать</string>
+ <string name="cat_panel_5be12bfe49" translatable="false">Логин</string>
+ <string name="cat_panel_29c93fc1a2" translatable="false">Логин, пароль и кэш панели будут удалены с телефона. Туннели останутся.</string>
+ <string name="cat_panel_b5cce4cd7b" translatable="false">Нет включённых протоколов</string>
+ <string name="cat_panel_3ad883cc3c" translatable="false">Нет данных в кэше</string>
+ <string name="cat_panel_1f6664ec39" translatable="false">Новое устройство</string>
+ <string name="cat_panel_603e460bf5" translatable="false">Обновить</string>
+ <string name="cat_panel_2cdfe930d9" translatable="false">Обновление…</string>
+ <string name="cat_panel_47023edf66" translatable="false">Открыть в приложении</string>
+ <string name="cat_panel_8fbe9b75cb" translatable="false">Отмена</string>
+ <string name="cat_panel_a4ee02a4c1" translatable="false">Отменить вход</string>
+ <string name="cat_panel_b66927e0fc" translatable="false">Отозвать</string>
+ <string name="cat_panel_bf22dfeeba" translatable="false">Ошибка</string>
+ <string name="cat_panel_cf2385df9a" translatable="false">ПК</string>
+ <string name="cat_panel_a119b7c934" translatable="false">Панель</string>
+ <string name="cat_panel_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_panel_d67a3d2443" translatable="false">Панель не подключена</string>
+ <string name="cat_panel_46c9dcde80" translatable="false">Панель недоступна — автономный режим</string>
+ <string name="cat_panel_cb1a2074b3" translatable="false">Пароль</string>
+ <string name="cat_panel_87ec3a36e9" translatable="false">Планшет</string>
+ <string name="cat_panel_5189135a61" translatable="false">Повторить</string>
+ <string name="cat_panel_87fe1b3fb2" translatable="false">Подключите свою панель: устройства, серверы и ретрансляторы будут доступны с телефона. Если панели нет или она недоступна — вкладка «Серверы» делает то же самое напрямую по SSH.</string>
+ <string name="cat_panel_27bca309f5" translatable="false">Подтвердить</string>
+ <string name="cat_panel_115765d605" translatable="false">Показаны данные из кэша (%1$s). Туннели работают без панели. Чтобы добраться до серверов при белых списках, на вкладке «Серверы» можно поднять ретранслятор на «белом» IP и добавить его адрес как запасной адрес панели.</string>
+ <string name="cat_panel_32c85b6648" translatable="false">Привязка…</string>
+ <string name="cat_panel_354281117e" translatable="false">Применение конфигурации…</string>
+ <string name="cat_panel_e15f960d93" translatable="false">Применить</string>
+ <string name="cat_panel_b3680d4b20" translatable="false">Протокол</string>
+ <string name="cat_panel_241ed4211a" translatable="false">Разрешить</string>
+ <string name="cat_panel_07e0103ef9" translatable="false">Релеи</string>
+ <string name="cat_panel_37e4b49045" translatable="false">Ретранслятор — «лёгкий» узел с белым IP, который пересылает порты входов роутера (nftables DNAT). Устройства получают дополнительные конфиги «через ретранслятор».</string>
+ <string name="cat_panel_4a65bf9c4b" translatable="false">Роутер</string>
+ <string name="cat_panel_bada8cdfe2" translatable="false">Серверов нет</string>
+ <string name="cat_panel_0b28d3207a" translatable="false">Серверы</string>
+ <string name="cat_panel_36fc49aa60" translatable="false">Сканировать QR панели</string>
+ <string name="cat_panel_ab721cb233" translatable="false">Создание устройства и применение конфигурации…</string>
+ <string name="cat_panel_e2be34974a" translatable="false">Создать</string>
+ <string name="cat_panel_bb67fa3d1a" translatable="false">Ссылка скопирована</string>
+ <string name="cat_panel_822f9fd9ba" translatable="false">Телефон</string>
+ <string name="cat_panel_d4a6795c19" translatable="false">Тип</string>
+ <string name="cat_panel_42a2500ffa" translatable="false">Туннель «%1$s» добавлен</string>
+ <string name="cat_panel_987b4d34bb" translatable="false">Удаление…</string>
+ <string name="cat_panel_be99b13612" translatable="false">Удалить</string>
+ <string name="cat_panel_1f8a20d141" translatable="false">Удалить устройство?</string>
+ <string name="cat_panel_b2b8a35e4b" translatable="false">Устройств нет. Создайте устройство с протоколом AmneziaWG — его конфиг сразу импортируется в туннели.</string>
+ <string name="cat_panel_2e29ee032c" translatable="false">Устройства</string>
+ <string name="cat_panel_7c58f14d96" translatable="false">Устройство «$name» создано</string>
+ <string name="cat_panel_24411187bf" translatable="false">Устройство не появилось — проверьте журнал панели</string>
+ <string name="cat_panel_8b57405cbd" translatable="false">Устройство создано, туннель добавлен</string>
+ <string name="cat_panel_462c97a14d" translatable="false">Это QR туннеля, а не панели — импортируйте его на главном экране</string>
+ <string name="cat_panel_b9632c63d4" translatable="false">Это мой телефон</string>
+ <string name="cat_panel_12f54477a3" translatable="false">Этот протокол работает в клиентах на ядре Xray/sing-box (v2rayNG, Hiddify, Happ). Откройте ссылку в таком приложении или отсканируйте QR.</string>
+ <string name="cat_panel_396b483b40" translatable="false">напр. адрес через ретранслятор</string>
+ <string name="cat_panel_b08874f482" translatable="false">настроен</string>
+ <string name="cat_panel_3943a0abb5" translatable="false">настройка</string>
+ <string name="cat_panel_6153e4ed39" translatable="false">не настроен</string>
+ <string name="cat_panel_bda5fc4dd1" translatable="false">недоступна</string>
+ <string name="cat_panel_d4e2d81d0f" translatable="false">онлайн</string>
+ <string name="cat_panel_48b0e6c678" translatable="false">отозвано</string>
+ <string name="cat_panel_30cad10d79" translatable="false">офлайн</string>
+ <string name="cat_panel_44d4090ae9" translatable="false">ошибка</string>
+ <string name="cat_panel_b394e855b3" translatable="false">подключение…</string>
+ <string name="cat_panel_3a3773866b" translatable="false">прокси</string>
+ <string name="cat_panel_6b9e6c2866" translatable="false">ретранслятор</string>
+ <string name="cat_panel_4037da5b81" translatable="false">роутер</string>
+ <string name="cat_panel_e15d947af3" translatable="false">этот телефон</string>
+</resources>

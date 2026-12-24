@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_update_20269f3cd6" translatable="false">}. Установленная версия — %1$s.</string>
+ <string name="cat_update_6f9f7d45af" translatable="false">Без разрешения на установку обновить приложение нельзя</string>
+ <string name="cat_update_8d8da2219a" translatable="false">Версия панели</string>
+ <string name="cat_update_29ee0b18f6" translatable="false">Встроенные</string>
+ <string name="cat_update_4dea2bba65" translatable="false">Доступна версия %1$s (%1$s)</string>
+ <string name="cat_update_1e316f17c6" translatable="false">Доступно обновление %1$s</string>
+ <string name="cat_update_e611152abf" translatable="false">Загрузка %1$s%</string>
+ <string name="cat_update_9304573e6b" translatable="false">Источник: ${st.source?.label ?: </string>
+ <string name="cat_update_1e4f33713f" translatable="false">Найдена версия %1$s</string>
+ <string name="cat_update_603e460bf5" translatable="false">Обновить</string>
+ <string name="cat_update_c94eb82407" translatable="false">Обновление</string>
+ <string name="cat_update_d9b3f9c794" translatable="false">Обновлений нет — подробности под кнопкой</string>
+ <string name="cat_update_ee8eafb3c4" translatable="false">Обновления приходят из GitHub и из панели VPS Router.</string>
+ <string name="cat_update_bd54852c08" translatable="false">Ошибка загрузки</string>
+ <string name="cat_update_e4424a6df6" translatable="false">Проверить</string>
+ <string name="cat_update_638f8008a1" translatable="false">Проверка…</string>
+ <string name="cat_update_4fb77f3937" translatable="false">Скрипты установки</string>
+ <string name="cat_update_086850a965" translatable="false">Установлена</string>
+ <string name="cat_update_fce4149189" translatable="false">Установлена последняя версия (проверено %1$s)</string>
+ <string name="cat_update_d299d0493d" translatable="false">встроенные в приложение</string>
+</resources>

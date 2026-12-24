@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_links_15c1ab5570">30 days %1$s</string>
+ <string name="cat_links_b64c46b4b6">Choose device</string>
+ <string name="cat_links_d2eb493ba9">There was no traffic through the panel in the last 24 hours. Statistics are collected while VPN is on.</string>
+ <string name="cat_links_db491ef503">Loading…</string>
+ <string name="cat_links_eb9b40bded">Internet</string>
+ <string name="cat_links_f94176e35a">Where traffic goes · 24 hours</string>
+ <string name="cat_links_0177a24ec3">The panel device for this phone has not been selected.</string>
+ <string name="cat_links_09827b695e">Update the panel to 1.2 — it does not provide statistics yet</string>
+ <string name="cat_links_111d4f61bd">Connect a panel or your own server to see the route and statistics here.</string>
+ <string name="cat_links_418def70a2">Relay</string>
+ <string name="cat_links_54646f9a5e">Sites</string>
+ <string name="cat_links_7840c9a54c">Connections</string>
+ <string name="cat_links_33ccd28bac">Today %1$s</string>
+ <string name="cat_links_460b59b99f">Now</string>
+ <string name="cat_links_5a03382f19">Server</string>
+ <string name="cat_links_8d25a3e15e">No connections yet</string>
+ <string name="cat_links_3234cca614">Phone connections</string>
+ <string name="cat_links_755f7fc506">Statistics will appear when the panel is online.</string>
+ <string name="cat_links_822f9fd9ba">Phone</string>
+ <string name="cat_links_b72de1b83d">How this phone’s traffic is routed and how much is used.</string>
+ <string name="cat_links_e94f255a89">not used yet</string>
+ <string name="cat_links_65dee62adf">per session %1$s</string>
+ <string name="cat_links_9982077479">used %1$s</string>
+ <string name="cat_links_6947861c68">no response</string>
+ <string name="cat_links_549006f790">disconnected</string>
+ <string name="cat_links_25ad3b1989">by panel routes</string>
+ <string name="cat_links_eb48f259c0">currently in use</string>
+ <string name="cat_links_483394ad22">traffic flowing</string>
+ <string name="cat_links_998733fea2">via $it</string>
+ <string name="cat_links_63939ce2f6">↑ %1$s/s</string>
+ <string name="cat_links_eacb5a197d">↓ %1$s/s</string>
+</resources>

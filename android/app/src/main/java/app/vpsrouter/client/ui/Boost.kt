@@ -101,21 +101,21 @@ fun BoostSheet(onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Bolt, null, tint = Pal.accent, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Ускорение", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(localizedUiText("Ускорение"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
-            Muted("Сделать своё соединение «главнее» в чужой сети нельзя: пометки приоритета провайдеры стирают. Зато можно убрать то, что тормозит на вашей стороне.")
+            Muted(localizedUiText("Сделать своё соединение «главнее» в чужой сети нельзя: пометки приоритета провайдеры стирают. Зато можно убрать то, что тормозит на вашей стороне."))
 
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Ускорение на серверах", fontWeight = FontWeight.SemiBold)
-                        Muted("BBR + fq: другой алгоритм скорости TCP вместо стандартного. Заметнее всего на мобильной сети и дальних серверах. Плюс автоподбор размера пакета — меньше «недогруженных» сайтов.")
+                        Text(localizedUiText("Ускорение на серверах"), fontWeight = FontWeight.SemiBold)
+                        Muted(localizedUiText("BBR + fq: другой алгоритм скорости TCP вместо стандартного. Заметнее всего на мобильной сети и дальних серверах. Плюс автоподбор размера пакета — меньше «недогруженных» сайтов."))
                     }
                     Switch(data.settings.netBoost, { apply(it) }, enabled = hasServers && !busy, colors = SwitchDefaults.colors(checkedTrackColor = Pal.accent))
                 }
-                if (!hasServers) Muted("Нужна панель VPS Router или свой сервер с доступом по SSH. На чужих серверах (добавленных ссылкой) настройки менять нельзя.")
+                if (!hasServers) Muted(localizedUiText("Нужна панель VPS Router или свой сервер с доступом по SSH. На чужих серверах (добавленных ссылкой) настройки менять нельзя."))
                 if (busy) Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted("Связываемся с серверами…")
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted(localizedUiText("Связываемся с серверами…"))
                 }
                 results?.forEach { r -> BoostRow(r) }
             }
@@ -125,21 +125,21 @@ fun BoostSheet(onDismiss: () -> Unit) {
             val group = current?.let { c -> connectionGroups(data).firstOrNull { g -> g.items.any { it.id == c.id } } }
             val udp = group?.items?.firstOrNull { isUdpProto(it) && it.id != current.id }
             SectionCard {
-                Text("Тип соединения", fontWeight = FontWeight.SemiBold)
+                Text(localizedUiText("Тип соединения"), fontWeight = FontWeight.SemiBold)
                 when {
-                    current == null -> Muted("Выберите сервер на главной.")
-                    isUdpProto(current) -> Muted("Сейчас «${connKind(current)}» — UDP-протокол, он хорошо держит скорость на мобильной сети.")
+                    current == null -> Muted(localizedUiText("Выберите сервер на главной."))
+                    isUdpProto(current) -> Muted(localizedUiTextFormat("Сейчас «\${connKind(current)}» — UDP-протокол, он хорошо держит скорость на мобильной сети.", connKind(current)))
                     udp != null -> {
-                        Muted("Сейчас «${connKind(current)}» (TCP). На мобильной сети с потерями обычно быстрее «${connKind(udp)}» — UDP почти не теряет скорость при потерях пакетов. Если UDP у оператора режут — вернитесь обратно.")
+                        Muted(localizedUiTextFormat("Сейчас «\${connKind(current)}» (TCP). На мобильной сети с потерями обычно быстрее «\${connKind(udp)}» — UDP почти не теряет скорость при потерях пакетов. Если UDP у оператора режут — вернитесь обратно.", connKind(current), connKind(udp)))
                         OutlinedButton(onClick = {
                             app.repo.update { it.copy(lastTunnelId = udp.id, groupDefaults = it.groupDefaults + (group.key to udp.id)) }
                             if (st.state == Tunnel.State.UP) scope.launch { app.tunnels.start(udp) }
-                        }) { Text("Переключить на «${connKind(udp)}»") }
+                        }) { Text(localizedUiTextFormat("Переключить на «\${connKind(udp)}»", connKind(udp))) }
                     }
-                    else -> Muted("Сейчас «${connKind(current)}». У этого сервера нет UDP-типа (AmneziaWG, Hysteria2) — его можно добавить в панели.")
+                    else -> Muted(localizedUiTextFormat("Сейчас «\${connKind(current)}». У этого сервера нет UDP-типа (AmneziaWG, Hysteria2) — его можно добавить в панели.", connKind(current)))
                 }
             }
-            Muted("Ещё помогает: уменьшить MTU в настройках, если сайты открываются не до конца, и выбрать сервер поближе.")
+            Muted(localizedUiText("Ещё помогает: уменьшить MTU в настройках, если сайты открываются не до конца, и выбрать сервер поближе."))
             Spacer(Modifier.height(12.dp))
         }
     }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_477e0814526a" translatable="false"> · типов: %1$s</string>
+ <string name="cat_7a61014ec59c" translatable="false"> · через $via</string>
+ <string name="cat_ae17c1c9c366" translatable="false">%1$s/с</string>
+ <string name="cat_83f8370e32d3" translatable="false">%1$s/с</string>
+ <string name="cat_96340cb5f3a8" translatable="false">Автовыбор: </string>
+ <string name="cat_7da677ad90ed" translatable="false">Вставьте ссылку, JSON или конфиг</string>
+ <string name="cat_0c6f38bb48b7" translatable="false">Выберите тип соединения — он станет основным для этого сервера</string>
+ <string name="cat_45ec81da8a83" translatable="false">Выбран</string>
+ <string name="cat_2fa400837b94" translatable="false">Добавьте сервер — после этого здесь появится кнопка подключения.</string>
+ <string name="cat_fd30527ac224" translatable="false">Мои серверы</string>
+ <string name="cat_e8513f3263d2" translatable="false">Не похоже ни на ссылку, ни на JSON, ни на конфиг WireGuard: %1$s</string>
+ <string name="cat_fff295d81593" translatable="false">Не удалось разобрать</string>
+ <string name="cat_940a024355c6" translatable="false">Панель VPS Router</string>
+ <string name="cat_7e427795b548" translatable="false">Подробнее</string>
+ <string name="cat_bd5e9cf0e8df" translatable="false">Серверы</string>
+ <string name="cat_64dcc2295f7e" translatable="false">Ссылка не распознана</string>
+ <string name="cat_34c8c3480c69" translatable="false">Типы соединения</string>
+ <string name="cat_174f5e79ca94" translatable="false">без ретранслятора</string>
+ <string name="cat_645d4056ce83" translatable="false">всего %1$s</string>
+ <string name="cat_7445b5c36416" translatable="false">всего %1$s</string>
+ <string name="cat_ac6f0c3cca64" translatable="false">импорт</string>
+ <string name="cat_126b4179c0e5" translatable="false">свой сервер</string>
+ <string name="cat_315365541aa1" translatable="false">через $it</string>
+ <string name="cat_bace19d8cd6f" translatable="false">через ретранслятор %1$s</string>
+</resources>

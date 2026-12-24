@@ -2,6 +2,7 @@ package app.vpsrouter.client
 
 import android.content.Intent
 import android.os.Bundle
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,9 +19,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyLanguage(App.instance.repo.data.value.settings.languageCode)
         enableEdgeToEdge()
         handleIntent(intent)
         setContent { VpsRouterTheme { AppRoot(this) } }
+    }
+
+    /** Apply the selected app language independently of the device language. */
+    fun applyLanguage(code: String) {
+        val locale = Locale.forLanguageTag(when (code) { "en" -> "en"; "zh" -> "zh-CN"; else -> "ru" })
+        Locale.setDefault(locale)
+        val configuration = resources.configuration
+        configuration.setLocale(locale)
+        @Suppress("DEPRECATION")
+        resources.updateConfiguration(configuration, resources.displayMetrics)
     }
 
     override fun onNewIntent(intent: Intent) {

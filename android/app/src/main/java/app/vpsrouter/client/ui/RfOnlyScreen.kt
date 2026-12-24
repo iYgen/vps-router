@@ -64,15 +64,15 @@ fun RfOnlyScreen(nav: NavController) {
     val active = data.tunnels.firstOrNull { it.id == app.tunnels.status.value.activeId }
 
     Column(Modifier.fillMaxSize()) {
-        BackBar("Только РФ для приложений", nav)
+        BackBar(localizedUiText("Только РФ для приложений"), nav)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Muted("Отмеченные приложения никогда не ходят через VPN-сервер. Российские адреса — напрямую с телефона (с вашим российским IP), зарубежные — по режиму ниже. Журнал собирается сам, пока включён VPN.")
+                Muted(localizedUiText("Отмеченные приложения никогда не ходят через VPN-сервер. Российские адреса — напрямую с телефона (с вашим российским IP), зарубежные — по режиму ниже. Журнал собирается сам, пока включён VPN."))
             }
             item {
                 SectionCard {
-                    Text("Приложения", fontWeight = FontWeight.SemiBold)
-                    if (s.rfOnlyApps.isEmpty()) Muted("Пока не выбрано ни одного.")
+                    Text(localizedUiText("Приложения"), fontWeight = FontWeight.SemiBold)
+                    if (s.rfOnlyApps.isEmpty()) Muted(localizedUiText("Пока не выбрано ни одного."))
                     else Muted(s.rfOnlyApps.joinToString(", ") { labels[it] ?: it })
                     val hidden = s.rfOnlyApps.filter { it in s.hiddenApps }
                     if (hidden.isNotEmpty()) Text(
@@ -80,12 +80,12 @@ fun RfOnlyScreen(nav: NavController) {
                         color = Pal.warn, fontSize = 12.sp,
                     )
                     Spacer(Modifier.height(6.dp))
-                    OutlinedButton(onClick = { nav.navigate("apps/rfonly") }) { Text(if (s.rfOnlyApps.isEmpty()) "Выбрать приложения" else "Изменить (${s.rfOnlyApps.size})") }
+                    OutlinedButton(onClick = { nav.navigate("apps/rfonly") }) { Text(if (s.rfOnlyApps.isEmpty()) localizedUiText("Выбрать приложения") else localizedUiTextFormat("Изменить (\${s.rfOnlyApps.size})", s.rfOnlyApps.size)) }
                 }
             }
             item {
                 SectionCard {
-                    Text("Зарубежные адреса", fontWeight = FontWeight.SemiBold)
+                    Text(localizedUiText("Зарубежные адреса"), fontWeight = FontWeight.SemiBold)
                     listOf(
                         Triple(false, "Наблюдение", "Пропускать напрямую (не через VPN) и записывать в журнал. Начните с этого: посмотрите, что нужно приложениям."),
                         Triple(true, "Запрет", "Блокировать. Нужные адреса можно разрешить в журнале."),
@@ -97,11 +97,11 @@ fun RfOnlyScreen(nav: NavController) {
                     }
                     if (s.rfOnlyAllow.isNotEmpty()) {
                         Spacer(Modifier.height(6.dp))
-                        Text("Разрешено: ${s.rfOnlyAllow.size}", fontWeight = FontWeight.Medium)
+                        Text(localizedUiTextFormat("Разрешено: \${s.rfOnlyAllow.size}", s.rfOnlyAllow.size), fontWeight = FontWeight.Medium)
                         s.rfOnlyAllow.forEach { a ->
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(a, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                                TextButton(onClick = { scope.launch { applySettings { it.copy(rfOnlyAllow = it.rfOnlyAllow - a) } } }) { Text("Убрать") }
+                                TextButton(onClick = { scope.launch { applySettings { it.copy(rfOnlyAllow = it.rfOnlyAllow - a) } } }) { Text(localizedUiText("Убрать")) }
                             }
                         }
                     }
@@ -113,8 +113,8 @@ fun RfOnlyScreen(nav: NavController) {
             }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Журнал", fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.weight(1f))
-                    TextButton(onClick = { AppTrafficLog.clear() }, enabled = log.isNotEmpty()) { Text("Очистить") }
+                    Text(localizedUiText("Журнал"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { AppTrafficLog.clear() }, enabled = log.isNotEmpty()) { Text(localizedUiText("Очистить")) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("problems" to "Зарубежные", "all" to "Все").forEach { (k, l) ->
@@ -124,7 +124,7 @@ fun RfOnlyScreen(nav: NavController) {
             }
             val shown = log.filter { filter == "all" || it.verdict == RfOnly.Verdict.FOREIGN.name || it.verdict == RfOnly.Verdict.BLOCKED.name }
             if (shown.isEmpty()) item {
-                Muted(if (log.isEmpty()) "Записей пока нет. Включите VPN (sing-box) и откройте отмеченные приложения." else "Зарубежных обращений нет.")
+                Muted(if (log.isEmpty()) localizedUiText("Записей пока нет. Включите VPN (sing-box) и откройте отмеченные приложения.") else localizedUiText("Зарубежных обращений нет."))
             }
             val byApp = shown.groupBy { it.pkg }.toList().sortedByDescending { (_, l) -> l.maxOf { it.last } }
             items(byApp, key = { it.first }) { (pkg, list) ->
@@ -151,8 +151,8 @@ fun RfOnlyScreen(nav: NavController) {
                             }
                             Spacer(Modifier.width(6.dp))
                             if (v == RfOnly.Verdict.FOREIGN || v == RfOnly.Verdict.BLOCKED) {
-                                if (allowed) Muted("разрешено")
-                                else TextButton(onClick = { scope.launch { applySettings { it.copy(rfOnlyAllow = (it.rfOnlyAllow + key).distinct()) } } }) { Text("Разрешить") }
+                                if (allowed) Muted(localizedUiText("разрешено"))
+                                else TextButton(onClick = { scope.launch { applySettings { it.copy(rfOnlyAllow = (it.rfOnlyAllow + key).distinct()) } } }) { Text(localizedUiText("Разрешить")) }
                             }
                         }
                     }

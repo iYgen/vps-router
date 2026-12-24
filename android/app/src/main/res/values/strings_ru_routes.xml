@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_routes_7876757f51" translatable="false">+ Добавить домен</string>
+ <string name="cat_routes_ffe2b53c04" translatable="false">В панели нет групп маршрутов.</string>
+ <string name="cat_routes_4c5b9ee2b1" translatable="false">Включение «%1$s»…</string>
+ <string name="cat_routes_ad854f6066" translatable="false">Все приложения</string>
+ <string name="cat_routes_24402240d9" translatable="false">Все, кроме выбранных</string>
+ <string name="cat_routes_5a04157c18" translatable="false">Выбранный сейчас сервер — не VPS Router: маршруты ниже действуют только при подключении через VPS Router.</string>
+ <string name="cat_routes_67bf1d42cc" translatable="false">Выбрать приложения</string>
+ <string name="cat_routes_4707369414" translatable="false">Выключение «%1$s»…</string>
+ <string name="cat_routes_ffdee0854d" translatable="false">Готово (%1$s)</string>
+ <string name="cat_routes_71038c53bb" translatable="false">Добавить</string>
+ <string name="cat_routes_24d73462e9" translatable="false">Добавление %1$s…</string>
+ <string name="cat_routes_3462bbce83" translatable="false">Добавлено. Нажмите «Применить», чтобы сервер начал использовать правило.</string>
+ <string name="cat_routes_46558f76e4" translatable="false">Домашняя сеть напрямую</string>
+ <string name="cat_routes_6d0b5e48e0" translatable="false">Домен</string>
+ <string name="cat_routes_e8e1a2f5ac" translatable="false">Домен в «%1$s»</string>
+ <string name="cat_routes_18ed752a74" translatable="false">Домены, по одному в строке</string>
+ <string name="cat_routes_fb77d02350" translatable="false">Исключения: всё равно через VPN</string>
+ <string name="cat_routes_5b88559167" translatable="false">Какие приложения этого телефона идут через VPN. Действует для любого сервера; включённый VPN переподключится сам.</string>
+ <string name="cat_routes_69abd70eee" translatable="false">МЭШ, банки, Госуслуги проверяют, включён ли VPN. Отмеченные приложения всегда идут напрямую и VPN не замечают — при любом режиме выше.</string>
+ <string name="cat_routes_c4f677099b" translatable="false">Маршрутизация по доменам работает через DNS: если приложение ходит по IP напрямую или использует свой DoH, правило может не сработать.</string>
+ <string name="cat_routes_73d358432b" translatable="false">Маршруты</string>
+ <string name="cat_routes_f96f1d7479" translatable="false">Маршруты VPS Router</string>
+ <string name="cat_routes_d5a630110f" translatable="false">Маршруты ещё не загружались.</string>
+ <string name="cat_routes_cdf9a6731f" translatable="false">Например, банк или игра идут напрямую</string>
+ <string name="cat_routes_ce2349dfed" translatable="false">Например, только браузер и YouTube</string>
+ <string name="cat_routes_6e9a8a0a02" translatable="false">Напрямую, мимо VPN</string>
+ <string name="cat_routes_1e3f000424" translatable="false">Напрямую: %1$s прил.</string>
+ <string name="cat_routes_d71875872c" translatable="false">Настроить</string>
+ <string name="cat_routes_480fae1c4b" translatable="false">Ничего не найдено</string>
+ <string name="cat_routes_603e460bf5" translatable="false">Обновить</string>
+ <string name="cat_routes_2cdfe930d9" translatable="false">Обновление…</string>
+ <string name="cat_routes_8fbe9b75cb" translatable="false">Отмена</string>
+ <string name="cat_routes_152043e3ef" translatable="false">Отметить российские приложения (%1$s})</string>
+ <string name="cat_routes_bf22dfeeba" translatable="false">Ошибка</string>
+ <string name="cat_routes_9138091527" translatable="false">Панель недоступна — показаны сохранённые маршруты (%1$s). Изменения станут доступны, когда панель ответит.</string>
+ <string name="cat_routes_7fdc7891e0" translatable="false">Поддомены тоже попадут в группу. После добавления нажмите «Применить».</string>
+ <string name="cat_routes_18b756fb08" translatable="false">Поиск приложения</string>
+ <string name="cat_routes_caa127b5b6" translatable="false">Поиск: группа или домен</string>
+ <string name="cat_routes_1049d68981" translatable="false">Пока ничего не выбрано — через VPN идут все приложения.</string>
+ <string name="cat_routes_e488fc2d6d" translatable="false">Приложений: %1$s · </string>
+ <string name="cat_routes_e9bc62e1e0" translatable="false">Применение на сервере…</string>
+ <string name="cat_routes_e15f960d93" translatable="false">Применить</string>
+ <string name="cat_routes_e7fb261692" translatable="false">Российские приложения (Ozon, банки, МЭШ…) никогда не ходят через VPN-сервер; зарубежные адреса — наблюдать или блокировать. Журнал: куда ходит каждое приложение.</string>
+ <string name="cat_routes_de4ba502bb" translatable="false">Российские сайты мимо VPN</string>
+ <string name="cat_routes_42d2b331bd" translatable="false">Российские сайты, которые заблокированы у провайдера или должны видеть адрес сервера. Поддомены включаются.</string>
+ <string name="cat_routes_5329f0afe6" translatable="false">Роутер, принтер, NAS (192.168.x.x, 10.x.x.x) доступны при включённом VPN</string>
+ <string name="cat_routes_48cd24c44a" translatable="false">Сайты .ru/.su/.рф, российские адреса и сервисы проверки IP открываются напрямую с телефона: адрес VPN-сервера им не виден, а приложения видят ваш обычный IP. Работает с соединениями sing-box.</string>
+ <string name="cat_routes_be7a54d35e" translatable="false">Самый простой и надёжный вариант</string>
+ <string name="cat_routes_c05b284cef" translatable="false">Скрыто от: %1$s прил.</string>
+ <string name="cat_routes_26410d5171" translatable="false">Скрыть VPN от</string>
+ <string name="cat_routes_9182eb88eb" translatable="false">Скрыть VPN от приложений</string>
+ <string name="cat_routes_b4d30cae52" translatable="false">Сохранить</string>
+ <string name="cat_routes_e9966f17cf" translatable="false">Только РФ</string>
+ <string name="cat_routes_ed5f830d04" translatable="false">Только РФ для приложений</string>
+ <string name="cat_routes_80e7418398" translatable="false">Только выбранные</string>
+ <string name="cat_routes_5cd42b2434" translatable="false">Только через VPN</string>
+ <string name="cat_routes_a8824f836a" translatable="false">Через VPN всё равно</string>
+ <string name="cat_routes_92d1ea806e" translatable="false">Через VPN всё равно: %1$s</string>
+ <string name="cat_routes_ee0f3de5b3" translatable="false">Через VPN идут</string>
+ <string name="cat_routes_9d356e76f9" translatable="false">Через VPN: %1$s прил.</string>
+ <string name="cat_routes_0fa81299e1" translatable="false">запрет</string>
+ <string name="cat_routes_a326b5f533" translatable="false">наблюдение</string>
+ <string name="cat_routes_f9efbd7707" translatable="false">напрямую</string>
+ <string name="cat_routes_cf05dcd4c6" translatable="false">обычно проверяет VPN</string>
+ <string name="cat_routes_5ebd04142b" translatable="false">панель онлайн</string>
+ <string name="cat_routes_2e2faebb47" translatable="false">правил: %1$s</string>
+ <string name="cat_routes_03e8ea1e40" translatable="false">российское приложение</string>
+ <string name="cat_routes_2ec22138ab" translatable="false">только просмотр</string>
+ <string name="cat_routes_80cf5b734e" translatable="false">… ещё %1$s</string>
+</resources>

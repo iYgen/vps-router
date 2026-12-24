@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_tunnel_detail_1395576d4a" translatable="false"> · ядро Xray</string>
+ <string name="cat_tunnel_detail_4bc8484bba" translatable="false"> · ядро sing-box</string>
+ <string name="cat_tunnel_detail_2ec159f201" translatable="false">QR и файл подходят для официальных AmneziaWG / AmneziaVPN на других устройствах.</string>
+ <string name="cat_tunnel_detail_b1b6daf4fb" translatable="false">QR-код</string>
+ <string name="cat_tunnel_detail_c159d81764" translatable="false">SNI (имя сервера TLS)</string>
+ <string name="cat_tunnel_detail_da82e80563" translatable="false">Адрес</string>
+ <string name="cat_tunnel_detail_4289b17137" translatable="false">Адрес сервера</string>
+ <string name="cat_tunnel_detail_572f8ba3db" translatable="false">Внимание: %1$s не пересылает UDP %1$s — добавьте порт в настройках ретранслятора</string>
+ <string name="cat_tunnel_detail_a7a4033657" translatable="false">Закрыть</string>
+ <string name="cat_tunnel_detail_56e46960c1" translatable="false">Источник</string>
+ <string name="cat_tunnel_detail_9d89aabf62" translatable="false">Конфиг</string>
+ <string name="cat_tunnel_detail_2a8646e79a" translatable="false">Конфиг скопирован</string>
+ <string name="cat_tunnel_detail_1ecddf40bf" translatable="false">Копировать</string>
+ <string name="cat_tunnel_detail_74a57e5d91" translatable="false">Копия через ретранслятор</string>
+ <string name="cat_tunnel_detail_1a9fb1f3cf" translatable="false">Назад</string>
+ <string name="cat_tunnel_detail_0918b4ba92" translatable="false">Название</string>
+ <string name="cat_tunnel_detail_114eb8fe54" translatable="false">Неверный конфиг: %1$s</string>
+ <string name="cat_tunnel_detail_c2fe2b6e1c" translatable="false">Нет настроенных ретрансляторов. Добавьте сервер с ролью «Ретранслятор» на вкладке «Серверы» — он будет пересылать порт этого туннеля на исходный сервер.</string>
+ <string name="cat_tunnel_detail_b5198f4a9d" translatable="false">Ниже «Редактировать» — полный JSON outbound для тонкой настройки.</string>
+ <string name="cat_tunnel_detail_f6f7258c3a" translatable="false">Обфускация AWG</string>
+ <string name="cat_tunnel_detail_c371174b88" translatable="false">Отпечаток (chrome, firefox, safari, edge, random…)</string>
+ <string name="cat_tunnel_detail_75160b86a8" translatable="false">Параметры</string>
+ <string name="cat_tunnel_detail_dc120821c2" translatable="false">Поделиться</string>
+ <string name="cat_tunnel_detail_90947197f8" translatable="false">Порт</string>
+ <string name="cat_tunnel_detail_b3680d4b20" translatable="false">Протокол</string>
+ <string name="cat_tunnel_detail_60922d8434" translatable="false">Профиль «%1$s» будет удалён с телефона. На сервере клиент останется.</string>
+ <string name="cat_tunnel_detail_e1aa12fc5f" translatable="false">Путь / имя сервиса</string>
+ <string name="cat_tunnel_detail_59792556fd" translatable="false">Редактировать</string>
+ <string name="cat_tunnel_detail_1297befc37" translatable="false">Режим XHTTP</string>
+ <string name="cat_tunnel_detail_418def70a2" translatable="false">Ретранслятор</string>
+ <string name="cat_tunnel_detail_5a03382f19" translatable="false">Сервер</string>
+ <string name="cat_tunnel_detail_4d20757ff3" translatable="false">Соединение из панели VPS Router: настройки приходят с сервера.</string>
+ <string name="cat_tunnel_detail_2fe8f2fd72" translatable="false">Сохранено</string>
+ <string name="cat_tunnel_detail_b4d30cae52" translatable="false">Сохранить</string>
+ <string name="cat_tunnel_detail_c5c9cd047a" translatable="false">Сохранить параметры</string>
+ <string name="cat_tunnel_detail_be99b13612" translatable="false">Удалить</string>
+ <string name="cat_tunnel_detail_aa047cb493" translatable="false">Удалить туннель?</string>
+ <string name="cat_tunnel_detail_a6ab0ad214" translatable="false">Через ретранслятор…</string>
+ <string name="cat_tunnel_detail_a861092dcf" translatable="false">включена</string>
+ <string name="cat_tunnel_detail_269e2fccc5" translatable="false">добавлено вручную</string>
+ <string name="cat_tunnel_detail_4771176506" translatable="false">нет (WireGuard)</string>
+ <string name="cat_tunnel_detail_d5b287b237" translatable="false">панель VPS Router</string>
+ <string name="cat_tunnel_detail_7f95d673e1" translatable="false">свой сервер</string>
+</resources>

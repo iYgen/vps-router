@@ -54,11 +54,11 @@ fun PanelRelayWizard(nav: NavController) {
     var done by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        BackBar("Ретранслятор через панель", nav)
+        BackBar(localizedUiText("Ретранслятор через панель"), nav)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionCard {
-                Text("Куда пересылать (роутер)", fontWeight = FontWeight.SemiBold)
-                if (routers.isEmpty()) Muted("В панели нет роутеров — обновите список на вкладке «Серверы».")
+                Text(localizedUiText("Куда пересылать (роутер)"), fontWeight = FontWeight.SemiBold)
+                if (routers.isEmpty()) Muted(localizedUiText("В панели нет роутеров — обновите список на вкладке «Серверы»."))
                 routers.forEach { r ->
                     Row(Modifier.fillMaxWidth().clickable { routerId = r.id }, verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(routerId == r.id, { routerId = r.id }); Text("${r.name} ${r.host?.let { "($it)" } ?: ""}", fontSize = 14.sp)
@@ -66,15 +66,15 @@ fun PanelRelayWizard(nav: NavController) {
                 }
             }
             SectionCard {
-                Text("Узел-ретранслятор (VPS с «белым» IP)", fontWeight = FontWeight.SemiBold)
-                Field(name, { name = it }, "Название")
-                Field(host, { host = it }, "IP или домен")
+                Text(localizedUiText("Узел-ретранслятор (VPS с «белым» IP)"), fontWeight = FontWeight.SemiBold)
+                Field(name, { name = it }, localizedUiText("Название"))
+                Field(host, { host = it }, localizedUiText("IP или домен"))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(port, { port = it.filter(Char::isDigit) }, "SSH-порт", Modifier.weight(1f), number = true)
-                    Field(user, { user = it }, "Пользователь", Modifier.weight(1f))
+                    Field(port, { port = it.filter(Char::isDigit) }, localizedUiText("SSH-порт"), Modifier.weight(1f), number = true)
+                    Field(user, { user = it }, localizedUiText("Пользователь"), Modifier.weight(1f))
                 }
-                Field(pass, { pass = it }, "Пароль SSH", password = true)
-                Muted("Пароль передаётся панели один раз: она создаст свой SSH-ключ и дальше ходит по ключу. Пароль нигде не сохраняется.")
+                Field(pass, { pass = it }, localizedUiText("Пароль SSH"), password = true)
+                Muted(localizedUiText("Пароль передаётся панели один раз: она создаст свой SSH-ключ и дальше ходит по ключу. Пароль нигде не сохраняется."))
             }
             Button(
                 enabled = !running && !done && routerId != null && host.isNotBlank() && pass.isNotEmpty(),
@@ -115,9 +115,9 @@ fun PanelRelayWizard(nav: NavController) {
                         running = false
                     }
                 },
-            ) { Text(if (running) "Выполняется…" else if (done) "Готово" else "Создать и настроить") }
+            ) { Text(if (running) localizedUiText("Выполняется…") else if (done) localizedUiText("Готово") else localizedUiText("Создать и настроить")) }
             if (log.isNotEmpty()) LogView(log)
-            Muted("Не забудьте открыть пересылаемые порты во внешнем файрволе облака ретранслятора.")
+            Muted(localizedUiText("Не забудьте открыть пересылаемые порты во внешнем файрволе облака ретранслятора."))
             Spacer(Modifier.height(24.dp))
         }
     }

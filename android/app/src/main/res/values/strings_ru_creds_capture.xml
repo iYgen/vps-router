@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_creds_capture_148cb5eae2" translatable="false"> Из буфера</string>
+ <string name="cat_creds_capture_3750623ea7" translatable="false"> Скриншот</string>
+ <string name="cat_creds_capture_52634eaee5" translatable="false"> Фото</string>
+ <string name="cat_creds_capture_18c92794dd" translatable="false">IP / адрес</string>
+ <string name="cat_creds_capture_a3c1284d95" translatable="false">Без камеры можно выбрать скриншот</string>
+ <string name="cat_creds_capture_a806b0a077" translatable="false">Буфер обмена пуст</string>
+ <string name="cat_creds_capture_854502cd37" translatable="false">Заполнить из письма хостера — IP и пароль найдутся сами:</string>
+ <string name="cat_creds_capture_dcbb76cef5" translatable="false">Не нашёл IP или пароль. Попробуйте снять крупнее или вставить текст письма.</string>
+ <string name="cat_creds_capture_4b86352196" translatable="false">Не удалось открыть изображение</string>
+ <string name="cat_creds_capture_7f43f377f1" translatable="false">Не удалось распознать текст: %1$s</string>
+ <string name="cat_creds_capture_8fbe9b75cb" translatable="false">Отмена</string>
+ <string name="cat_creds_capture_cb1a2074b3" translatable="false">Пароль</string>
+ <string name="cat_creds_capture_eca59dd499" translatable="false">Подставить</string>
+ <string name="cat_creds_capture_2a5c42af7c" translatable="false">Пользователь</string>
+ <string name="cat_creds_capture_90947197f8" translatable="false">Порт</string>
+ <string name="cat_creds_capture_04758d7d26" translatable="false">Проверьте, что найдено</string>
+ <string name="cat_creds_capture_4692051be0" translatable="false">Распознавание может ошибиться в похожих символах (0/O, l/1/I) — после подстановки проверьте поля.</string>
+ <string name="cat_creds_capture_4b19fd03e8" translatable="false">не найден</string>
+ <string name="cat_creds_capture_a2dffe8572" translatable="false">не найден (будет 22)</string>
+ <string name="cat_creds_capture_2c51f26d73" translatable="false">не найден (будет root)</string>
+</resources>

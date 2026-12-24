@@ -56,36 +56,36 @@ fun CredsCapture(onFound: (SshCreds) -> Unit) {
 
     fun recognize(uri: Uri) {
         busy = true
-        val img = runCatching { InputImage.fromFilePath(ctx, uri) }.getOrElse { busy = false; ctx.toast("Не удалось открыть изображение"); return }
+        val img = runCatching { InputImage.fromFilePath(ctx, uri) }.getOrElse { busy = false; ctx.toast(localizedUiText(ctx, "Не удалось открыть изображение")); return }
         val rec = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         rec.process(img)
             .addOnSuccessListener { r -> show(ctx, r.text) { found = it } }
-            .addOnFailureListener { ctx.toast("Не удалось распознать текст: ${it.message}") }
+            .addOnFailureListener { ctx.toast(localizedUiText(ctx, "Не удалось распознать текст: ${it.message}")) }
             .addOnCompleteListener { busy = false; rec.close(); if (uri == photoUri) runCatching { File(ctx.cacheDir, "ocr/shot.jpg").delete() } }
     }
 
     val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> photoUri?.let { if (ok) recognize(it) } }
     val camPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) photoUri?.let(takePhoto::launch) else ctx.toast("Без камеры можно выбрать скриншот")
+        if (ok) photoUri?.let(takePhoto::launch) else ctx.toast(localizedUiText(ctx, "Без камеры можно выбрать скриншот"))
     }
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(::recognize) }
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Muted("Заполнить из письма хостера — IP и пароль найдутся сами:")
+        Muted(localizedUiText("Заполнить из письма хостера — IP и пароль найдутся сами:"))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedButton(onClick = {
                 val f = File(ctx.cacheDir, "ocr").apply { mkdirs() }.let { File(it, "shot.jpg") }
                 photoUri = FileProvider.getUriForFile(ctx, ctx.packageName + ".updates", f)
                 askFirst(Perm.CAMERA) { camPerm.launch(Manifest.permission.CAMERA) }
-            }, enabled = !busy) { Icon(Icons.Filled.CameraAlt, null, Modifier.size(18.dp)); Text(" Фото") }
+            }, enabled = !busy) { Icon(Icons.Filled.CameraAlt, null, Modifier.size(18.dp)); Text(localizedUiText(" Фото")) }
             OutlinedButton(onClick = { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, enabled = !busy) {
-                Icon(Icons.Filled.Image, null, Modifier.size(18.dp)); Text(" Скриншот")
+                Icon(Icons.Filled.Image, null, Modifier.size(18.dp)); Text(localizedUiText(" Скриншот"))
             }
             OutlinedButton(onClick = {
                 val clip = (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)
                     ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
-                if (clip.isBlank()) ctx.toast("Буфер обмена пуст") else show(ctx, clip) { found = it }
-            }, enabled = !busy) { Icon(Icons.Filled.ContentPaste, null, Modifier.size(18.dp)); Text(" Из буфера") }
+                if (clip.isBlank()) ctx.toast(localizedUiText(ctx, "Буфер обмена пуст")) else show(ctx, clip) { found = it }
+            }, enabled = !busy) { Icon(Icons.Filled.ContentPaste, null, Modifier.size(18.dp)); Text(localizedUiText(" Из буфера")) }
             if (busy) CircularProgressIndicator(Modifier.size(24.dp).width(24.dp))
         }
     }
@@ -93,24 +93,24 @@ fun CredsCapture(onFound: (SshCreds) -> Unit) {
     found?.let { c ->
         AlertDialog(
             onDismissRequest = { found = null },
-            title = { Text("Проверьте, что найдено") },
+            title = { Text(localizedUiText("Проверьте, что найдено")) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row2("IP / адрес", c.host ?: "—")
-                    Row2("Порт", c.port ?: "не найден (будет 22)")
-                    Row2("Пользователь", c.user ?: "не найден (будет root)")
-                    Text("Пароль", color = Pal.muted)
+                    Row2(localizedUiText("IP / адрес"), c.host ?: "—")
+                    Row2(localizedUiText("Порт"), c.port ?: "не найден (будет 22)")
+                    Row2(localizedUiText("Пользователь"), c.user ?: "не найден (будет root)")
+                    Text(localizedUiText("Пароль"), color = Pal.muted)
                     Text(c.password ?: "не найден", fontFamily = FontFamily.Monospace)
-                    Muted("Распознавание может ошибиться в похожих символах (0/O, l/1/I) — после подстановки проверьте поля.")
+                    Muted(localizedUiText("Распознавание может ошибиться в похожих символах (0/O, l/1/I) — после подстановки проверьте поля."))
                 }
             },
-            confirmButton = { Button(onClick = { onFound(c); found = null }) { Text("Подставить") } },
-            dismissButton = { TextButton(onClick = { found = null }) { Text("Отмена") } },
+            confirmButton = { Button(onClick = { onFound(c); found = null }) { Text(localizedUiText("Подставить")) } },
+            dismissButton = { TextButton(onClick = { found = null }) { Text(localizedUiText("Отмена")) } },
         )
     }
 }
 
 private fun show(ctx: Context, text: String, set: (SshCreds) -> Unit) {
     val c = SshCreds.parse(text)
-    if (c.isEmpty) ctx.toast("Не нашёл IP или пароль. Попробуйте снять крупнее или вставить текст письма.") else set(c)
+    if (c.isEmpty) ctx.toast(localizedUiText(ctx, "Не нашёл IP или пароль. Попробуйте снять крупнее или вставить текст письма.")) else set(c)
 }

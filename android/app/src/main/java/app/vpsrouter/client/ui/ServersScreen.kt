@@ -53,8 +53,8 @@ fun ServersScreen(nav: NavController) {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Spacer(Modifier.height(12.dp))
-                Text("Серверы", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Muted("Панель VPS Router и свои VPS, которыми приложение управляет напрямую по SSH — даже когда панель недоступна.")
+                Text(localizedUiText("Серверы"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Muted(localizedUiText("Панель VPS Router и свои VPS, которыми приложение управляет напрямую по SSH — даже когда панель недоступна."))
             }
             item {
                 InfoRow(
@@ -69,11 +69,11 @@ fun ServersScreen(nav: NavController) {
                     },
                 ) { nav.navigate("panel") }
             }
-            item { Text("Свои серверы", fontWeight = FontWeight.SemiBold, fontSize = 17.sp) }
+            item { Text(localizedUiText("Свои серверы"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp) }
             if (data.servers.isEmpty()) item {
                 SectionCard {
-                    Text("Нет серверов", fontWeight = FontWeight.SemiBold)
-                    Muted("Нажмите «Добавить сервер»: укажите IP и пароль root от VPS — мастер проверит доступ и предложит, что на нём поднять.")
+                    Text(localizedUiText("Нет серверов"), fontWeight = FontWeight.SemiBold)
+                    Muted(localizedUiText("Нажмите «Добавить сервер»: укажите IP и пароль root от VPS — мастер проверит доступ и предложит, что на нём поднять."))
                 }
             }
             items(data.servers, key = { it.id }) { s ->
@@ -84,18 +84,18 @@ fun ServersScreen(nav: NavController) {
                             Muted("${s.sshUser}@${s.host}:${s.sshPort}" + (s.osInfo?.let { " · $it" } ?: ""))
                         }
                         when (s.status) {
-                            "online" -> StatusPill("онлайн", Pal.ok)
-                            "offline" -> StatusPill("недоступен", Pal.danger)
-                            else -> StatusPill("не проверен", Pal.muted)
+                            "online" -> StatusPill(localizedUiText("онлайн"), Pal.ok)
+                            "offline" -> StatusPill(localizedUiText("недоступен"), Pal.danger)
+                            else -> StatusPill(localizedUiText("не проверен"), Pal.muted)
                         }
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(roleTitle(s), fontSize = 13.sp, color = Pal.accent2)
-                    s.lastCheckAt?.let { Muted("Проверен ${ago(it)}") }
+                    s.lastCheckAt?.let { Muted(localizedUiTextFormat("Проверен \${ago(it)}", ago(it))) }
                 }
             }
             if (data.panelCache.servers.isNotEmpty()) {
-                item { Text("Серверы в панели", fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.padding(top = 6.dp)) }
+                item { Text(localizedUiText("Серверы в панели"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.padding(top = 6.dp)) }
                 items(data.panelCache.servers, key = { "p" + it.id }) { ps ->
                     SectionCard(Modifier.clickable { nav.navigate("panel") }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -115,11 +115,11 @@ fun ServersScreen(nav: NavController) {
                 onClick = { if (panelState == PanelState.ONLINE) fabMenu = true else nav.navigate("wizard") },
                 containerColor = Pal.accent,
                 icon = { Icon(Icons.Filled.Add, null) },
-                text = { Text("Добавить сервер") },
+                text = { Text(localizedUiText("Добавить сервер")) },
             )
             DropdownMenu(fabMenu, { fabMenu = false }) {
-                DropdownMenuItem(text = { Text("Свой VPS по SSH (мастер)") }, onClick = { fabMenu = false; nav.navigate("wizard") })
-                DropdownMenuItem(text = { Text("Ретранслятор через панель") }, onClick = { fabMenu = false; nav.navigate("panel-relay") })
+                DropdownMenuItem(text = { Text(localizedUiText("Свой VPS по SSH (мастер)")) }, onClick = { fabMenu = false; nav.navigate("wizard") })
+                DropdownMenuItem(text = { Text(localizedUiText("Ретранслятор через панель")) }, onClick = { fabMenu = false; nav.navigate("panel-relay") })
             }
         }
     }

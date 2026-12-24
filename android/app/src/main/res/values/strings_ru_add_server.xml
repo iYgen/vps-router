@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_add_server_9b9a4ab28b" translatable="false">%1$s: заголовки зашифрованы, паддинг S1–S4 %1$s/%1$s/%1$s/%1$s, Jc=%1$s, первый пакет похож на ответ DNS. Подключаться можно этим приложением, AmneziaVPN 5.0.1.5+ или AmneziaWG 3.1.4+.</string>
+ <string name="cat_add_server_0e7b42f604" translatable="false">IP или домен</string>
+ <string name="cat_add_server_0bef8bc0bf" translatable="false">IPv4 цели</string>
+ <string name="cat_add_server_940941a590" translatable="false">UDP-порт</string>
+ <string name="cat_add_server_3494b3599a" translatable="false">VPN-сервер AmneziaWG</string>
+ <string name="cat_add_server_443658dd2a" translatable="false">VPS с «белым» IP пересылает порты на ваш основной сервер (nftables DNAT, как relay-forward.sh в VPS Router). Шифрование сквозное, на ретрансляторе нет VPN-ПО.</string>
+ <string name="cat_add_server_5433c9bf04" translatable="false">\nВход переведён на SSH-ключ</string>
+ <string name="cat_add_server_93e3dbe82b" translatable="false">git clone + deploy/bootstrap.sh. После установки откроется ссылка мастера, затем панель можно подключить во вкладке «Панель».</string>
+ <string name="cat_add_server_5520e44fa4" translatable="false">Адрес панели скопирован</string>
+ <string name="cat_add_server_b818a55e53" translatable="false">Выполняется на сервере…</string>
+ <string name="cat_add_server_ef05d57959" translatable="false">Готово</string>
+ <string name="cat_add_server_dc9450d2c2" translatable="false">Далее</string>
+ <string name="cat_add_server_005fb625b7" translatable="false">Для VPS Router — порты входов роутера (Настройки → «Протоколы подключения устройств»): обычно 443/tcp для VLESS+Reality и UDP-порт AmneziaWG. SSH-порт ретранслятора пересылать нельзя.</string>
+ <string name="cat_add_server_3eb6e4688a" translatable="false">Домен панели (необязательно)</string>
+ <string name="cat_add_server_ef31b2c0b2" translatable="false">Доступ по SSH</string>
+ <string name="cat_add_server_48a568c314" translatable="false">Другой сервер — указать IP вручную</string>
+ <string name="cat_add_server_a7a4033657" translatable="false">Закрыть</string>
+ <string name="cat_add_server_957e577ce2" translatable="false">Имя первого клиента (этот телефон)</string>
+ <string name="cat_add_server_c2e313591c" translatable="false">К туннелям</string>
+ <string name="cat_add_server_4ab8a632f4" translatable="false">Ключ (OpenSSH / PEM)</string>
+ <string name="cat_add_server_1ecddf40bf" translatable="false">Копировать</string>
+ <string name="cat_add_server_b8648edbfc" translatable="false">Куда пересылать трафик</string>
+ <string name="cat_add_server_e1f73e35ef" translatable="false">Мой AmneziaWG: %1$s (%1$s)</string>
+ <string name="cat_add_server_0918b4ba92" translatable="false">Название</string>
+ <string name="cat_add_server_e1b2e98883" translatable="false">Не-root: команды выполняются через sudo (нужен пароль для sudo или NOPASSWD).</string>
+ <string name="cat_add_server_03a077dd69" translatable="false">Неверный порт</string>
+ <string name="cat_add_server_f64e21e9cd" translatable="false">Новый сервер · шаг %1$s из 3</string>
+ <string name="cat_add_server_a27b21aa25" translatable="false">Нужен свежий Ubuntu/Debian/RHEL-VPS. Установщик поставит PHP, nginx и код панели; тяжёлые шаги (sing-box, AmneziaWG, сертификат) выполнит браузерный мастер.</string>
+ <string name="cat_add_server_9b126710ba" translatable="false">Открыть мастер</string>
+ <string name="cat_add_server_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_add_server_cb1a2074b3" translatable="false">Пароль</string>
+ <string name="cat_add_server_abbf1ffc6a" translatable="false">Перейти к панели</string>
+ <string name="cat_add_server_1d4abb6dc3" translatable="false">Подключение установлено</string>
+ <string name="cat_add_server_2a5c42af7c" translatable="false">Пользователь</string>
+ <string name="cat_add_server_90947197f8" translatable="false">Порт</string>
+ <string name="cat_add_server_bf941c42d8" translatable="false">Порты</string>
+ <string name="cat_add_server_57e72b5372" translatable="false">После мастера войдите в панель на вкладке «Панель».</string>
+ <string name="cat_add_server_39d67617cb" translatable="false">Поставить AmneziaWG на этот VPS и сразу получить туннель на телефон. Как приложение AmneziaVPN, но без панели.</string>
+ <string name="cat_add_server_fc8c758ee6" translatable="false">Приватный ключ</string>
+ <string name="cat_add_server_d6d828dc88" translatable="false">Проверить подключение</string>
+ <string name="cat_add_server_510df62b8d" translatable="false">Ретранслятор (для белых списков)</string>
+ <string name="cat_add_server_c8ef877372" translatable="false">Ретранслятор пересылает %1$s → $targetIp. </string>
+ <string name="cat_add_server_dd56777a23" translatable="false">Роль можно выбрать позже в карточке сервера.</string>
+ <string name="cat_add_server_21ce36c65f" translatable="false">Сгенерировать заново</string>
+ <string name="cat_add_server_e787406bed" translatable="false">Создать SSH-ключ и дальше входить по нему (пароль root не хранится)</string>
+ <string name="cat_add_server_28575000be" translatable="false">Ссылку мастера найдите в журнале выше.</string>
+ <string name="cat_add_server_43a9ecd421" translatable="false">Только сохранить доступ</string>
+ <string name="cat_add_server_79bae67314" translatable="false">Туннели этого сервера получили копии «через ретранслятор».</string>
+ <string name="cat_add_server_fe4aaf13c9" translatable="false">Туннель добавлен на вкладку «Туннели». Откройте UDP %1$s во внешнем файрволе хостера, если он есть.</string>
+ <string name="cat_add_server_71612f1331" translatable="false">Укажите хотя бы один порт</string>
+ <string name="cat_add_server_b7cd6fae08" translatable="false">Установить</string>
+ <string name="cat_add_server_f5fd89874d" translatable="false">Установить панель VPS Router</string>
+ <string name="cat_add_server_55709fb3c8" translatable="false">Цель должна быть IPv4-адресом</string>
+ <string name="cat_add_server_404b0d15d1" translatable="false">Что сделать на сервере?</string>
+ <string name="cat_add_server_dfe1653ab1" translatable="false">Чтобы ходить через него, откройте туннель → «Через ретранслятор…», или добавьте адрес ретранслятора как запасной адрес панели.</string>
+ <string name="cat_add_server_d4baa97cab" translatable="false">пусто = по IP</string>
+</resources>

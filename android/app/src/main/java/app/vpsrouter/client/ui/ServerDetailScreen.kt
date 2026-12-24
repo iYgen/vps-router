@@ -73,18 +73,18 @@ fun ServerDetailScreen(id: String, nav: NavController) {
         BackBar(s.name, nav)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionCard {
-                Row2("Адрес", "${s.sshUser}@${s.host}:${s.sshPort}")
-                Row2("Вход", if (s.privateKey != null) "по SSH-ключу" else "по паролю")
-                Row2("Проверен", ago(s.lastCheckAt))
-                s.hostKeyFp?.let { Row2("Ключ хоста", it.takeLast(23)) }
+                Row2(localizedUiText("Адрес"), "${s.sshUser}@${s.host}:${s.sshPort}")
+                Row2(localizedUiText("Вход"), if (s.privateKey != null) "по SSH-ключу" else "по паролю")
+                Row2(localizedUiText("Проверен"), ago(s.lastCheckAt))
+                s.hostKeyFp?.let { Row2(localizedUiText("Ключ хоста"), it.takeLast(23)) }
                 Spacer(Modifier.height(4.dp))
                 Text(roleTitle(s), color = Pal.accent2, fontSize = 13.sp)
                 s.osInfo?.let { Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = Pal.muted, modifier = Modifier.padding(top = 4.dp)) }
                 Spacer(Modifier.height(6.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { act("Проверка…") { app.local.check(s); live = app.local.liveStatus(s.id) } }) { Text("Статус") }
-                    if (s.privateKey == null) OutlinedButton(onClick = { act("Перевод на ключ…") { app.local.switchToKey(s); ctx.toast("Теперь вход по ключу") } }) { Text("Перейти на ключ") }
-                    if (s.hostKeyFp != null) TextButton(onClick = { app.repo.updateServer(s.id) { it.copy(hostKeyFp = null) }; ctx.toast("Ключ хоста сброшен — запомнится при следующем подключении") }) { Text("Сбросить ключ хоста") }
+                    OutlinedButton(onClick = { act("Проверка…") { app.local.check(s); live = app.local.liveStatus(s.id) } }) { Text(localizedUiText("Статус")) }
+                    if (s.privateKey == null) OutlinedButton(onClick = { act("Перевод на ключ…") { app.local.switchToKey(s); ctx.toast(localizedUiText(ctx, "Теперь вход по ключу")) } }) { Text(localizedUiText("Перейти на ключ")) }
+                    if (s.hostKeyFp != null) TextButton(onClick = { app.repo.updateServer(s.id) { it.copy(hostKeyFp = null) }; ctx.toast(localizedUiText(ctx, "Ключ хоста сброшен — запомнится при следующем подключении")) }) { Text(localizedUiText("Сбросить ключ хоста")) }
                 }
             }
 
@@ -93,24 +93,24 @@ fun ServerDetailScreen(id: String, nav: NavController) {
                     CircularProgressIndicator(Modifier.height(16.dp).width(16.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted(it)
                 }
             }
-            live?.let { SectionCard { Text("Состояние на сервере", fontWeight = FontWeight.SemiBold); Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp) } }
+            live?.let { SectionCard { Text(localizedUiText("Состояние на сервере"), fontWeight = FontWeight.SemiBold); Text(it, fontFamily = FontFamily.Monospace, fontSize = 11.sp) } }
 
             when (s.role) {
                 ServerRole.AWG -> s.awg?.let { awg ->
                     SectionCard {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Клиенты AmneziaWG", fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                            Button(enabled = busy == null, onClick = { addClient = true }) { Text("+ Клиент") }
+                            Text(localizedUiText("Клиенты AmneziaWG"), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                            Button(enabled = busy == null, onClick = { addClient = true }) { Text(localizedUiText("+ Клиент")) }
                         }
-                        Muted("UDP ${awg.port} · сеть ${awg.subnetPrefix}.0/24 · интерфейс ${awg.iface}")
+                        Muted(localizedUiTextFormat("UDP \${awg.port} · сеть \${awg.subnetPrefix}.0/24 · интерфейс \${awg.iface}", awg.port, awg.subnetPrefix, awg.iface))
                         awg.peers.forEach { p ->
                             HorizontalDivider(Modifier.padding(vertical = 6.dp), color = Pal.surface2)
                             Text("${p.name} · ${p.ip}", fontWeight = FontWeight.Medium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                TextButton(onClick = { app.local.importPeerTunnel(s.id, p.id); ctx.toast("Туннель добавлен/обновлён") }) { Text("В туннели") }
+                                TextButton(onClick = { app.local.importPeerTunnel(s.id, p.id); ctx.toast(localizedUiText(ctx, "Туннель добавлен/обновлён")) }) { Text(localizedUiText("В туннели")) }
                                 TextButton(onClick = { qrPeer = p }) { Text("QR") }
-                                TextButton(onClick = { app.local.clientConfig(s.id, p.id)?.let { ctx.shareText(it, "${s.name}-${p.name}.conf") } }) { Text("Поделиться") }
-                                TextButton(enabled = busy == null, onClick = { delPeer = p }) { Text("Удалить", color = Pal.danger) }
+                                TextButton(onClick = { app.local.clientConfig(s.id, p.id)?.let { ctx.shareText(it, "${s.name}-${p.name}.conf") } }) { Text(localizedUiText("Поделиться")) }
+                                TextButton(enabled = busy == null, onClick = { delPeer = p }) { Text(localizedUiText("Удалить"), color = Pal.danger) }
                             }
                         }
                     }
@@ -121,51 +121,51 @@ fun ServerDetailScreen(id: String, nav: NavController) {
                             else "Старый профиль: Jc=${awg.obfs.jc} S1=${awg.obfs.s1} S2=${awg.obfs.s2}. Его проще распознать — переведите сервер на 3.1."
                         )
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (!awg.obfs.isV3) Button(enabled = busy == null, onClick = { upgrade = true }) { Text("Перейти на 3.1") }
-                            OutlinedButton(enabled = busy == null, onClick = { act("Переустановка AmneziaWG…") { app.local.deployAwg(s.id, awg.port, awg.obfs, null) { log += it } } }) { Text("Применить заново") }
-                            TextButton(onClick = { removeRole = true }) { Text("Удалить AWG", color = Pal.danger) }
+                            if (!awg.obfs.isV3) Button(enabled = busy == null, onClick = { upgrade = true }) { Text(localizedUiText("Перейти на 3.1")) }
+                            OutlinedButton(enabled = busy == null, onClick = { act("Переустановка AmneziaWG…") { app.local.deployAwg(s.id, awg.port, awg.obfs, null) { log += it } } }) { Text(localizedUiText("Применить заново")) }
+                            TextButton(onClick = { removeRole = true }) { Text(localizedUiText("Удалить AWG"), color = Pal.danger) }
                         }
                     }
                 }
 
                 ServerRole.RELAY -> s.relay?.let { r ->
                     SectionCard {
-                        Text("Ретранслятор", fontWeight = FontWeight.SemiBold)
-                        Row2("Цель", "${r.targetLabel} (${r.targetIp})")
-                        Row2("Порты", r.ports.joinToString())
+                        Text(localizedUiText("Ретранслятор"), fontWeight = FontWeight.SemiBold)
+                        Row2(localizedUiText("Цель"), "${r.targetLabel} (${r.targetIp})")
+                        Row2(localizedUiText("Порты"), r.ports.joinToString())
                         Spacer(Modifier.height(6.dp))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(enabled = busy == null, onClick = { editPorts = r.ports.joinToString(", ") }) { Text("Изменить порты") }
-                            OutlinedButton(enabled = busy == null, onClick = { act("Применение пересылки…") { app.local.deployRelay(s.id, r) { log += it } } }) { Text("Применить заново") }
-                            TextButton(onClick = { removeRole = true }) { Text("Снять пересылку", color = Pal.danger) }
+                            OutlinedButton(enabled = busy == null, onClick = { editPorts = r.ports.joinToString(", ") }) { Text(localizedUiText("Изменить порты")) }
+                            OutlinedButton(enabled = busy == null, onClick = { act("Применение пересылки…") { app.local.deployRelay(s.id, r) { log += it } } }) { Text(localizedUiText("Применить заново")) }
+                            TextButton(onClick = { removeRole = true }) { Text(localizedUiText("Снять пересылку"), color = Pal.danger) }
                         }
-                        Muted("Журнал новых подключений на узле: journalctl -k -g vpsr-relay (кнопка «Статус»).")
+                        Muted(localizedUiText("Журнал новых подключений на узле: journalctl -k -g vpsr-relay (кнопка «Статус»)."))
                     }
                 }
 
                 ServerRole.PANEL -> SectionCard {
-                    Text("Панель VPS Router установлена", fontWeight = FontWeight.SemiBold)
+                    Text(localizedUiText("Панель VPS Router установлена"), fontWeight = FontWeight.SemiBold)
                     s.panelInstallUrl?.let { u ->
                         Text(u, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = { ctx.openLink(u) }) { Text("Мастер установки") }
-                            OutlinedButton(onClick = { nav.navigate("panel") }) { Text("Подключить") }
+                            Button(onClick = { ctx.openLink(u) }) { Text(localizedUiText("Мастер установки")) }
+                            OutlinedButton(onClick = { nav.navigate("panel") }) { Text(localizedUiText("Подключить")) }
                         }
                     }
                 }
 
                 ServerRole.NONE -> SectionCard {
-                    Muted("У сервера нет роли. Добавьте его заново через мастер, чтобы выбрать роль, или удалите.")
+                    Muted(localizedUiText("У сервера нет роли. Добавьте его заново через мастер, чтобы выбрать роль, или удалите."))
                 }
             }
 
             if (log.isNotEmpty()) LogView(log)
             else s.lastLog?.let { last ->
-                SectionCard { Text("Последний журнал", fontWeight = FontWeight.SemiBold); LogView(last.lines()) }
+                SectionCard { Text(localizedUiText("Последний журнал"), fontWeight = FontWeight.SemiBold); LogView(last.lines()) }
             }
 
             Button(onClick = { delServer = true }, colors = ButtonDefaults.buttonColors(containerColor = Pal.surface2)) {
-                Text("Забыть сервер", color = Pal.danger)
+                Text(localizedUiText("Забыть сервер"), color = Pal.danger)
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -175,10 +175,10 @@ fun ServerDetailScreen(id: String, nav: NavController) {
         var n by remember { mutableStateOf("client-${(s.awg?.peers?.size ?: 0) + 1}") }
         AlertDialog(
             onDismissRequest = { addClient = false },
-            title = { Text("Новый клиент") },
-            text = { Column { Field(n, { n = it }, "Имя"); Muted("Конфиг сразу появится в туннелях; его можно отдать другому устройству QR-кодом.") } },
-            confirmButton = { TextButton(onClick = { addClient = false; act("Добавление клиента…") { app.local.addPeer(s.id, n.ifBlank { "client" }) { log += it } } }) { Text("Создать") } },
-            dismissButton = { TextButton(onClick = { addClient = false }) { Text("Отмена") } },
+            title = { Text(localizedUiText("Новый клиент")) },
+            text = { Column { Field(n, { n = it }, localizedUiText("Имя")); Muted(localizedUiText("Конфиг сразу появится в туннелях; его можно отдать другому устройству QR-кодом.")) } },
+            confirmButton = { TextButton(onClick = { addClient = false; act("Добавление клиента…") { app.local.addPeer(s.id, n.ifBlank { "client" }) { log += it } } }) { Text(localizedUiText("Создать")) } },
+            dismissButton = { TextButton(onClick = { addClient = false }) { Text(localizedUiText("Отмена")) } },
         )
     }
     qrPeer?.let { p -> app.local.clientConfig(s.id, p.id)?.let { QrDialog("${s.name} · ${p.name}", it) { qrPeer = null } } }
@@ -193,7 +193,7 @@ fun ServerDetailScreen(id: String, nav: NavController) {
             "Конфиги и QR, которые вы отправляли на другие устройства, перестанут работать: выдайте их заново. " +
             "На других устройствах нужен клиент с поддержкой 3.1: AmneziaVPN 5.0.1.5+ или AmneziaWG 3.1.4+.",
         "Перейти",
-        onConfirm = { act("Переход на AmneziaWG 3.1…") { app.local.upgradeAwgTo31(s.id) { log += it }; ctx.toast("Сервер переведён на AmneziaWG 3.1") } },
+        onConfirm = { act("Переход на AmneziaWG 3.1…") { app.local.upgradeAwgTo31(s.id) { log += it }; ctx.toast(localizedUiText(ctx, "Сервер переведён на AmneziaWG 3.1")) } },
     ) { upgrade = false }
     if (removeRole) ConfirmDialog(
         if (s.role == ServerRole.RELAY) "Снять пересылку?" else "Удалить AmneziaWG?",
@@ -212,17 +212,17 @@ fun ServerDetailScreen(id: String, nav: NavController) {
         var e by remember { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { editPorts = null },
-            title = { Text("Порты пересылки") },
-            text = { Column { Field(v, { v = it }, "Порты", placeholder = "443/tcp, 51820/udp"); e?.let { Text(it, color = Pal.danger, fontSize = 12.sp) } } },
+            title = { Text(localizedUiText("Порты пересылки")) },
+            text = { Column { Field(v, { v = it }, localizedUiText("Порты"), placeholder = "443/tcp, 51820/udp"); e?.let { Text(it, color = Pal.danger, fontSize = 12.sp) } } },
             confirmButton = {
                 TextButton(onClick = {
                     val list = runCatching { PortSpec.parseList(v) }.getOrElse { e = it.message; return@TextButton }
                     if (list.isEmpty()) { e = "Пустой список — используйте «Снять пересылку»"; return@TextButton }
                     editPorts = null
                     act("Применение пересылки…") { app.local.deployRelay(s.id, s.relay!!.copy(ports = list)) { log += it } }
-                }) { Text("Применить") }
+                }) { Text(localizedUiText("Применить")) }
             },
-            dismissButton = { TextButton(onClick = { editPorts = null }) { Text("Отмена") } },
+            dismissButton = { TextButton(onClick = { editPorts = null }) { Text(localizedUiText("Отмена")) } },
         )
     }
 }

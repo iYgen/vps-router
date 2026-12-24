@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_permissions_e170660afa" translatable="false">VPN-подключение</string>
+ <string name="cat_permissions_bcb7145199" translatable="false">VPS Router подключает телефон к вашему собственному серверу через VPN.</string>
+ <string name="cat_permissions_bd9fc60f36" translatable="false">Без него приложение не сможет подключиться — это его основная функция.</string>
+ <string name="cat_permissions_92d50178a4" translatable="false">Видны только приложения с иконкой на рабочем столе — чтобы вы могли выбрать, какие пускать через VPN или скрыть от VPN. Список не покидает телефон.</string>
+ <string name="cat_permissions_6b68a51d40" translatable="false">Выдаётся автоматически</string>
+ <string name="cat_permissions_c20d32323e" translatable="false">Дальше Android спросит сам — решение всегда можно изменить в «Настройки → Права и данные».</string>
+ <string name="cat_permissions_ca1018d9b0" translatable="false">Интернет и состояние сети</string>
+ <string name="cat_permissions_ac9b1450af" translatable="false">Камера</string>
+ <string name="cat_permissions_e33a11d4ad" translatable="false">Ключи туннелей, SSH-доступы к серверам и вход в панель хранятся зашифрованными (AES-256, ключ в защищённом хранилище Android). В облачный бэкап Android они не попадают.</string>
+ <string name="cat_permissions_bae5d9f509" translatable="false">Куда приложение подключается</string>
+ <string name="cat_permissions_f26d3bc22c" translatable="false">Можно отказаться: настройки вводятся вручную или из файла.</string>
+ <string name="cat_permissions_48b4a0a5d0" translatable="false">Можно отказаться: обновляйте приложение вручную.</string>
+ <string name="cat_permissions_95ec92d5db" translatable="false">Можно отказаться: скорость будет видна только внутри приложения.</string>
+ <string name="cat_permissions_d4fe5fffa3" translatable="false">Не сейчас</string>
+ <string name="cat_permissions_3e8618e220" translatable="false">Не согласен</string>
+ <string name="cat_permissions_29ed83869f" translatable="false">Нет рекламы, аналитики и сбора данных. Не читает контакты, SMS и местоположение; из файлов — только тот, что вы сами выберете для импорта. Ключи и доступы хранятся на телефоне в зашифрованном виде.</string>
+ <string name="cat_permissions_442c385f51" translatable="false">Нужно разрешение: %1$s</string>
+ <string name="cat_permissions_d785b9dc33" translatable="false">Обращение к github.com раз в 6 часов</string>
+ <string name="cat_permissions_5e7eb30fa9" translatable="false">Обязательно</string>
+ <string name="cat_permissions_58773a82ab" translatable="false">Открыть настройки Android</string>
+ <string name="cat_permissions_d2d3db16d2" translatable="false">Отозвать в настройках Android</string>
+ <string name="cat_permissions_cbaa74dff7" translatable="false">По желанию — спросим, когда понадобится</string>
+ <string name="cat_permissions_04ac1fd269" translatable="false">Подключение к вашим серверам и панели, переподключение при смене Wi-Fi/мобильной сети.</string>
+ <string name="cat_permissions_59589fe2a5" translatable="false">Подробнее</string>
+ <string name="cat_permissions_69312363b7" translatable="false">Показать условия ещё раз</string>
+ <string name="cat_permissions_017f93dcd3" translatable="false">Показывать скорость VPN в строке состояния, а на Android 16+ — в «островке» у камеры, если вы включите эту функцию.</string>
+ <string name="cat_permissions_692225fd87" translatable="false">Права и данные</string>
+ <string name="cat_permissions_435a17f2a4" translatable="false">Прежде чем начать</string>
+ <string name="cat_permissions_6091a590b4" translatable="false">При входе в панель по QR-коду пароль не хранится: приложение получает отдельный ключ, его можно отозвать в панели.</string>
+ <string name="cat_permissions_5d28f3a940" translatable="false">Приложение просит только то, без чего не работает нужная вам функция. Обязательное — одно: VPN.</string>
+ <string name="cat_permissions_2350dc989b" translatable="false">Проверять обновления в GitHub</string>
+ <string name="cat_permissions_fa9c70b9ec" translatable="false">Раз в 6 часов при запуске. GitHub видит ваш IP-адрес, как при открытии любого сайта.</string>
+ <string name="cat_permissions_241ed4211a" translatable="false">Разрешить</string>
+ <string name="cat_permissions_38f3879f09" translatable="false">Резервную копию вы делаете сами — файл шифруется вашим паролем.</string>
+ <string name="cat_permissions_be952c9e0d" translatable="false">Согласен</string>
+ <string name="cat_permissions_b5c0122e26" translatable="false">Создать защищённый туннель до вашего сервера. Android покажет ключ в строке состояния, пока VPN включён.</string>
+ <string name="cat_permissions_6315b5056b" translatable="false">Список приложений</string>
+ <string name="cat_permissions_c6880226f6" translatable="false">Только чтобы отсканировать QR-код панели или туннеля. Снимки не сохраняются и никуда не отправляются.</string>
+ <string name="cat_permissions_d4baf8f6b1" translatable="false">Уведомления</string>
+ <string name="cat_permissions_3c0b8bc2d9" translatable="false">Установить новую версию VPS Router, скачанную из GitHub или вашей панели. Каждую установку вы подтверждаете сами.</string>
+ <string name="cat_permissions_7685139e29" translatable="false">Установка обновлений</string>
+ <string name="cat_permissions_3e951b7587" translatable="false">Чего приложение не делает</string>
+ <string name="cat_permissions_70cabde560" translatable="false">Что хранится на телефоне</string>
+ <string name="cat_permissions_e6d7bbe56f" translatable="false">не выдано</string>
+ <string name="cat_permissions_33b5f7788d" translatable="false">обязательно</string>
+ <string name="cat_permissions_322552a943" translatable="false">по желанию</string>
+ <string name="cat_permissions_efc7668df3" translatable="false">разрешено</string>
+ <string name="cat_permissions_c6770aa27a" translatable="false">• GitHub (raw.githubusercontent.com) — проверка и загрузка обновлений, если включено ниже.</string>
+ <string name="cat_permissions_7d8d1e1e16" translatable="false">• VPN-подключение — Android спросит при первом включении.</string>
+ <string name="cat_permissions_ed9830aae3" translatable="false">• Больше никуда: нет рекламы, аналитики, сбора статистики и сторонних SDK.</string>
+ <string name="cat_permissions_bc7bb41718" translatable="false">• Ваши серверы и ваша панель VPS Router — по адресам, которые вы добавили.</string>
+ <string name="cat_permissions_f3c524a233" translatable="false">• Камера — только для сканирования QR.</string>
+ <string name="cat_permissions_a91b506134" translatable="false">• Уведомления — скорость в строке состояния.</string>
+ <string name="cat_permissions_565e7b7d12" translatable="false">• Установка обновлений — каждую установку подтверждаете вы.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_boost_7c9d802770" translatable="false">BBR + fq: другой алгоритм скорости TCP вместо стандартного. Заметнее всего на мобильной сети и дальних серверах. Плюс автоподбор размера пакета — меньше «недогруженных» сайтов.</string>
+ <string name="cat_boost_d323528066" translatable="false">Выберите сервер на главной.</string>
+ <string name="cat_boost_5fa6942617" translatable="false">Ещё помогает: уменьшить MTU в настройках, если сайты открываются не до конца, и выбрать сервер поближе.</string>
+ <string name="cat_boost_c4d3f3631d" translatable="false">Нужна панель VPS Router или свой сервер с доступом по SSH. На чужих серверах (добавленных ссылкой) настройки менять нельзя.</string>
+ <string name="cat_boost_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_boost_a6634df361" translatable="false">Переключить на «%1$s»</string>
+ <string name="cat_boost_1ac93c11da" translatable="false">Связываемся с серверами…</string>
+ <string name="cat_boost_c6bfc92de3" translatable="false">Сделать своё соединение «главнее» в чужой сети нельзя: пометки приоритета провайдеры стирают. Зато можно убрать то, что тормозит на вашей стороне.</string>
+ <string name="cat_boost_29405ba92a" translatable="false">Сейчас «%1$s» (TCP). На мобильной сети с потерями обычно быстрее «%1$s» — UDP почти не теряет скорость при потерях пакетов. Если UDP у оператора режут — вернитесь обратно.</string>
+ <string name="cat_boost_2217d30a60" translatable="false">Сейчас «%1$s» — UDP-протокол, он хорошо держит скорость на мобильной сети.</string>
+ <string name="cat_boost_4a76febe8f" translatable="false">Сейчас «%1$s». У этого сервера нет UDP-типа (AmneziaWG, Hysteria2) — его можно добавить в панели.</string>
+ <string name="cat_boost_afaca3a52a" translatable="false">Тип соединения</string>
+ <string name="cat_boost_c2ccfcfe69" translatable="false">Ускорение</string>
+ <string name="cat_boost_48d14dc124" translatable="false">Ускорение на серверах</string>
+ <string name="cat_boost_393ef6e7f6" translatable="false">выключено (${r.cc ?: </string>
+ <string name="cat_boost_e7d8944241" translatable="false">панель сейчас недоступна</string>
+ <string name="cat_boost_16ab078313" translatable="false">панель старой версии — обновите её</string>
+ <string name="cat_boost_8d54d6e36f" translatable="false">работает: %1$s + %1$s</string>
+</resources>

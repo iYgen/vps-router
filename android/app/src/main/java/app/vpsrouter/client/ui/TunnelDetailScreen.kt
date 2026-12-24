@@ -49,8 +49,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BackBar(title: String, nav: NavController, actions: @Composable () -> Unit = {}) = TopAppBar(
-    title = { Text(title, maxLines = 1) },
-    navigationIcon = { IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Назад") } },
+    title = { Text(localizedUiText(title), maxLines = 1) },
+    navigationIcon = { IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, localizedUiText("Назад")) } },
     actions = { actions() },
     colors = TopAppBarDefaults.topAppBarColors(containerColor = Pal.bg),
 )
@@ -81,15 +81,15 @@ fun TunnelDetailScreen(id: String, nav: NavController) {
         BackBar(t.name, nav)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionCard {
-                Field(name, { name = it }, "Название")
-                (if (t.isSingbox) BoxConfig.endpointOf(t.config) else AwgFactory.endpointOf(t.config))?.let { (h, p) -> Row2("Сервер", "$h:$p") }
-                Row2("Протокол", connKind(t).substringAfter("· ", connKind(t)) + when { !t.isSingbox -> ""; BoxConfig.isXray(t.config) -> " · ядро Xray"; else -> " · ядро sing-box" })
-                Row2("Источник", when (t.source) { "panel" -> "панель VPS Router"; "local" -> "свой сервер"; else -> "добавлено вручную" })
-                t.via?.let { Row2("Ретранслятор", it) }
+                Field(name, { name = it }, localizedUiText("Название"))
+                (if (t.isSingbox) BoxConfig.endpointOf(t.config) else AwgFactory.endpointOf(t.config))?.let { (h, p) -> Row2(localizedUiText("Сервер"), "$h:$p") }
+                Row2(localizedUiText("Протокол"), connKind(t).substringAfter("· ", connKind(t)) + when { !t.isSingbox -> ""; BoxConfig.isXray(t.config) -> " · ядро Xray"; else -> " · ядро sing-box" })
+                Row2(localizedUiText("Источник"), when (t.source) { "panel" -> "панель VPS Router"; "local" -> "свой сервер"; else -> "добавлено вручную" })
+                t.via?.let { Row2(localizedUiText("Ретранслятор"), it) }
                 val parsed = remember(t.config) { if (t.isSingbox) null else runCatching { TunnelManager.parseConfig(t.config) }.getOrNull() }
                 parsed?.let { c ->
-                    Row2("Адрес", c.`interface`.addresses.joinToString())
-                    Row2("Обфускация AWG", if (c.`interface`.junkPacketCount.isPresent) "включена" else "нет (WireGuard)")
+                    Row2(localizedUiText("Адрес"), c.`interface`.addresses.joinToString())
+                    Row2(localizedUiText("Обфускация AWG"), if (c.`interface`.junkPacketCount.isPresent) "включена" else "нет (WireGuard)")
                 }
             }
             // Ручная правка полей (как в v2rayTun). Соединения из панели она перезаписывает при синхронизации.
@@ -98,18 +98,18 @@ fun TunnelDetailScreen(id: String, nav: NavController) {
                 if (init != null) SectionCard {
                     var f by remember(t.config) { mutableStateOf(init) }
                     var ferr by remember(t.config) { mutableStateOf<String?>(null) }
-                    Text("Параметры", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-                    Field(f.server, { f = f.copy(server = it) }, "Адрес сервера")
-                    Field(f.port, { f = f.copy(port = it.filter(Char::isDigit)) }, "Порт")
+                    Text(localizedUiText("Параметры"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+                    Field(f.server, { f = f.copy(server = it) }, localizedUiText("Адрес сервера"))
+                    Field(f.port, { f = f.copy(port = it.filter(Char::isDigit)) }, localizedUiText("Порт"))
                     if (f.hasTls) {
-                        Field(f.sni, { f = f.copy(sni = it) }, "SNI (имя сервера TLS)")
-                        Field(f.fingerprint, { f = f.copy(fingerprint = it) }, "Отпечаток (chrome, firefox, safari, edge, random…)")
+                        Field(f.sni, { f = f.copy(sni = it) }, localizedUiText("SNI (имя сервера TLS)"))
+                        Field(f.fingerprint, { f = f.copy(fingerprint = it) }, localizedUiText("Отпечаток (chrome, firefox, safari, edge, random…)"))
                     }
                     if (f.hasTransport) {
-                        Field(f.path, { f = f.copy(path = it) }, "Путь / имя сервиса")
+                        Field(f.path, { f = f.copy(path = it) }, localizedUiText("Путь / имя сервиса"))
                         Field(f.host, { f = f.copy(host = it) }, "Host")
                         if (f.isXray && BoxConfig.isXray(t.config) && t.config.contains("xhttp")) {
-                            Muted("Режим XHTTP")
+                            Muted(localizedUiText("Режим XHTTP"))
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 listOf("auto", "packet-up", "stream-up", "stream-one").forEach { m ->
                                     androidx.compose.material3.FilterChip(selected = f.mode.ifEmpty { "auto" } == m, onClick = { f = f.copy(mode = m) }, label = { Text(m) })
@@ -124,15 +124,15 @@ fun TunnelDetailScreen(id: String, nav: NavController) {
                                 val n = t.copy(config = c, name = name.ifBlank { t.name })
                                 app.repo.upsertTunnel(n); ferr = null
                                 scope.launch { app.tunnels.restartIfActive(n) }
-                                ctx.toast("Сохранено")
+                                ctx.toast(localizedUiText(ctx, "Сохранено"))
                             }
                             .onFailure { ferr = it.message }
-                    }) { Text("Сохранить параметры") }
+                    }) { Text(localizedUiText("Сохранить параметры")) }
                 }
             }
             SectionCard {
                 if (editing) {
-                    Field(conf, { conf = it }, "Конфиг", singleLine = false, minLines = 10)
+                    Field(conf, { conf = it }, localizedUiText("Конфиг"), singleLine = false, minLines = 10)
                 } else {
                     Text(maskKeys(t.config), fontFamily = FontFamily.Monospace, fontSize = 12.sp)
                 }
@@ -148,21 +148,21 @@ fun TunnelDetailScreen(id: String, nav: NavController) {
                                 editing = false
                                 scope.launch { app.tunnels.restartIfActive(n) }
                             }
-                        }) { Text("Сохранить") }
+                        }) { Text(localizedUiText("Сохранить")) }
                     }
-                    if (!editing) OutlinedButton(onClick = { editing = true }) { Text("Редактировать") }
+                    if (!editing) OutlinedButton(onClick = { editing = true }) { Text(localizedUiText("Редактировать")) }
                 }
             }
             SectionCard {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (!t.isSingbox) OutlinedButton(onClick = { qr = true }) { Text("QR-код") }
-                    OutlinedButton(onClick = { ctx.shareText(t.config, "${t.name}.conf") }) { Text("Поделиться") }
-                    OutlinedButton(onClick = { ctx.copy(t.config, "Конфиг скопирован") }) { Text("Копировать") }
-                    if (!t.isSingbox) OutlinedButton(onClick = { relayPick = true }) { Text("Через ретранслятор…") }
-                    Button(onClick = { del = true }, colors = ButtonDefaults.buttonColors(containerColor = Pal.danger)) { Text("Удалить") }
+                    if (!t.isSingbox) OutlinedButton(onClick = { qr = true }) { Text(localizedUiText("QR-код")) }
+                    OutlinedButton(onClick = { ctx.shareText(t.config, "${t.name}.conf") }) { Text(localizedUiText("Поделиться")) }
+                    OutlinedButton(onClick = { ctx.copy(t.config, "Конфиг скопирован") }) { Text(localizedUiText("Копировать")) }
+                    if (!t.isSingbox) OutlinedButton(onClick = { relayPick = true }) { Text(localizedUiText("Через ретранслятор…")) }
+                    Button(onClick = { del = true }, colors = ButtonDefaults.buttonColors(containerColor = Pal.danger)) { Text(localizedUiText("Удалить")) }
                 }
                 Spacer(Modifier.height(4.dp))
-                Muted(if (t.isSingbox && t.source == "panel") "Соединение из панели VPS Router: настройки приходят с сервера." else if (t.isSingbox) "Ниже «Редактировать» — полный JSON outbound для тонкой настройки." else "QR и файл подходят для официальных AmneziaWG / AmneziaVPN на других устройствах.")
+                Muted(if (t.isSingbox && t.source == "panel") localizedUiText("Соединение из панели VPS Router: настройки приходят с сервера.") else if (t.isSingbox) localizedUiText("Ниже «Редактировать» — полный JSON outbound для тонкой настройки.") else localizedUiText("QR и файл подходят для официальных AmneziaWG / AmneziaVPN на других устройствах."))
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -177,22 +177,22 @@ fun TunnelDetailScreen(id: String, nav: NavController) {
         val relays = data.servers.filter { it.role == ServerRole.RELAY }
         AlertDialog(
             onDismissRequest = { relayPick = false },
-            title = { Text("Копия через ретранслятор") },
+            title = { Text(localizedUiText("Копия через ретранслятор")) },
             text = {
                 Column {
-                    if (relays.isEmpty()) Muted("Нет настроенных ретрансляторов. Добавьте сервер с ролью «Ретранслятор» на вкладке «Серверы» — он будет пересылать порт этого туннеля на исходный сервер.")
+                    if (relays.isEmpty()) Muted(localizedUiText("Нет настроенных ретрансляторов. Добавьте сервер с ролью «Ретранслятор» на вкладке «Серверы» — он будет пересылать порт этого туннеля на исходный сервер."))
                     relays.forEach { r ->
                         TextButton(onClick = {
                             val ep = AwgFactory.endpointOf(t.config)
                             val fwd = r.relay?.ports?.any { it.proto == "udp" && it.port == ep?.second } == true
                             app.local.relayCopyOfTunnel(t.id, r.id)?.let { nav.navigate("tunnel/${it.id}") }
-                            if (!fwd) ctx.toast("Внимание: ${r.name} не пересылает UDP ${ep?.second} — добавьте порт в настройках ретранслятора")
+                            if (!fwd) ctx.toast(localizedUiText(ctx, "Внимание: ${r.name} не пересылает UDP ${ep?.second} — добавьте порт в настройках ретранслятора"))
                             relayPick = false
                         }) { Text("${r.name} (${r.host}) → ${r.relay?.targetLabel}") }
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { relayPick = false }) { Text("Закрыть") } },
+            confirmButton = { TextButton(onClick = { relayPick = false }) { Text(localizedUiText("Закрыть")) } },
         )
     }
 }

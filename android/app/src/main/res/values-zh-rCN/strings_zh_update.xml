@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_update_20269f3cd6">}。当前安装版本为 %1$s。</string>
+ <string name="cat_update_6f9f7d45af">未授予安装权限，无法更新应用</string>
+ <string name="cat_update_8d8da2219a">面板版本</string>
+ <string name="cat_update_29ee0b18f6">内置</string>
+ <string name="cat_update_4dea2bba65">可用版本：%1$s（%1$s）</string>
+ <string name="cat_update_1e316f17c6">有可用更新：%1$s</string>
+ <string name="cat_update_e611152abf">正在下载 %1$s%</string>
+ <string name="cat_update_9304573e6b">来源：${st.source?.label ?: </string>
+ <string name="cat_update_1e4f33713f">找到版本 %1$s</string>
+ <string name="cat_update_603e460bf5">更新</string>
+ <string name="cat_update_c94eb82407">更新</string>
+ <string name="cat_update_d9b3f9c794">没有更新 — 详情显示在按钮下方</string>
+ <string name="cat_update_ee8eafb3c4">更新来自 GitHub 和 VPS Router 面板。</string>
+ <string name="cat_update_bd54852c08">下载失败</string>
+ <string name="cat_update_e4424a6df6">检查</string>
+ <string name="cat_update_638f8008a1">正在检查…</string>
+ <string name="cat_update_4fb77f3937">安装脚本</string>
+ <string name="cat_update_086850a965">已安装</string>
+ <string name="cat_update_fce4149189">已安装最新版本（检查时间：%1$s）</string>
+ <string name="cat_update_d299d0493d">应用内置</string>
+</resources>

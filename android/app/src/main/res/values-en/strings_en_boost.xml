@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_boost_7c9d802770">BBR + fq: a different TCP congestion-control algorithm than the default. Most noticeable on mobile networks and distant servers. Also automatically tunes packet size to reduce sites that only partly load.</string>
+ <string name="cat_boost_d323528066">Choose a server on the home screen.</string>
+ <string name="cat_boost_5fa6942617">Also try reducing MTU in settings if sites do not fully load, and choosing a closer server.</string>
+ <string name="cat_boost_c4d3f3631d">Requires a VPS Router panel or your own server with SSH access. Settings cannot be changed on third-party servers added by link.</string>
+ <string name="cat_boost_3643a3bf7c">VPS Router panel</string>
+ <string name="cat_boost_a6634df361">Switch to “%1$s”</string>
+ <string name="cat_boost_1ac93c11da">Contacting servers…</string>
+ <string name="cat_boost_c6bfc92de3">You cannot make your connection “higher priority” on someone else’s network: providers erase priority markings. But you can remove bottlenecks on your side.</string>
+ <string name="cat_boost_29405ba92a">Currently “%1$s” (TCP). On a lossy mobile network, “%1$s” (UDP) is usually faster and loses less speed when packets are dropped. If your carrier throttles UDP, switch back.</string>
+ <string name="cat_boost_2217d30a60">Currently “%1$s” — a UDP protocol that maintains speed well on mobile networks.</string>
+ <string name="cat_boost_4a76febe8f">Currently “%1$s”. This server has no UDP type (AmneziaWG, Hysteria2); you can add one in the panel.</string>
+ <string name="cat_boost_afaca3a52a">Connection type</string>
+ <string name="cat_boost_c2ccfcfe69">Boost</string>
+ <string name="cat_boost_48d14dc124">Server boost</string>
+ <string name="cat_boost_393ef6e7f6">disabled (${r.cc ?: </string>
+ <string name="cat_boost_e7d8944241">panel is currently unavailable</string>
+ <string name="cat_boost_16ab078313">panel version is outdated — update it</string>
+ <string name="cat_boost_8d54d6e36f">running: %1$s + %1$s</string>
+</resources>

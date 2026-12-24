@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_onboarding_69f97495c1">来自聊天或邮件的 .conf 或 .json 文件</string>
+ <string name="cat_onboarding_2467b4dba4">通过 SSH 管理 VPS</string>
+ <string name="cat_onboarding_1c5ae6b35b">使用地址或二维码登录 — 自动同步所有设备的配置</string>
+ <string name="cat_onboarding_e866622caf">添加服务器</string>
+ <string name="cat_onboarding_f9a7b6b5f1">欢迎使用 VPS Router</string>
+ <string name="cat_onboarding_b68e812fd5">使用向导从头配置 VPS</string>
+ <string name="cat_onboarding_3643a3bf7c">VPS Router 面板</string>
+ <string name="cat_onboarding_d25ca82eca">连接现有服务器</string>
+ <string name="cat_onboarding_35716d53aa">跳过</string>
+ <string name="cat_onboarding_41374cc2c1">适用于你基础设施的简易 VPN 客户端。连接现有服务器或配置新服务器 — 应用会通过 SSH 完成所有操作。</string>
+ <string name="cat_onboarding_d966a0bb68">服务器已配置 — 添加访问凭据和客户端</string>
+ <string name="cat_onboarding_9cd88c358d">扫描二维码</string>
+ <string name="cat_onboarding_ec891a8499">复制面板链接、vless://、ss://、订阅或 JSON，然后点击此处</string>
+ <string name="cat_onboarding_c3a06ccfb3">创建新服务器</string>
+ <string name="cat_onboarding_480493921d">剪贴板中的链接</string>
+ <string name="cat_onboarding_5f7e346328">链接、AmneziaWG / WireGuard 配置或面板二维码</string>
+ <string name="cat_onboarding_4baccfc740">我已有 VPS Router 或已配置的 VPS</string>
+ <string name="cat_onboarding_3184c9d36f">配置文件</string>
+</resources>

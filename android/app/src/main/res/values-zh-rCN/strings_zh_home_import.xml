@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_477e0814526a"> · 类型：%1$s</string>
+ <string name="cat_7a61014ec59c"> · 通过 $via</string>
+ <string name="cat_ae17c1c9c366">%1$s/s</string>
+ <string name="cat_83f8370e32d3">%1$s/s</string>
+ <string name="cat_96340cb5f3a8">自动选择： </string>
+ <string name="cat_7da677ad90ed">请输入链接、JSON 或配置</string>
+ <string name="cat_0c6f38bb48b7">选择连接类型 — 它将成为此服务器的默认类型</string>
+ <string name="cat_45ec81da8a83">已选择</string>
+ <string name="cat_2fa400837b94">添加服务器后，连接按钮会显示在这里。</string>
+ <string name="cat_fd30527ac224">我的服务器</string>
+ <string name="cat_e8513f3263d2">内容既不像链接，也不像 JSON 或 WireGuard 配置：%1$s</string>
+ <string name="cat_fff295d81593">无法解析</string>
+ <string name="cat_940a024355c6">VPS Router 面板</string>
+ <string name="cat_7e427795b548">详情</string>
+ <string name="cat_bd5e9cf0e8df">服务器</string>
+ <string name="cat_64dcc2295f7e">无法识别此链接</string>
+ <string name="cat_34c8c3480c69">连接类型</string>
+ <string name="cat_174f5e79ca94">不经过中继</string>
+ <string name="cat_645d4056ce83">总计 %1$s</string>
+ <string name="cat_7445b5c36416">总计 %1$s</string>
+ <string name="cat_ac6f0c3cca64">导入</string>
+ <string name="cat_126b4179c0e5">自有服务器</string>
+ <string name="cat_315365541aa1">通过 $it</string>
+ <string name="cat_bace19d8cd6f">通过中继 %1$s</string>
+</resources>

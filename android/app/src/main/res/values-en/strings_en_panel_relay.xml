@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_panel_relay_031c246782">, tunnels added: $imported</string>
+ <string name="cat_panel_relay_0e7b42f604">IP address or domain</string>
+ <string name="cat_panel_relay_2c30a4e36b">SSH port</string>
+ <string name="cat_panel_relay_2af47fa5e0">No routers in the panel — refresh the list on the Servers tab.</string>
+ <string name="cat_panel_relay_176e44dd22">Running…</string>
+ <string name="cat_panel_relay_ef05d57959">Done</string>
+ <string name="cat_panel_relay_ce8d754cd6">Done: relay configured</string>
+ <string name="cat_panel_relay_b847c69f59">Forward to (router)</string>
+ <string name="cat_panel_relay_0918b4ba92">Name</string>
+ <string name="cat_panel_relay_d22cf64631">Remember to open the forwarded ports in the relay’s cloud firewall.</string>
+ <string name="cat_panel_relay_d67a3d2443">Panel not connected</string>
+ <string name="cat_panel_relay_761b074a58">SSH password</string>
+ <string name="cat_panel_relay_3983055369">The password is sent to the panel once. It creates its own SSH key and uses that afterward. The password is not stored anywhere.</string>
+ <string name="cat_panel_relay_0d63f4c0ce">Forwarding is not configured — see log</string>
+ <string name="cat_panel_relay_2a5c42af7c">User</string>
+ <string name="cat_panel_relay_3238d3a4de">Panel relay</string>
+ <string name="cat_panel_relay_c5354833f2">Create and configure</string>
+ <string name="cat_panel_relay_71d6cb294c">Relay node (VPS with a public IP)</string>
+ <string name="cat_panel_relay_95f3d6c296">→ Configuring forwarding (relay-forward.sh); this may take a minute…</string>
+ <string name="cat_panel_relay_8a7e4cb5a1">→ Panel signs in with the password and installs its SSH key</string>
+ <string name="cat_panel_relay_99de55291c">→ Creating relay → router connection</string>
+ <string name="cat_panel_relay_0cef901f06">→ Creating “$name” node in the panel</string>
+</resources>

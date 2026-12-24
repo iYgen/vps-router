@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_server_detail_9effded2fa" translatable="false">+ Клиент</string>
+ <string name="cat_server_detail_dbd241bad8" translatable="false">UDP %1$s · сеть %1$s.0/24 · интерфейс %1$s</string>
+ <string name="cat_server_detail_cfa95f37c0" translatable="false">«%1$s» будет удалён с сервера, его конфиг перестанет работать.</string>
+ <string name="cat_server_detail_da82e80563" translatable="false">Адрес</string>
+ <string name="cat_server_detail_86198e4f15" translatable="false">В туннели</string>
+ <string name="cat_server_detail_63f5c2c2f9" translatable="false">Вход</string>
+ <string name="cat_server_detail_5719ae5b92" translatable="false">Добавление клиента…</string>
+ <string name="cat_server_detail_8d86f03ae5" translatable="false">Доступ (ключ/пароль) и настройки будут удалены с телефона. На самом сервере ничего не изменится.</string>
+ <string name="cat_server_detail_4ac0afa9f1" translatable="false">Журнал новых подключений на узле: journalctl -k -g vpsr-relay (кнопка «Статус»).</string>
+ <string name="cat_server_detail_916b6024fd" translatable="false">Забыть</string>
+ <string name="cat_server_detail_c6a5cc7b18" translatable="false">Забыть сервер</string>
+ <string name="cat_server_detail_fd87f29b97" translatable="false">Забыть сервер?</string>
+ <string name="cat_server_detail_024c05c5eb" translatable="false">Заголовки зашифрованы, паддинг S1–S4 %1$s/%1$s/%1$s/%1$s, Jc=%1$s, первый пакет похож на ответ DNS</string>
+ <string name="cat_server_detail_2e427b607c" translatable="false">Изменить порты</string>
+ <string name="cat_server_detail_1da7e9372e" translatable="false">Имя</string>
+ <string name="cat_server_detail_37047bbd6c" translatable="false">Интерфейс будет остановлен и удалён, все клиенты перестанут работать.</string>
+ <string name="cat_server_detail_ea7302b7af" translatable="false">Клиенты AmneziaWG</string>
+ <string name="cat_server_detail_d10c90f69f" translatable="false">Ключ хоста</string>
+ <string name="cat_server_detail_7701693d79" translatable="false">Ключ хоста сброшен — запомнится при следующем подключении</string>
+ <string name="cat_server_detail_3553ff722f" translatable="false">Конфиг сразу появится в туннелях; его можно отдать другому устройству QR-кодом.</string>
+ <string name="cat_server_detail_e5b1c1ee7e" translatable="false">Конфиги и QR, которые вы отправляли на другие устройства, перестанут работать: выдайте их заново. </string>
+ <string name="cat_server_detail_cb3a20d488" translatable="false">Мастер установки</string>
+ <string name="cat_server_detail_b431734924" translatable="false">На других устройствах нужен клиент с поддержкой 3.1: AmneziaVPN 5.0.1.5+ или AmneziaWG 3.1.4+.</string>
+ <string name="cat_server_detail_0ad75915e6" translatable="false">На сервере обновится AmneziaWG и сменятся параметры обфускации. Туннели в этом приложении обновятся сами — переподключитесь. </string>
+ <string name="cat_server_detail_5a2595c21f" translatable="false">Новый клиент</string>
+ <string name="cat_server_detail_8fbe9b75cb" translatable="false">Отмена</string>
+ <string name="cat_server_detail_bf22dfeeba" translatable="false">Ошибка</string>
+ <string name="cat_server_detail_99d703a1ec" translatable="false">Панель VPS Router установлена</string>
+ <string name="cat_server_detail_82364639fe" translatable="false">Перевод на ключ…</string>
+ <string name="cat_server_detail_91f7bab064" translatable="false">Перейти</string>
+ <string name="cat_server_detail_9e26c87184" translatable="false">Перейти на 3.1</string>
+ <string name="cat_server_detail_a181888b83" translatable="false">Перейти на AmneziaWG 3.1?</string>
+ <string name="cat_server_detail_5ab28c7887" translatable="false">Перейти на ключ</string>
+ <string name="cat_server_detail_d71fcf0d0c" translatable="false">Переустановка AmneziaWG…</string>
+ <string name="cat_server_detail_fff173b75f" translatable="false">Переход на AmneziaWG 3.1…</string>
+ <string name="cat_server_detail_dc120821c2" translatable="false">Поделиться</string>
+ <string name="cat_server_detail_3af435b32e" translatable="false">Подключить</string>
+ <string name="cat_server_detail_bf941c42d8" translatable="false">Порты</string>
+ <string name="cat_server_detail_4e8c095712" translatable="false">Порты пересылки</string>
+ <string name="cat_server_detail_0a386a5868" translatable="false">Последний журнал</string>
+ <string name="cat_server_detail_cd7c585a46" translatable="false">Правила nftables ретранслятора будут удалены.</string>
+ <string name="cat_server_detail_ac860eaed5" translatable="false">Применение пересылки…</string>
+ <string name="cat_server_detail_e15f960d93" translatable="false">Применить</string>
+ <string name="cat_server_detail_554d2a1b97" translatable="false">Применить заново</string>
+ <string name="cat_server_detail_35004f3c5f" translatable="false">Проверен</string>
+ <string name="cat_server_detail_638f8008a1" translatable="false">Проверка…</string>
+ <string name="cat_server_detail_5555321912" translatable="false">Пустой список — используйте «Снять пересылку»</string>
+ <string name="cat_server_detail_418def70a2" translatable="false">Ретранслятор</string>
+ <string name="cat_server_detail_17ebd68c85" translatable="false">Сбросить ключ хоста</string>
+ <string name="cat_server_detail_9167b865be" translatable="false">Сервер переведён на AmneziaWG 3.1</string>
+ <string name="cat_server_detail_a0d4cd312f" translatable="false">Снять пересылку</string>
+ <string name="cat_server_detail_d38fe80bea" translatable="false">Снять пересылку?</string>
+ <string name="cat_server_detail_e2be34974a" translatable="false">Создать</string>
+ <string name="cat_server_detail_1432ebde05" translatable="false">Состояние на сервере</string>
+ <string name="cat_server_detail_492b989673" translatable="false">Старый профиль: Jc=%1$s S1=%1$s S2=%1$s. Его проще распознать — переведите сервер на 3.1.</string>
+ <string name="cat_server_detail_225077c6d4" translatable="false">Статус</string>
+ <string name="cat_server_detail_253c71413a" translatable="false">Теперь вход по ключу</string>
+ <string name="cat_server_detail_f7b45fa06e" translatable="false">Туннель добавлен/обновлён</string>
+ <string name="cat_server_detail_93d083fc11" translatable="false">У сервера нет роли. Добавьте его заново через мастер, чтобы выбрать роль, или удалите.</string>
+ <string name="cat_server_detail_aa41f001f9" translatable="false">Удаление клиента…</string>
+ <string name="cat_server_detail_987b4d34bb" translatable="false">Удаление…</string>
+ <string name="cat_server_detail_be99b13612" translatable="false">Удалить</string>
+ <string name="cat_server_detail_694a25ef14" translatable="false">Удалить AWG</string>
+ <string name="cat_server_detail_a2267d8cc8" translatable="false">Удалить AmneziaWG?</string>
+ <string name="cat_server_detail_be3455a7f6" translatable="false">Удалить клиента?</string>
+ <string name="cat_server_detail_1d6ae78731" translatable="false">Цель</string>
+ <string name="cat_server_detail_559f4d75f4" translatable="false">по SSH-ключу</string>
+ <string name="cat_server_detail_c611306761" translatable="false">по паролю</string>
+</resources>

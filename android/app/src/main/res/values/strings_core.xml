@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_connections">Нет подключений</string>
+    <string name="home_disconnect">Отключить</string>
+    <string name="home_connect">Подключить</string>
+    <string name="home_connected">Подключено</string>
+    <string name="home_connecting">Подключение…</string>
+    <string name="home_disconnected">Отключено</string>
+    <string name="home_waiting_server">Ждём ответа сервера…</string>
+    <string name="home_download">Приём</string>
+    <string name="home_upload">Передача</string>
+    <string name="home_add_server">Добавить сервер</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_onboarding_69f97495c1">.conf or .json from a messaging or email app</string>
+ <string name="cat_onboarding_2467b4dba4">VPS over SSH</string>
+ <string name="cat_onboarding_1c5ae6b35b">Sign in by address or QR to load configurations for all devices</string>
+ <string name="cat_onboarding_e866622caf">Add server</string>
+ <string name="cat_onboarding_f9a7b6b5f1">Welcome to VPS Router</string>
+ <string name="cat_onboarding_b68e812fd5">Set up a VPS from scratch with the wizard</string>
+ <string name="cat_onboarding_3643a3bf7c">VPS Router panel</string>
+ <string name="cat_onboarding_d25ca82eca">Connect an existing server</string>
+ <string name="cat_onboarding_35716d53aa">Skip</string>
+ <string name="cat_onboarding_41374cc2c1">A simple VPN client for your infrastructure. Connect to a ready server or set up a new one — the app handles everything over SSH.</string>
+ <string name="cat_onboarding_d966a0bb68">Server already configured — add access and clients</string>
+ <string name="cat_onboarding_9cd88c358d">Scan QR code</string>
+ <string name="cat_onboarding_ec891a8499">Copy a panel link, vless://, ss://, subscription, or JSON, then tap here</string>
+ <string name="cat_onboarding_c3a06ccfb3">Create a new server</string>
+ <string name="cat_onboarding_480493921d">Link from clipboard</string>
+ <string name="cat_onboarding_5f7e346328">Link, AmneziaWG / WireGuard configuration, or panel QR</string>
+ <string name="cat_onboarding_4baccfc740">I already have VPS Router or a configured VPS</string>
+ <string name="cat_onboarding_3184c9d36f">Configuration file</string>
+</resources>

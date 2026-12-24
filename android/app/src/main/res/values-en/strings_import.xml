@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_read_failed">Could not read the file</string>
+    <string name="import_scan_prompt">Point at a configuration QR code</string>
+    <string name="import_clipboard_empty">No link in clipboard. Paste it manually.</string>
+    <string name="import_added_count">Servers added: %1$d</string>
+    <string name="import_scan_qr">Scan QR code</string>
+    <string name="import_from_file">Import from file</string>
+    <string name="import_paste_text">Paste text</string>
+    <string name="import_add_connection">Add connection</string>
+    <string name="import_name_optional">Name (optional)</string>
+    <string name="import_link_json_conf">Link, JSON, or .conf</string>
+    <string name="import_supported_formats">Supported: vless://, vmess://, trojan://, ss://, hysteria2://, tuic:// links, subscriptions (multiple links or base64), sing-box/Xray JSON, and AmneziaWG/WireGuard configs.</string>
+    <string name="import_save">Save</string>
+    <string name="import_cancel">Cancel</string>
+    <string name="import_vpn_permission_required">VPN permission is required to connect</string>
+</resources>

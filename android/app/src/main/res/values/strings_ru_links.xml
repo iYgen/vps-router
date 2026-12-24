@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_links_15c1ab5570" translatable="false">30 дней %1$s</string>
+ <string name="cat_links_b64c46b4b6" translatable="false">Выбрать устройство</string>
+ <string name="cat_links_d2eb493ba9" translatable="false">За сутки трафика через панель не было. Статистика копится, пока включён VPN.</string>
+ <string name="cat_links_db491ef503" translatable="false">Загрузка…</string>
+ <string name="cat_links_eb9b40bded" translatable="false">Интернет</string>
+ <string name="cat_links_f94176e35a" translatable="false">Куда уходит трафик · сутки</string>
+ <string name="cat_links_0177a24ec3" translatable="false">Не выбрано, какое устройство панели — этот телефон.</string>
+ <string name="cat_links_09827b695e" translatable="false">Обновите панель до 1.2 — она пока не отдаёт статистику</string>
+ <string name="cat_links_111d4f61bd" translatable="false">Подключите панель или свой сервер — здесь появится цепочка и статистика.</string>
+ <string name="cat_links_418def70a2" translatable="false">Ретранслятор</string>
+ <string name="cat_links_54646f9a5e" translatable="false">Сайты</string>
+ <string name="cat_links_7840c9a54c" translatable="false">Связи</string>
+ <string name="cat_links_33ccd28bac" translatable="false">Сегодня %1$s</string>
+ <string name="cat_links_460b59b99f" translatable="false">Сейчас</string>
+ <string name="cat_links_5a03382f19" translatable="false">Сервер</string>
+ <string name="cat_links_8d25a3e15e" translatable="false">Соединений пока нет</string>
+ <string name="cat_links_3234cca614" translatable="false">Соединения телефона</string>
+ <string name="cat_links_755f7fc506" translatable="false">Статистика появится, когда панель будет онлайн.</string>
+ <string name="cat_links_822f9fd9ba" translatable="false">Телефон</string>
+ <string name="cat_links_b72de1b83d" translatable="false">Через что идёт трафик этого телефона и сколько.</string>
+ <string name="cat_links_e94f255a89" translatable="false">ещё не использовалось</string>
+ <string name="cat_links_65dee62adf" translatable="false">за сеанс %1$s</string>
+ <string name="cat_links_9982077479" translatable="false">использовалось %1$s</string>
+ <string name="cat_links_6947861c68" translatable="false">нет ответа</string>
+ <string name="cat_links_549006f790" translatable="false">отключено</string>
+ <string name="cat_links_25ad3b1989" translatable="false">по маршрутам панели</string>
+ <string name="cat_links_eb48f259c0" translatable="false">сейчас используется</string>
+ <string name="cat_links_483394ad22" translatable="false">трафик идёт</string>
+ <string name="cat_links_998733fea2" translatable="false">через $it</string>
+ <string name="cat_links_63939ce2f6" translatable="false">↑ %1$s/с</string>
+ <string name="cat_links_eacb5a197d" translatable="false">↓ %1$s/с</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_rf_only_d1d8c6a7ad">Block. You can allow required addresses from the log.</string>
+ <string name="cat_rf_only_215816bf42">All</string>
+ <string name="cat_rf_only_67bf1d42cc">Choose apps</string>
+ <string name="cat_rf_only_97c459a6bb">Log</string>
+ <string name="cat_rf_only_60cca8de64">No entries yet. Enable VPN (sing-box) and open the selected apps.</string>
+ <string name="cat_rf_only_246777608b">Block</string>
+ <string name="cat_rf_only_135e8eeb73">Foreign</string>
+ <string name="cat_rf_only_22fbc997e0">Foreign addresses</string>
+ <string name="cat_rf_only_45c2dc0c44">No requests to foreign addresses.</string>
+ <string name="cat_rf_only_a2893139f9">Edit (%1$s)</string>
+ <string name="cat_rf_only_574d43b449">Monitor</string>
+ <string name="cat_rf_only_42796a42da">Selected apps never use the VPN server. Russian addresses connect directly from the phone (with your Russian IP); foreign addresses follow the mode below. The log collects entries automatically while VPN is on.</string>
+ <string name="cat_rf_only_8965271d3c">Clear</string>
+ <string name="cat_rf_only_61a39072a4">None selected yet.</string>
+ <string name="cat_rf_only_39c4b42c8d">Apps</string>
+ <string name="cat_rf_only_3caa594797">Allow directly (bypass VPN) and record in the log. Start here to see what the apps need.</string>
+ <string name="cat_rf_only_d934f2a821">Allowed: %1$s</string>
+ <string name="cat_rf_only_241ed4211a">Allow</string>
+ <string name="cat_rf_only_f0252ab4f2">AmneziaWG is currently connected. “Russia only” rules work only with sing-box connections (VLESS, XHTTP, Hysteria2, and others).</string>
+ <string name="cat_rf_only_0d0f3b4a30">Hidden from VPN (bypass the tunnel; rules do not apply): </string>
+ <string name="cat_rf_only_ed5f830d04">Russia-only mode for apps</string>
+ <string name="cat_rf_only_07cb650874">Remove</string>
+ <string name="cat_rf_only_8d8f5aa47d">addresses: %1$s</string>
+ <string name="cat_rf_only_0cf38b0205">blocked: $it</string>
+ <string name="cat_rf_only_f59a737eee">foreign requests allowed: $it</string>
+ <string name="cat_rf_only_efc7668df3">allowed</string>
+</resources>

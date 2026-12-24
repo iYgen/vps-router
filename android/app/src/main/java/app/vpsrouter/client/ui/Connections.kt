@@ -130,20 +130,20 @@ fun BrandBar(nav: NavController) {
         Logo()
         Spacer(Modifier.width(10.dp))
         Text("VPS Router", fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        StatusPill(if (up) "VPN вкл" else "VPN выкл", if (up) Pal.ok else Pal.muted)
+        StatusPill(if (up) localizedUiText("VPN вкл") else localizedUiText("VPN выкл"), if (up) Pal.ok else Pal.muted)
         val appData by App.instance.repo.data.collectAsState()
         val speedOn = appData.settings.speedInStatusBar
         val toggleSpeed = rememberSpeedToggle()
         var boost by remember { mutableStateOf(false) }
-        IconButton(onClick = { boost = true }) { Icon(Icons.Filled.Bolt, "Ускорение", tint = if (appData.settings.netBoost) Pal.accent else Pal.muted) }
+        IconButton(onClick = { boost = true }) { Icon(Icons.Filled.Bolt, localizedUiText("Ускорение"), tint = if (appData.settings.netBoost) Pal.accent else Pal.muted) }
         if (boost) BoostSheet { boost = false }
         IconButton(onClick = toggleSpeed) { Icon(Icons.Filled.Speed, if (speedOn) "Скрыть скорость у камеры" else "Показать скорость у камеры", tint = if (speedOn) Pal.accent else Pal.muted) }
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "Меню") }
+            IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, localizedUiText("Меню")) }
             DropdownMenu(menu, { menu = false }) {
-                DropdownMenuItem(text = { Text("Панель VPS Router") }, onClick = { menu = false; nav.navigate("panel") })
-                DropdownMenuItem(text = { Text("Проверить соединение") }, onClick = { menu = false; nav.navigate("diagnostics") })
-                DropdownMenuItem(text = { Text("Журнал") }, onClick = { menu = false; nav.navigate("log") })
+                DropdownMenuItem(text = { Text(localizedUiText("Панель VPS Router")) }, onClick = { menu = false; nav.navigate("panel") })
+                DropdownMenuItem(text = { Text(localizedUiText("Проверить соединение")) }, onClick = { menu = false; nav.navigate("diagnostics") })
+                DropdownMenuItem(text = { Text(localizedUiText("Журнал")) }, onClick = { menu = false; nav.navigate("log") })
             }
         }
     }
@@ -173,18 +173,18 @@ fun DeviceChoiceDialog() {
     }
     AlertDialog(
         onDismissRequest = {},
-        title = { Text("Какое устройство — этот телефон?") },
+        title = { Text(localizedUiText("Какое устройство — этот телефон?")) },
         text = {
             Column {
-                Muted("В приложение попадут соединения только этого устройства: напрямую и через каждый ретранслятор.")
+                Muted(localizedUiText("В приложение попадут соединения только этого устройства: напрямую и через каждый ретранслятор."))
                 Spacer(Modifier.height(8.dp))
                 if (busy) Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted("Подключаем соединения…")
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Muted(localizedUiText("Подключаем соединения…"))
                 } else LazyColumn(Modifier.heightIn(max = 340.dp)) {
                     item {
                         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { pick(null) }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.AddCircleOutline, null, tint = Pal.accent); Spacer(Modifier.width(10.dp))
-                            Column { Text("Новое устройство", color = Pal.accent, fontWeight = FontWeight.Medium); Muted("«${app.panel.deviceLabel()}», AmneziaWG") }
+                            Column { Text(localizedUiText("Новое устройство"), color = Pal.accent, fontWeight = FontWeight.Medium); Muted("«${app.panel.deviceLabel()}», AmneziaWG") }
                         }
                     }
                     items(devices, key = { it.id }) { d ->
@@ -193,7 +193,7 @@ fun DeviceChoiceDialog() {
                             Icon(Icons.Filled.PhoneAndroid, null, tint = Pal.accent2); Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(d.name, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Muted(if (n == 0) "нет поддерживаемых соединений" else "соединений: $n")
+                                Muted(if (n == 0) localizedUiText("нет поддерживаемых соединений") else "соединений: $n")
                             }
                         }
                     }
@@ -201,7 +201,7 @@ fun DeviceChoiceDialog() {
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(enabled = !busy, onClick = { app.panel.skipDevice() }) { Text("Позже") } },
+        dismissButton = { TextButton(enabled = !busy, onClick = { app.panel.skipDevice() }) { Text(localizedUiText("Позже")) } },
     )
 }
 
@@ -215,7 +215,7 @@ fun rememberSpeedToggle(): () -> Unit {
     val askFirst = rememberAskFirst()
     val perm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) App.instance.repo.update { it.copy(settings = it.settings.copy(speedInStatusBar = true)) }
-        else ctx.toast("Без разрешения на уведомления скорость в строке состояния не показать")
+        else ctx.toast(localizedUiText(ctx, "Без разрешения на уведомления скорость в строке состояния не показать"))
     }
     return {
         val on = App.instance.repo.data.value.settings.speedInStatusBar
@@ -223,7 +223,7 @@ fun rememberSpeedToggle(): () -> Unit {
         else {
             App.instance.repo.update { it.copy(settings = it.settings.copy(speedInStatusBar = !on)) }
             if (on) app.vpsrouter.client.tunnel.SpeedNotifier.hide(ctx)
-            ctx.toast(if (on) "Скорость в строке состояния скрыта" else "Скорость показывается в строке состояния, пока включён VPN")
+            ctx.toast(localizedUiText(ctx, if (on) "Скорость в строке состояния скрыта" else "Скорость показывается в строке состояния, пока включён VPN"))
         }
     }
 }

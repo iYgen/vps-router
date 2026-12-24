@@ -97,37 +97,37 @@ fun AddServerWizard(nav: NavController) {
     val panelRouters = data.panelCache.servers.filter { it.isSelf || it.role == "router" }
 
     Column(Modifier.fillMaxSize()) {
-        BackBar("Новый сервер · шаг ${step + 1} из 3", nav)
+        BackBar(localizedUiTextFormat("Новый сервер · шаг \${step + 1} из 3", step + 1), nav)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step) {
                 0 -> {
                     SectionCard {
-                        Text("Доступ по SSH", fontWeight = FontWeight.SemiBold)
+                        Text(localizedUiText("Доступ по SSH"), fontWeight = FontWeight.SemiBold)
                         CredsCapture { c ->
                             c.host?.let { host = it }
                             c.port?.let { port = it }
                             c.user?.let { user = it }
                             c.password?.let { pass = it; useKey = false }
                         }
-                        Field(name, { name = it }, "Название")
-                        Field(host, { host = it.trim() }, "IP или домен")
+                        Field(name, { name = it }, localizedUiText("Название"))
+                        Field(host, { host = it.trim() }, localizedUiText("IP или домен"))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Field(port, { port = it.filter(Char::isDigit) }, "Порт", Modifier.weight(1f), number = true)
-                            Field(user, { user = it.trim() }, "Пользователь", Modifier.weight(1f))
+                            Field(port, { port = it.filter(Char::isDigit) }, localizedUiText("Порт"), Modifier.weight(1f), number = true)
+                            Field(user, { user = it.trim() }, localizedUiText("Пользователь"), Modifier.weight(1f))
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            FilterChip(!useKey, { useKey = false }, label = { Text("Пароль") })
-                            FilterChip(useKey, { useKey = true }, label = { Text("Приватный ключ") })
+                            FilterChip(!useKey, { useKey = false }, label = { Text(localizedUiText("Пароль")) })
+                            FilterChip(useKey, { useKey = true }, label = { Text(localizedUiText("Приватный ключ")) })
                         }
-                        if (useKey) Field(key, { key = it }, "Ключ (OpenSSH / PEM)", singleLine = false, minLines = 4)
+                        if (useKey) Field(key, { key = it }, localizedUiText("Ключ (OpenSSH / PEM)"), singleLine = false, minLines = 4)
                         else {
-                            Field(pass, { pass = it }, "Пароль", password = true)
+                            Field(pass, { pass = it }, localizedUiText("Пароль"), password = true)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(toKey, { toKey = it })
-                                Muted("Создать SSH-ключ и дальше входить по нему (пароль root не хранится)")
+                                Muted(localizedUiText("Создать SSH-ключ и дальше входить по нему (пароль root не хранится)"))
                             }
                         }
-                        if (user != "root") Muted("Не-root: команды выполняются через sudo (нужен пароль для sudo или NOPASSWD).")
+                        if (user != "root") Muted(localizedUiText("Не-root: команды выполняются через sudo (нужен пароль для sudo или NOPASSWD)."))
                         err?.let { Text(it, color = Pal.danger, fontSize = 13.sp) }
                     }
                     Button(
@@ -157,40 +157,40 @@ fun AddServerWizard(nav: NavController) {
                                 busy = false
                             }
                         },
-                    ) { if (busy) CircularProgressIndicator(Modifier.height(18.dp).width(18.dp), strokeWidth = 2.dp) else Text("Проверить подключение") }
+                    ) { if (busy) CircularProgressIndicator(Modifier.height(18.dp).width(18.dp), strokeWidth = 2.dp) else Text(localizedUiText("Проверить подключение")) }
                 }
 
                 1 -> {
                     SectionCard {
-                        Text("Подключение установлено", fontWeight = FontWeight.SemiBold, color = Pal.ok)
+                        Text(localizedUiText("Подключение установлено"), fontWeight = FontWeight.SemiBold, color = Pal.ok)
                         Text(info, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
                     }
-                    Text("Что сделать на сервере?", fontWeight = FontWeight.SemiBold)
+                    Text(localizedUiText("Что сделать на сервере?"), fontWeight = FontWeight.SemiBold)
                     Purpose.entries.forEach { p ->
                         SectionCard(Modifier.clickable { purpose = p }) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 RadioButton(purpose == p, { purpose = p })
-                                Column { Text(p.title, fontWeight = FontWeight.Medium); Muted(p.desc) }
+                                Column { Text(localizedUiText(p.title), fontWeight = FontWeight.Medium); Muted(localizedUiText(p.desc)) }
                             }
                         }
                     }
                     Button(modifier = Modifier.fillMaxWidth(), onClick = {
                         if (purpose == Purpose.NONE) nav.popBackStack() else step = 2
-                    }) { Text(if (purpose == Purpose.NONE) "Готово" else "Далее") }
+                    }) { Text(if (purpose == Purpose.NONE) localizedUiText("Готово") else localizedUiText("Далее")) }
                 }
 
                 2 -> {
                     when (purpose) {
                         Purpose.AWG -> SectionCard {
                             Text("AmneziaWG", fontWeight = FontWeight.SemiBold)
-                            Field(awgPort, { awgPort = it.filter(Char::isDigit) }, "UDP-порт", number = true)
-                            Field(client, { client = it }, "Имя первого клиента (этот телефон)")
-                            Muted("${obfs.versionLabel}: заголовки зашифрованы, паддинг S1–S4 ${obfs.s1}/${obfs.s2}/${obfs.s3}/${obfs.s4}, Jc=${obfs.jc}, первый пакет похож на ответ DNS. Подключаться можно этим приложением, AmneziaVPN 5.0.1.5+ или AmneziaWG 3.1.4+.")
-                            TextButton(onClick = { obfs = AwgFactory.randomObfs() }) { Text("Сгенерировать заново") }
+                            Field(awgPort, { awgPort = it.filter(Char::isDigit) }, localizedUiText("UDP-порт"), number = true)
+                            Field(client, { client = it }, localizedUiText("Имя первого клиента (этот телефон)"))
+                            Muted(localizedUiTextFormat("\${obfs.versionLabel}: заголовки зашифрованы, паддинг S1–S4 \${obfs.s1}/\${obfs.s2}/\${obfs.s3}/\${obfs.s4}, Jc=\${obfs.jc}, первый пакет похож на ответ DNS. Подключаться можно этим приложением, AmneziaVPN 5.0.1.5+ или AmneziaWG 3.1.4+.", obfs.versionLabel, obfs.s1, obfs.s2, obfs.s3, obfs.s4, obfs.jc))
+                            TextButton(onClick = { obfs = AwgFactory.randomObfs() }) { Text(localizedUiText("Сгенерировать заново")) }
                         }
 
                         Purpose.RELAY -> SectionCard {
-                            Text("Куда пересылать трафик", fontWeight = FontWeight.SemiBold)
+                            Text(localizedUiText("Куда пересылать трафик"), fontWeight = FontWeight.SemiBold)
                             @Composable
                             fun opt(k: String, label: String, enabled: Boolean = true, onPick: () -> Unit = {}) =
                                 Row(Modifier.fillMaxWidth().clickable(enabled) { targetKind = k; onPick() }, verticalAlignment = Alignment.CenterVertically) {
@@ -208,15 +208,15 @@ fun AddServerWizard(nav: NavController) {
                                 }
                             }
                             opt("manual", "Другой сервер — указать IP вручную") { targetLocalId = null }
-                            Field(targetIp, { targetIp = it.trim() }, "IPv4 цели")
-                            Field(ports, { ports = it }, "Порты", placeholder = "443/tcp, 51820/udp")
-                            Muted("Для VPS Router — порты входов роутера (Настройки → «Протоколы подключения устройств»): обычно 443/tcp для VLESS+Reality и UDP-порт AmneziaWG. SSH-порт ретранслятора пересылать нельзя.")
+                            Field(targetIp, { targetIp = it.trim() }, localizedUiText("IPv4 цели"))
+                            Field(ports, { ports = it }, localizedUiText("Порты"), placeholder = "443/tcp, 51820/udp")
+                            Muted(localizedUiText("Для VPS Router — порты входов роутера (Настройки → «Протоколы подключения устройств»): обычно 443/tcp для VLESS+Reality и UDP-порт AmneziaWG. SSH-порт ретранслятора пересылать нельзя."))
                         }
 
                         Purpose.PANEL -> SectionCard {
-                            Text("Панель VPS Router", fontWeight = FontWeight.SemiBold)
-                            Field(domain, { domain = it.trim() }, "Домен панели (необязательно)", placeholder = "пусто = по IP")
-                            Muted("Нужен свежий Ubuntu/Debian/RHEL-VPS. Установщик поставит PHP, nginx и код панели; тяжёлые шаги (sing-box, AmneziaWG, сертификат) выполнит браузерный мастер.")
+                            Text(localizedUiText("Панель VPS Router"), fontWeight = FontWeight.SemiBold)
+                            Field(domain, { domain = it.trim() }, localizedUiText("Домен панели (необязательно)"), placeholder = "пусто = по IP")
+                            Muted(localizedUiText("Нужен свежий Ubuntu/Debian/RHEL-VPS. Установщик поставит PHP, nginx и код панели; тяжёлые шаги (sing-box, AmneziaWG, сертификат) выполнит браузерный мастер."))
                         }
 
                         Purpose.NONE -> {}
@@ -258,35 +258,35 @@ fun AddServerWizard(nav: NavController) {
                                 busy = false
                             }
                         },
-                    ) { if (busy) { CircularProgressIndicator(Modifier.height(18.dp).width(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Text("Выполняется на сервере…") } else Text("Установить") }
+                    ) { if (busy) { CircularProgressIndicator(Modifier.height(18.dp).width(18.dp), strokeWidth = 2.dp); Spacer(Modifier.width(8.dp)); Text(localizedUiText("Выполняется на сервере…")) } else Text(localizedUiText("Установить")) }
 
                     if (log.isNotEmpty()) LogView(log)
 
                     if (finished) SectionCard {
-                        Text("Готово", fontWeight = FontWeight.SemiBold, color = Pal.ok)
+                        Text(localizedUiText("Готово"), fontWeight = FontWeight.SemiBold, color = Pal.ok)
                         when (purpose) {
                             Purpose.AWG -> {
-                                Muted("Туннель добавлен на вкладку «Туннели». Откройте UDP ${awgPort} во внешнем файрволе хостера, если он есть.")
-                                Button(onClick = { nav.navigate("tunnels") { popUpTo("tunnels") { inclusive = true } } }) { Text("К туннелям") }
+                                Muted(localizedUiTextFormat("Туннель добавлен на вкладку «Туннели». Откройте UDP \${awgPort} во внешнем файрволе хостера, если он есть.", awgPort))
+                                Button(onClick = { nav.navigate("tunnels") { popUpTo("tunnels") { inclusive = true } } }) { Text(localizedUiText("К туннелям")) }
                             }
                             Purpose.RELAY -> {
-                                Muted("Ретранслятор пересылает ${ports} → $targetIp. " + if (targetLocalId != null) "Туннели этого сервера получили копии «через ретранслятор»." else "Чтобы ходить через него, откройте туннель → «Через ретранслятор…», или добавьте адрес ретранслятора как запасной адрес панели.")
-                                Button(onClick = { nav.popBackStack() }) { Text("Закрыть") }
+                                Muted(localizedUiTextFormat("Ретранслятор пересылает \${ports} → \$targetIp. ", ports, targetIp) + if (targetLocalId != null) localizedUiText("Туннели этого сервера получили копии «через ретранслятор».") else localizedUiText("Чтобы ходить через него, откройте туннель → «Через ретранслятор…», или добавьте адрес ретранслятора как запасной адрес панели."))
+                                Button(onClick = { nav.popBackStack() }) { Text(localizedUiText("Закрыть")) }
                             }
                             Purpose.PANEL -> {
                                 resultUrl?.let { u ->
                                     Text(u, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Button(onClick = { ctx.openLink(u) }) { Text("Открыть мастер") }
-                                        OutlinedButton(onClick = { ctx.copy(u) }) { Text("Копировать") }
+                                        Button(onClick = { ctx.openLink(u) }) { Text(localizedUiText("Открыть мастер")) }
+                                        OutlinedButton(onClick = { ctx.copy(u) }) { Text(localizedUiText("Копировать")) }
                                     }
-                                } ?: Muted("Ссылку мастера найдите в журнале выше.")
-                                Muted("После мастера войдите в панель на вкладке «Панель».")
+                                } ?: Muted(localizedUiText("Ссылку мастера найдите в журнале выше."))
+                                Muted(localizedUiText("После мастера войдите в панель на вкладке «Панель»."))
                                 TextButton(onClick = {
                                     val base = resultUrl?.substringBefore("/install.php") ?: "http://$host"
                                     ctx.copy(base, "Адрес панели скопирован")
                                     nav.navigate("panel")
-                                }) { Text("Перейти к панели") }
+                                }) { Text(localizedUiText("Перейти к панели")) }
                             }
                             Purpose.NONE -> {}
                         }

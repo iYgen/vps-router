@@ -110,13 +110,13 @@ fun LinksScreen(nav: NavController) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Spacer(Modifier.height(4.dp))
-            Text("Связи", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            Muted("Через что идёт трафик этого телефона и сколько.")
+            Text(localizedUiText("Связи"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Muted(localizedUiText("Через что идёт трафик этого телефона и сколько."))
         }
         if (current == null) item {
             SectionCard {
-                Text("Соединений пока нет", fontWeight = FontWeight.Medium)
-                Muted("Подключите панель или свой сервер — здесь появится цепочка и статистика.")
+                Text(localizedUiText("Соединений пока нет"), fontWeight = FontWeight.Medium)
+                Muted(localizedUiText("Подключите панель или свой сервер — здесь появится цепочка и статистика."))
             }
         }
         if (current != null) item {
@@ -124,19 +124,19 @@ fun LinksScreen(nav: NavController) {
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Muted("Сейчас")
+                        Muted(localizedUiText("Сейчас"))
                         Text(connTitle(current), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     when {
-                        live -> StatusPill("трафик идёт", Pal.ok)
-                        up && st.activeId == current.id -> StatusPill("нет ответа", Pal.warn)
-                        else -> StatusPill("отключено", Pal.muted)
+                        live -> StatusPill(localizedUiText("трафик идёт"), Pal.ok)
+                        up && st.activeId == current.id -> StatusPill(localizedUiText("нет ответа"), Pal.warn)
+                        else -> StatusPill(localizedUiText("отключено"), Pal.muted)
                     }
                 }
                 if (up && st.activeId == current.id) Row(Modifier.padding(top = 6.dp)) {
-                    Text("↓ ${formatBytes(st.rxRate)}/с", color = Pal.ok, fontSize = 13.sp); Spacer(Modifier.width(14.dp))
-                    Text("↑ ${formatBytes(st.txRate)}/с", color = Pal.accent2, fontSize = 13.sp); Spacer(Modifier.width(14.dp))
-                    Muted("за сеанс ${formatBytes(st.rx + st.tx)}")
+                    Text(localizedUiTextFormat("↓ \${formatBytes(st.rxRate)}/с", formatBytes(st.rxRate)), color = Pal.ok, fontSize = 13.sp); Spacer(Modifier.width(14.dp))
+                    Text(localizedUiTextFormat("↑ \${formatBytes(st.txRate)}/с", formatBytes(st.txRate)), color = Pal.accent2, fontSize = 13.sp); Spacer(Modifier.width(14.dp))
+                    Muted(localizedUiTextFormat("за сеанс \${formatBytes(st.rx + st.tx)}", formatBytes(st.rx + st.tx)))
                 }
                 Spacer(Modifier.height(10.dp))
                 chainOf(current, data).forEachIndexed { i, h ->
@@ -149,32 +149,32 @@ fun LinksScreen(nav: NavController) {
         // --- Куда уходит трафик (по данным панели)
         if (data.panel != null) item {
             SectionCard {
-                Text("Куда уходит трафик · сутки", fontWeight = FontWeight.SemiBold)
+                Text(localizedUiText("Куда уходит трафик · сутки"), fontWeight = FontWeight.SemiBold)
                 val t = traffic
                 when {
                     myId == null -> {
-                        Muted("Не выбрано, какое устройство панели — этот телефон.")
-                        TextButton(onClick = { app.panel.askDevice() }, contentPadding = PaddingValues(0.dp)) { Text("Выбрать устройство") }
+                        Muted(localizedUiText("Не выбрано, какое устройство панели — этот телефон."))
+                        TextButton(onClick = { app.panel.askDevice() }, contentPadding = PaddingValues(0.dp)) { Text(localizedUiText("Выбрать устройство")) }
                     }
-                    panelState != PanelState.ONLINE && t == null -> Muted("Статистика появится, когда панель будет онлайн.")
+                    panelState != PanelState.ONLINE && t == null -> Muted(localizedUiText("Статистика появится, когда панель будет онлайн."))
                     trafficErr != null && t == null -> Muted(trafficErr.orEmpty())
-                    t == null -> Muted("Загрузка…")
-                    !t.found || (t.up + t.down == 0L && t.byExit.isEmpty()) -> Muted("За сутки трафика через панель не было. Статистика копится, пока включён VPN.")
+                    t == null -> Muted(localizedUiText("Загрузка…"))
+                    !t.found || (t.up + t.down == 0L && t.byExit.isEmpty()) -> Muted(localizedUiText("За сутки трафика через панель не было. Статистика копится, пока включён VPN."))
                     else -> {
                         Row(Modifier.padding(vertical = 4.dp)) {
-                            Muted("Сегодня ${formatBytes(t.todayUp + t.todayDown)}"); Spacer(Modifier.width(14.dp))
-                            Muted("30 дней ${formatBytes(t.d30Up + t.d30Down)}")
+                            Muted(localizedUiTextFormat("Сегодня \${formatBytes(t.todayUp + t.todayDown)}", formatBytes(t.todayUp + t.todayDown))); Spacer(Modifier.width(14.dp))
+                            Muted(localizedUiTextFormat("30 дней \${formatBytes(t.d30Up + t.d30Down)}", formatBytes(t.d30Up + t.d30Down)))
                         }
                         val max = t.byExit.maxOfOrNull { it.up + it.down }?.coerceAtLeast(1) ?: 1
                         t.byExit.forEach { e -> UsageBar(e.name, e.up, e.down, max, if (e.direct) Pal.warn else Pal.ok) }
                         if (t.hosts.isNotEmpty()) {
                             Spacer(Modifier.height(8.dp))
-                            Muted("Сайты")
+                            Muted(localizedUiText("Сайты"))
                             t.hosts.take(10).forEach { h ->
                                 Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(h.name, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        h.via?.let { Text("через $it", fontSize = 12.sp, color = if (h.direct) Pal.warn else Pal.muted) }
+                        Text(localizedUiText(h.name), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        h.via?.let { Text(localizedUiText("через $it"), fontSize = 12.sp, color = if (h.direct) Pal.warn else Pal.muted) }
                                     }
                                     Text(formatBytes(h.up + h.down), fontSize = 13.sp, color = Pal.muted)
                                 }
@@ -186,7 +186,7 @@ fun LinksScreen(nav: NavController) {
         }
 
         // --- Соединения телефона: сколько прошло через каждое
-        if (data.tunnels.isNotEmpty()) item { Text("Соединения телефона", fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.padding(top = 4.dp)) }
+        if (data.tunnels.isNotEmpty()) item { Text(localizedUiText("Соединения телефона"), fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.padding(top = 4.dp)) }
         val totals = data.tunnels.associate { t ->
             val saved = data.traffic[t.id]
             t.id to Pair((saved?.rx ?: 0L) + (saved?.tx ?: 0L), saved?.lastUsed ?: 0L)
@@ -209,7 +209,7 @@ fun LinksScreen(nav: NavController) {
                                 Box(Modifier.fillMaxWidth((sum.toFloat() / maxConn).coerceIn(0f, 1f)).height(4.dp).background(if (active) Pal.ok else Pal.accent2))
                             }
                             Text(
-                                if (active) "сейчас используется" else if (last > 0) "использовалось ${ago(last)}" else "ещё не использовалось",
+                                if (active) localizedUiText("сейчас используется") else if (last > 0) localizedUiTextFormat("использовалось \${ago(last)}", ago(last)) else localizedUiText("ещё не использовалось"),
                                 fontSize = 11.sp, color = Pal.muted, modifier = Modifier.padding(start = 17.dp, top = 2.dp),
                             )
                         }
@@ -239,7 +239,7 @@ private fun HopRow(h: Hop, color: Color) = Row(verticalAlignment = Alignment.Cen
     }
     Spacer(Modifier.width(12.dp))
     Column {
-        Text(h.title, fontWeight = FontWeight.Medium)
+        Text(localizedUiText(h.title), fontWeight = FontWeight.Medium)
         h.sub?.let { Text(it, fontSize = 12.sp, color = Pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }

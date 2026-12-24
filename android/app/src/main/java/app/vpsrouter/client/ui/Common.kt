@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.widget.Toast
+import app.vpsrouter.client.App
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -70,13 +71,13 @@ fun StatusPill(text: String, color: Color) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Dot(color, 6); Spacer(Modifier.width(5.dp))
-        Text(text, color = color, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        Text(localizedUiText(text), color = color, fontSize = 11.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 @Composable
 fun Muted(text: String, modifier: Modifier = Modifier) =
-    Text(text, color = Pal.muted, fontSize = 13.sp, modifier = modifier)
+    Text(localizedUiText(text), color = Pal.muted, fontSize = 13.sp, modifier = modifier)
 
 @Composable
 fun Field(
@@ -84,8 +85,8 @@ fun Field(
     modifier: Modifier = Modifier, password: Boolean = false, number: Boolean = false,
     singleLine: Boolean = true, placeholder: String? = null, minLines: Int = 1,
 ) = OutlinedTextField(
-    value = value, onValueChange = onChange, label = { Text(label) },
-    placeholder = placeholder?.let { { Text(it, color = Pal.muted) } },
+    value = value, onValueChange = onChange, label = { Text(localizedUiText(label)) },
+    placeholder = placeholder?.let { { Text(localizedUiText(it), color = Pal.muted) } },
     singleLine = singleLine, minLines = minLines,
     visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
     keyboardOptions = KeyboardOptions(keyboardType = when { password -> KeyboardType.Password; number -> KeyboardType.Number; else -> KeyboardType.Text }),
@@ -129,14 +130,14 @@ fun QrDialog(title: String, text: String, onDismiss: () -> Unit) {
     val bmp = remember(text) { runCatching { qrBitmap(text) }.getOrNull() }
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Закрыть") } },
-        title = { Text(title) },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(localizedUiText("Закрыть")) } },
+        title = { Text(localizedUiText(title)) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)))
-                else Muted("Конфиг слишком большой для QR — используйте «Поделиться»")
+                else Muted(localizedUiText("Конфиг слишком большой для QR — используйте «Поделиться»"))
                 Spacer(Modifier.size(8.dp))
-                Muted("Сканируется приложениями AmneziaWG / AmneziaVPN / v2rayNG")
+                Muted(localizedUiText("Сканируется приложениями AmneziaWG / AmneziaVPN / v2rayNG"))
             }
         },
     )
@@ -145,15 +146,15 @@ fun QrDialog(title: String, text: String, onDismiss: () -> Unit) {
 @Composable
 fun ConfirmDialog(title: String, text: String, confirm: String = "Удалить", onConfirm: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
     onDismissRequest = onDismiss,
-    confirmButton = { TextButton(onClick = { onConfirm(); onDismiss() }) { Text(confirm, color = Pal.danger) } },
-    dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } },
-    title = { Text(title) },
-    text = { Text(text) },
+    confirmButton = { TextButton(onClick = { onConfirm(); onDismiss() }) { Text(localizedUiText(confirm), color = Pal.danger) } },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(localizedUiText("Отмена")) } },
+    title = { Text(localizedUiText(title)) },
+    text = { Text(localizedUiText(text)) },
 )
 
 @Composable
 fun Row2(label: String, value: String) = Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-    Muted(label); Text(value, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
+    Muted(localizedUiText(label)); Text(localizedUiText(value), fontSize = 13.sp, fontFamily = FontFamily.Monospace)
 }
 
 fun Context.copy(text: String, label: String = "Скопировано") {
@@ -161,7 +162,7 @@ fun Context.copy(text: String, label: String = "Скопировано") {
     Toast.makeText(this, label, Toast.LENGTH_SHORT).show()
 }
 
-fun Context.toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+fun Context.toast(text: String) = Toast.makeText(this, localizedUiText(this, text), Toast.LENGTH_LONG).show()
 
 fun Context.shareText(text: String, subject: String) {
     val i = Intent(Intent.ACTION_SEND).apply {
@@ -181,21 +182,25 @@ fun Context.openLink(uri: String) {
     }
 }
 
-fun formatBytes(b: Long): String = when {
-    b < 1024 -> "$b Б"
-    b < 1024 * 1024 -> "%.1f КБ".format(b / 1024.0)
-    b < 1024L * 1024 * 1024 -> "%.1f МБ".format(b / 1048576.0)
-    else -> "%.2f ГБ".format(b / 1073741824.0)
+fun formatBytes(b: Long): String {
+    val context = App.instance
+    return when {
+        b < 1024 -> localizedUiTextFormat(context, "\$b Б", b)
+        b < 1024 * 1024 -> localizedUiTextFormat(context, "%.1f КБ", b / 1024.0)
+        b < 1024L * 1024 * 1024 -> localizedUiTextFormat(context, "%.1f МБ", b / 1048576.0)
+        else -> localizedUiTextFormat(context, "%.2f ГБ", b / 1073741824.0)
+    }
 }
 
 fun ago(ts: Long?): String {
-    if (ts == null || ts <= 0) return "никогда"
+    val context = App.instance
+    if (ts == null || ts <= 0) return localizedUiText(context, "никогда")
     val s = (System.currentTimeMillis() - ts) / 1000
     return when {
-        s < 5 -> "только что"
-        s < 60 -> "$s с назад"
-        s < 3600 -> "${s / 60} мин назад"
-        s < 86400 -> "${s / 3600} ч назад"
-        else -> "${s / 86400} д назад"
+        s < 5 -> localizedUiText(context, "только что")
+        s < 60 -> localizedUiTextFormat(context, "\$s с назад", s)
+        s < 3600 -> localizedUiTextFormat(context, "\${s / 60} мин назад", s / 60)
+        s < 86400 -> localizedUiTextFormat(context, "\${s / 3600} ч назад", s / 3600)
+        else -> localizedUiTextFormat(context, "\${s / 86400} д назад", s / 86400)
     }
 }

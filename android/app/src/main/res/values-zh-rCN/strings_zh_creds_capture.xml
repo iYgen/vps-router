@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_creds_capture_148cb5eae2">从剪贴板</string>
+ <string name="cat_creds_capture_3750623ea7">截图</string>
+ <string name="cat_creds_capture_52634eaee5">照片</string>
+ <string name="cat_creds_capture_18c92794dd">IP / 地址</string>
+ <string name="cat_creds_capture_a3c1284d95">没有相机权限时，可以选择截图</string>
+ <string name="cat_creds_capture_a806b0a077">剪贴板为空</string>
+ <string name="cat_creds_capture_854502cd37">从主机商邮件中提取 — 自动查找 IP 和密码：</string>
+ <string name="cat_creds_capture_dcbb76cef5">未找到 IP 或密码。请尝试拍摄更清晰的图片，或粘贴邮件文本。</string>
+ <string name="cat_creds_capture_4b86352196">无法打开图片</string>
+ <string name="cat_creds_capture_7f43f377f1">无法识别文本：%1$s</string>
+ <string name="cat_creds_capture_8fbe9b75cb">取消</string>
+ <string name="cat_creds_capture_cb1a2074b3">密码</string>
+ <string name="cat_creds_capture_eca59dd499">填入</string>
+ <string name="cat_creds_capture_2a5c42af7c">用户</string>
+ <string name="cat_creds_capture_90947197f8">端口</string>
+ <string name="cat_creds_capture_04758d7d26">请检查识别结果</string>
+ <string name="cat_creds_capture_4692051be0">相似字符可能被误识别（0/O、l/1/I）。填入后请检查各字段。</string>
+ <string name="cat_creds_capture_4b19fd03e8">未找到</string>
+ <string name="cat_creds_capture_a2dffe8572">未找到（将使用 22）</string>
+ <string name="cat_creds_capture_2c51f26d73">未找到（将使用 root）</string>
+</resources>

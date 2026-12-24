@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_diagnostics_e3d66c860e" translatable="false">SSH %1$s:%1$s не отвечает.</string>
+ <string name="cat_diagnostics_f53a955346" translatable="false">SSH %1$s:%1$s отвечает, %1$s мс.</string>
+ <string name="cat_diagnostics_8e743b1da1" translatable="false">VPN-туннель</string>
+ <string name="cat_diagnostics_e408e738c3" translatable="false">VPN-туннель «%1$s»</string>
+ <string name="cat_diagnostics_4cd8540090" translatable="false">Адрес %1$s</string>
+ <string name="cat_diagnostics_ad7979097a" translatable="false">Диагностика: </string>
+ <string name="cat_diagnostics_e0f61dc143" translatable="false">Домен из туннеля «%1$s» не разрешается.</string>
+ <string name="cat_diagnostics_4159fcff91" translatable="false">Доступна: %1$s</string>
+ <string name="cat_diagnostics_7066b86608" translatable="false">Имена разрешаются.</string>
+ <string name="cat_diagnostics_58bbc5a838" translatable="false">Нажмите кнопку подключения на главном экране.</string>
+ <string name="cat_diagnostics_5cf5cbe653" translatable="false">Не отвечает ни по одному адресу.</string>
+ <string name="cat_diagnostics_96afed090c" translatable="false">Не удаётся разрешить ни одного имени.</string>
+ <string name="cat_diagnostics_a6194c0a95" translatable="false">Нет интернета или DNS заблокирован. Используйте IP-адреса серверов или задайте свои DNS в настройках.</string>
+ <string name="cat_diagnostics_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_diagnostics_b258889663" translatable="false">Пересылка не работает: откройте порт в файрволе облака ретранслятора или нажмите «Применить заново» в карточке.</string>
+ <string name="cat_diagnostics_78f30f8039" translatable="false">Порт %1$s на %1$s не отвечает.</string>
+ <string name="cat_diagnostics_09ad8ed14e" translatable="false">Порт %1$s на ретрансляторе принимает соединения.</string>
+ <string name="cat_diagnostics_fdf919cb46" translatable="false">Последнее рукопожатие %1$s мин назад.</string>
+ <string name="cat_diagnostics_a4bff75b8b" translatable="false">Проверьте DNS-запись домена или используйте IP сервера в Endpoint.</string>
+ <string name="cat_diagnostics_6ad6b9c9a1" translatable="false">Ретранслятор %1$s</string>
+ <string name="cat_diagnostics_0de7602004" translatable="false">Рукопожатие %1$s с назад, принято %1$s КБ.</string>
+ <string name="cat_diagnostics_88f55ac85d" translatable="false">Связь с сервером нестабильна: возможно, UDP режется оператором. Попробуйте ретранслятор.</string>
+ <string name="cat_diagnostics_cdf7389730" translatable="false">Сервер выключен, SSH на другом порту или адрес блокируется в этой сети (белые списки). Для управления нужен доступный канал — например, другая сеть или ретранслятор.</string>
+ <string name="cat_diagnostics_d34ed0ab1b" translatable="false">Сервер недоступен из этой сети или закрыт UDP-порт. Проверьте файрвол хостера, попробуйте вариант «через ретранслятор» или другую сеть.</string>
+ <string name="cat_diagnostics_edb94c673b" translatable="false">Туннели и свои серверы работают без панели. Если панель за белыми списками — добавьте адрес через ретранслятор как запасной.</string>
+ <string name="cat_diagnostics_137ae4fcce" translatable="false">Туннель включён, но рукопожатия с сервером нет.</string>
+ <string name="cat_diagnostics_0044b91d72" translatable="false">Туннель не подключён.</string>
+ <string name="cat_diagnostics_7ec3959150" translatable="false">панель</string>
+ <string name="cat_diagnostics_6b9e6c2866" translatable="false">ретранслятор</string>
+ <string name="cat_diagnostics_98f5cacdb4" translatable="false">сервер</string>
+</resources>

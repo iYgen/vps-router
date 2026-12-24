@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_links_15c1ab5570">30 天 %1$s</string>
+ <string name="cat_links_b64c46b4b6">选择设备</string>
+ <string name="cat_links_d2eb493ba9">过去一天没有通过面板产生流量。VPN 开启时会累计统计数据。</string>
+ <string name="cat_links_db491ef503">正在加载…</string>
+ <string name="cat_links_eb9b40bded">互联网</string>
+ <string name="cat_links_f94176e35a">流量去向 · 过去 24 小时</string>
+ <string name="cat_links_0177a24ec3">尚未指定面板中的哪台设备是这部手机。</string>
+ <string name="cat_links_09827b695e">请将面板升级到 1.2 — 当前版本尚不提供流量统计</string>
+ <string name="cat_links_111d4f61bd">连接面板或自有服务器后，这里会显示连接链路和统计数据。</string>
+ <string name="cat_links_418def70a2">中继</string>
+ <string name="cat_links_54646f9a5e">网站</string>
+ <string name="cat_links_7840c9a54c">连接</string>
+ <string name="cat_links_33ccd28bac">今天 %1$s</string>
+ <string name="cat_links_460b59b99f">现在</string>
+ <string name="cat_links_5a03382f19">服务器</string>
+ <string name="cat_links_8d25a3e15e">暂无连接</string>
+ <string name="cat_links_3234cca614">手机连接</string>
+ <string name="cat_links_755f7fc506">面板上线后会显示统计数据。</string>
+ <string name="cat_links_822f9fd9ba">手机</string>
+ <string name="cat_links_b72de1b83d">查看此手机的流量经过哪里以及用量。</string>
+ <string name="cat_links_e94f255a89">尚未使用</string>
+ <string name="cat_links_65dee62adf">本次会话 %1$s</string>
+ <string name="cat_links_9982077479">已使用 %1$s</string>
+ <string name="cat_links_6947861c68">无响应</string>
+ <string name="cat_links_549006f790">已关闭</string>
+ <string name="cat_links_25ad3b1989">按面板路由</string>
+ <string name="cat_links_eb48f259c0">当前正在使用</string>
+ <string name="cat_links_483394ad22">流量正在传输</string>
+ <string name="cat_links_998733fea2">通过 $it</string>
+ <string name="cat_links_63939ce2f6">↑ %1$s/s</string>
+ <string name="cat_links_eacb5a197d">↓ %1$s/s</string>
+</resources>

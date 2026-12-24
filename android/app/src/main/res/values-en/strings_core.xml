@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_no_connections">No connections</string>
+    <string name="home_disconnect">Disconnect</string>
+    <string name="home_connect">Connect</string>
+    <string name="home_connected">Connected</string>
+    <string name="home_connecting">Connecting…</string>
+    <string name="home_disconnected">Disconnected</string>
+    <string name="home_waiting_server">Waiting for server response…</string>
+    <string name="home_download">Download</string>
+    <string name="home_upload">Upload</string>
+    <string name="home_add_server">Add server</string>
+</resources>

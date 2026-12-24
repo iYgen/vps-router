@@ -56,14 +56,14 @@ fun OnboardingScreen(nav: NavController) {
         Spacer(Modifier.height(24.dp))
         Logo(56)
         Spacer(Modifier.height(18.dp))
-        Text("Добро пожаловать в VPS Router", fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
+        Text(localizedUiText("Добро пожаловать в VPS Router"), fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
         Spacer(Modifier.height(6.dp))
-        Muted("Простой VPN-клиент для вашей инфраструктуры. Подключитесь к готовому серверу или настройте новый — приложение сделает всё по SSH.")
+        Muted(localizedUiText("Простой VPN-клиент для вашей инфраструктуры. Подключитесь к готовому серверу или настройте новый — приложение сделает всё по SSH."))
         Spacer(Modifier.height(24.dp))
         StartChoices(nav, onChosen = ::markOnboarded)
         Spacer(Modifier.height(12.dp))
         TextButton(onClick = { markOnboarded(); nav.goHome() }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text("Пропустить", color = Pal.muted)
+            Text(localizedUiText("Пропустить"), color = Pal.muted)
         }
     }
 }
@@ -105,8 +105,8 @@ private fun BigChoice(icon: ImageVector, title: String, desc: String, color: Col
     }
     Spacer(Modifier.width(14.dp))
     Column(Modifier.weight(1f)) {
-        Text(title, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-        Muted(desc)
+        Text(localizedUiText(title), fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+        Muted(localizedUiText(desc))
     }
 }
 
@@ -117,14 +117,14 @@ private fun SubChoice(icon: ImageVector, title: String, desc: String, onClick: (
 ) {
     Icon(icon, null, tint = Pal.accent, modifier = Modifier.size(22.dp))
     Spacer(Modifier.width(12.dp))
-    Column(Modifier.weight(1f)) { Text(title, fontWeight = FontWeight.Medium); Muted(desc) }
+    Column(Modifier.weight(1f)) { Text(localizedUiText(title), fontWeight = FontWeight.Medium); Muted(localizedUiText(desc)) }
 }
 
 /** «Добавить сервер» из выбора сервера на главной. */
 @Composable
 fun AddScreen(nav: NavController) {
     Column(Modifier.fillMaxSize()) {
-        BackBar("Добавить сервер", nav)
+        BackBar(localizedUiText("Добавить сервер"), nav)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) { StartChoices(nav) }
     }
 }

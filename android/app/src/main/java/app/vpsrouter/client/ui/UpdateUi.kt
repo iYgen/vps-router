@@ -42,7 +42,7 @@ private fun rememberInstaller(): () -> Unit {
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val f = ready
         if (f != null && !app.updater.needsInstallPermission()) ctx.startActivity(app.updater.installIntent(f))
-        else if (f != null) ctx.toast("Без разрешения на установку обновить приложение нельзя")
+        else if (f != null) ctx.toast(localizedUiText(ctx, "Без разрешения на установку обновить приложение нельзя"))
     }
     return {
         scope.launch {
@@ -63,11 +63,11 @@ fun UpdateBanner() {
     val r = st.available ?: return
     val install = rememberInstaller()
     SectionCard {
-        Text("Доступно обновление ${r.versionName}", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+        Text(localizedUiTextFormat("Доступно обновление \${r.versionName}", r.versionName), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
         Muted("Источник: ${st.source?.label ?: "—"}. Установленная версия — ${App.instance.updater.currentVersion}.")
         UpdateProgress(st.progress, st.error)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-            Button(enabled = st.progress == null, onClick = install) { Text("Обновить") }
+            Button(enabled = st.progress == null, onClick = install) { Text(localizedUiText("Обновить")) }
         }
     }
 }
@@ -77,7 +77,7 @@ private fun UpdateProgress(progress: Float?, error: String?) {
     progress?.let {
         Spacer(Modifier.height(6.dp))
         LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth(), color = Pal.accent)
-        Muted("Загрузка ${(it * 100).toInt()}%")
+        Muted(localizedUiTextFormat("Загрузка \${(it * 100).toInt()}%", (it * 100).toInt()))
     }
     error?.let { Text(it, color = Pal.danger, fontSize = 13.sp) }
 }
@@ -94,20 +94,20 @@ fun UpdateSection() {
     val install = rememberInstaller()
 
     SectionCard {
-        Text("Обновление", fontWeight = FontWeight.SemiBold, color = Pal.accent2)
-        Row2("Установлена", app.updater.currentVersion)
-        st.panelVersion?.let { Row2("Версия панели", it) }
-        Row2("Скрипты установки", scripts)
+        Text(localizedUiText("Обновление"), fontWeight = FontWeight.SemiBold, color = Pal.accent2)
+        Row2(localizedUiText("Установлена"), app.updater.currentVersion)
+        st.panelVersion?.let { Row2(localizedUiText("Версия панели"), it) }
+        Row2(localizedUiText("Скрипты установки"), localizedUiText(scripts))
         when {
-            st.available != null -> Text("Доступна версия ${st.available!!.versionName} (${st.source?.label})", color = Pal.ok, fontWeight = FontWeight.Medium)
-            st.checkedAt > 0 -> Muted("Установлена последняя версия (проверено ${ago(st.checkedAt)})")
-            else -> Muted("Обновления приходят из GitHub и из панели VPS Router.")
+            st.available != null -> Text(localizedUiTextFormat("Доступна версия \${st.available!!.versionName} (\${st.source?.label})", st.available!!.versionName, st.source?.label.orEmpty()), color = Pal.ok, fontWeight = FontWeight.Medium)
+            st.checkedAt > 0 -> Muted(localizedUiTextFormat("Установлена последняя версия (проверено \${ago(st.checkedAt)})", ago(st.checkedAt)))
+            else -> Muted(localizedUiText("Обновления приходят из GitHub и из панели VPS Router."))
         }
         // Итог последней проверки по каждому источнику — видно, почему обновления нет.
         st.notes.forEach { Muted(it) }
         UpdateProgress(st.progress, st.error)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-            if (st.available != null) Button(enabled = st.progress == null, onClick = install) { Text("Обновить") }
+            if (st.available != null) Button(enabled = st.progress == null, onClick = install) { Text(localizedUiText("Обновить")) }
             OutlinedButton(enabled = !checking, onClick = {
                 scope.launch {
                     checking = true
@@ -117,8 +117,8 @@ fun UpdateSection() {
                     val a = app.updater.state.value.available
                     ctx.toast(if (a != null) "Найдена версия ${a.versionName}" else "Обновлений нет — подробности под кнопкой")
                 }
-            }) { Text(if (checking) "Проверка…" else "Проверить") }
-            if (scripts != "встроенные в приложение") TextButton(onClick = { ScriptStore.reset(ctx); scripts = ScriptStore.source(ctx) }) { Text("Встроенные") }
+            }) { Text(if (checking) localizedUiText("Проверка…") else localizedUiText("Проверить")) }
+            if (scripts != "встроенные в приложение") TextButton(onClick = { ScriptStore.reset(ctx); scripts = ScriptStore.source(ctx) }) { Text(localizedUiText("Встроенные")) }
         }
     }
 }

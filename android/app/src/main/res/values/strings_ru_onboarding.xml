@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_onboarding_69f97495c1" translatable="false">.conf или .json из мессенджера или почты</string>
+ <string name="cat_onboarding_2467b4dba4" translatable="false">VPS по SSH</string>
+ <string name="cat_onboarding_1c5ae6b35b" translatable="false">Вход по адресу или QR — подтянутся конфиги всех устройств</string>
+ <string name="cat_onboarding_e866622caf" translatable="false">Добавить сервер</string>
+ <string name="cat_onboarding_f9a7b6b5f1" translatable="false">Добро пожаловать в VPS Router</string>
+ <string name="cat_onboarding_b68e812fd5" translatable="false">Настроить VPS с нуля с помощью мастера</string>
+ <string name="cat_onboarding_3643a3bf7c" translatable="false">Панель VPS Router</string>
+ <string name="cat_onboarding_d25ca82eca" translatable="false">Подключить существующий сервер</string>
+ <string name="cat_onboarding_35716d53aa" translatable="false">Пропустить</string>
+ <string name="cat_onboarding_41374cc2c1" translatable="false">Простой VPN-клиент для вашей инфраструктуры. Подключитесь к готовому серверу или настройте новый — приложение сделает всё по SSH.</string>
+ <string name="cat_onboarding_d966a0bb68" translatable="false">Сервер уже настроен — добавить доступ и клиентов</string>
+ <string name="cat_onboarding_9cd88c358d" translatable="false">Сканировать QR</string>
+ <string name="cat_onboarding_ec891a8499" translatable="false">Скопируйте ссылку панели, vless://, ss://, подписку или JSON — и нажмите сюда</string>
+ <string name="cat_onboarding_c3a06ccfb3" translatable="false">Создать новый сервер</string>
+ <string name="cat_onboarding_480493921d" translatable="false">Ссылка из буфера обмена</string>
+ <string name="cat_onboarding_5f7e346328" translatable="false">Ссылка, конфиг AmneziaWG / WireGuard или QR панели</string>
+ <string name="cat_onboarding_4baccfc740" translatable="false">У меня уже есть VPS Router или настроенный VPS</string>
+ <string name="cat_onboarding_3184c9d36f" translatable="false">Файл конфигурации</string>
+</resources>

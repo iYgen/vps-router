@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_settings_206816a4ef" translatable="false">Android включает его системно: в настройках VPN откройте шестерёнку у «VPS Router» и включите «Постоянная VPN» и «Блокировать подключения без VPN». Тогда при обрыве туннеля трафик не уйдёт мимо него.</string>
+ <string name="cat_settings_b80a929efb" translatable="false">DNS, серверы, ретрансляторы, панель</string>
+ <string name="cat_settings_9f22bbfc3e" translatable="false">DNS-серверы</string>
+ <string name="cat_settings_2671664c7b" translatable="false">Автовыбор протокола</string>
+ <string name="cat_settings_741870459d" translatable="false">Автоматически</string>
+ <string name="cat_settings_7873ddf0c5" translatable="false">Автоподключение</string>
+ <string name="cat_settings_27da33eb75" translatable="false">Без этого пароля копию не восстановить.</string>
+ <string name="cat_settings_981623093c" translatable="false">Блокировать интернет, если VPN отключился</string>
+ <string name="cat_settings_97c248cbe0" translatable="false">Версия</string>
+ <string name="cat_settings_29f3b29df0" translatable="false">Восстановить</string>
+ <string name="cat_settings_8bde9383d7" translatable="false">Восстановить из копии</string>
+ <string name="cat_settings_725ceea15e" translatable="false">Восстановлено из резервной копии</string>
+ <string name="cat_settings_13043a6d21" translatable="false">Входящая и исходящая скорость VPN в строке состояния</string>
+ <string name="cat_settings_2e31dae95f" translatable="false">Выбрать файл</string>
+ <string name="cat_settings_39c9315cb6" translatable="false">Данные восстановлены</string>
+ <string name="cat_settings_d6096b2f64" translatable="false">Если прямые типы заблокированы (мобильная сеть), автовыбор переходит на вход через CDN. Трафик через CDN платный</string>
+ <string name="cat_settings_597e6752ab" translatable="false">Если тип соединения заблокирован или «замораживается», перейти на следующий тип того же сервера</string>
+ <string name="cat_settings_67ade741ae" translatable="false">Журнал</string>
+ <string name="cat_settings_38c35962c5" translatable="false">Журнал VPS Router</string>
+ <string name="cat_settings_9775462caf" translatable="false">Журнал пуст. Здесь появятся подключения, вход в панель и операции на серверах.</string>
+ <string name="cat_settings_4ae50d3073" translatable="false">Закрыть</string>
+ <string name="cat_settings_9751697c4b" translatable="false">Из конфигурации туннеля</string>
+ <string name="cat_settings_911e40889f" translatable="false">Инфраструктура</string>
+ <string name="cat_settings_a704e86db4" translatable="false">Какие разрешения выданы, что хранится и куда приложение подключается</string>
+ <string name="cat_settings_d84c192db0" translatable="false">Маршрутизация</string>
+ <string name="cat_settings_80c7fd5502" translatable="false">Найдено проблем: $fails</string>
+ <string name="cat_settings_7f17c7c62a" translatable="false">Настройки</string>
+ <string name="cat_settings_255daa3e5c" translatable="false">Не подключена</string>
+ <string name="cat_settings_6d02ec2feb" translatable="false">Не удалось прочитать файл</string>
+ <string name="cat_settings_4314e06cd3" translatable="false">Не удалось сохранить: %1$s</string>
+ <string name="cat_settings_3664f9f49f" translatable="false">Недоступна — автономный режим</string>
+ <string name="cat_settings_b4bcd45b7f" translatable="false">Нужен код 2FA</string>
+ <string name="cat_settings_b9c9ff652d" translatable="false">О приложении</string>
+ <string name="cat_settings_3df3166616" translatable="false">Онлайн · %1$s</string>
+ <string name="cat_settings_2ab99ff7fb" translatable="false">От 1000 до 1500</string>
+ <string name="cat_settings_c75eb7b37b" translatable="false">Откройте Настройки → Сеть → VPN</string>
+ <string name="cat_settings_0e40178423" translatable="false">Открыть настройки VPN</string>
+ <string name="cat_settings_0ec753be8d" translatable="false">Отмена</string>
+ <string name="cat_settings_98b2073ed1" translatable="false">Очистить</string>
+ <string name="cat_settings_72aecd9ad8" translatable="false">Ошибка</string>
+ <string name="cat_settings_940a024355" translatable="false">Панель VPS Router</string>
+ <string name="cat_settings_14f7c63cc1" translatable="false">Пароль</string>
+ <string name="cat_settings_82476e934d" translatable="false">Пароль для копии</string>
+ <string name="cat_settings_c39e27d0b1" translatable="false">Повторите пароль</string>
+ <string name="cat_settings_9e506acb19" translatable="false">Повторить</string>
+ <string name="cat_settings_99ce26e806" translatable="false">Поделиться</string>
+ <string name="cat_settings_79e350f743" translatable="false">Подключение</string>
+ <string name="cat_settings_40b27edf9a" translatable="false">Подключение…</string>
+ <string name="cat_settings_af4bc8c6ea" translatable="false">Права и данные</string>
+ <string name="cat_settings_28fac8f912" translatable="false">При запуске приложения подключать последний туннель</string>
+ <string name="cat_settings_549723fdc0" translatable="false">Проблем не найдено</string>
+ <string name="cat_settings_6a6e285aee" translatable="false">Проверить соединение</string>
+ <string name="cat_settings_457969b009" translatable="false">Проверка</string>
+ <string name="cat_settings_810c6b90d8" translatable="false">Проверка соединения</string>
+ <string name="cat_settings_2a2178e491" translatable="false">Проверяем DNS, серверы и панель…</string>
+ <string name="cat_settings_167972c667" translatable="false">Профиль устройства и маршруты панели</string>
+ <string name="cat_settings_549ffd069f" translatable="false">Пусто — автоматически. Уменьшите (1280–1380), если сайты открываются частично или зависают загрузки — так бывает в мобильных сетях.</string>
+ <string name="cat_settings_9fe0989819" translatable="false">Пусто — использовать DNS из конфигурации. Для туннелей панели VPS Router лучше оставить пустым: маршруты по доменам работают через DNS панели.</string>
+ <string name="cat_settings_72f931bda2" translatable="false">Резервная копия</string>
+ <string name="cat_settings_a2569c1e10" translatable="false">Резервная копия сохранена</string>
+ <string name="cat_settings_2afbb467d5" translatable="false">Резервный вход через CDN</string>
+ <string name="cat_settings_bc07981170" translatable="false">Скорость у камеры</string>
+ <string name="cat_settings_e7efb48d2a" translatable="false">События подключения и операций на серверах</string>
+ <string name="cat_settings_4864057d62" translatable="false">Сохранить</string>
+ <string name="cat_settings_ad44ea07f9" translatable="false">Текущие туннели, серверы и настройки будут заменены данными из копии.</string>
+ <string name="cat_settings_57bac792a6" translatable="false">Туннелей / серверов</string>
+ <string name="cat_settings_57173edbb6" translatable="false">Туннели, свои серверы (с SSH-ключами), панель и настройки — в одном файле, зашифрованном вашим паролем.</string>
+ <string name="cat_settings_1e6bedf4d0" translatable="false">Через запятую</string>
+ <string name="cat_settings_9a315ae86a" translatable="false">Что сделать: $it</string>
+ <string name="cat_settings_116465c52e" translatable="false">Ядра</string>
+</resources>

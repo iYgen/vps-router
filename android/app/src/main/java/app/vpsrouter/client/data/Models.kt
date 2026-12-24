@@ -164,6 +164,10 @@ enum class RouteMode { ALL, EXCLUDE_APPS, ONLY_APPS }
 
 @Serializable
 data class AppSettings(
+    /** UI language: ru, en, or zh. */
+    val languageCode: String = "ru",
+    /** Set after the first-run language prompt or a manual language change. */
+    val languageChosen: Boolean = false,
     val onboarded: Boolean = false,
     /** «Ускорение»: BBR + fq на серверах (панели и своих по SSH). */
     val netBoost: Boolean = false,

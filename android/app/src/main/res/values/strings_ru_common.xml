@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_common_fe376959c9" translatable="false">$b Б</string>
+ <string name="cat_common_c0e2756870" translatable="false">$s с назад</string>
+ <string name="cat_common_3ce17d7c19" translatable="false">%1$s ч назад</string>
+ <string name="cat_common_58827d2d43" translatable="false">%1$s мин назад</string>
+ <string name="cat_common_064001b070" translatable="false">%1$s д назад</string>
+ <string name="cat_common_22312b04dd" translatable="false">%.1f КБ</string>
+ <string name="cat_common_79e8d998c6" translatable="false">%.1f МБ</string>
+ <string name="cat_common_e5efdab449" translatable="false">%.2f ГБ</string>
+ <string name="cat_common_ef05d57959" translatable="false">Готово</string>
+ <string name="cat_common_a7a4033657" translatable="false">Закрыть</string>
+ <string name="cat_common_ae8ace1e35" translatable="false">Конфиг слишком большой для QR — используйте «Поделиться»</string>
+ <string name="cat_common_a21331de8e" translatable="false">Нет приложения для этой ссылки — скопируйте её в v2rayNG / Hiddify / Happ</string>
+ <string name="cat_common_8fbe9b75cb" translatable="false">Отмена</string>
+ <string name="cat_common_8501a65c68" translatable="false">Пересылка:</string>
+ <string name="cat_common_f9c2f5274d" translatable="false">Сканируется приложениями AmneziaWG / AmneziaVPN / v2rayNG</string>
+ <string name="cat_common_d2d08c715e" translatable="false">Скопировано</string>
+ <string name="cat_common_be99b13612" translatable="false">Удалить</string>
+ <string name="cat_common_dfb2b45534" translatable="false">никогда</string>
+ <string name="cat_common_556f1e91d5" translatable="false">только что</string>
+</resources>

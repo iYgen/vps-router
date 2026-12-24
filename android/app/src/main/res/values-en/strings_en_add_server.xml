@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_add_server_9b9a4ab28b">%1$s: headers are encrypted, S1–S4 padding %1$s/%1$s/%1$s/%1$s, Jc=%1$s, first packet resembles a DNS response. Connect with this app, AmneziaVPN 5.0.1.5+, or AmneziaWG 3.1.4+.</string>
+ <string name="cat_add_server_0e7b42f604">IP address or domain</string>
+ <string name="cat_add_server_0bef8bc0bf">Target IPv4 address</string>
+ <string name="cat_add_server_940941a590">UDP port</string>
+ <string name="cat_add_server_3494b3599a">AmneziaWG VPN server</string>
+ <string name="cat_add_server_443658dd2a">A VPS with a public IP forwards ports to your main server (nftables DNAT, like relay-forward.sh in VPS Router). Encryption is end-to-end; no VPN software runs on the relay.</string>
+ <string name="cat_add_server_5433c9bf04">\nSign-in switched to SSH key</string>
+ <string name="cat_add_server_93e3dbe82b">git clone + deploy/bootstrap.sh. After installation, the setup link will open; then connect the panel from the Panel tab.</string>
+ <string name="cat_add_server_5520e44fa4">Panel address copied</string>
+ <string name="cat_add_server_b818a55e53">Running on server…</string>
+ <string name="cat_add_server_ef05d57959">Done</string>
+ <string name="cat_add_server_dc9450d2c2">Next</string>
+ <string name="cat_add_server_005fb625b7">For VPS Router, use the router entry ports (Settings → “Device connection protocols”): usually 443/tcp for VLESS+Reality and the AmneziaWG UDP port. Do not forward the relay’s SSH port.</string>
+ <string name="cat_add_server_3eb6e4688a">Panel domain (optional)</string>
+ <string name="cat_add_server_ef31b2c0b2">SSH access</string>
+ <string name="cat_add_server_48a568c314">Other server — enter IP manually</string>
+ <string name="cat_add_server_a7a4033657">Close</string>
+ <string name="cat_add_server_957e577ce2">First client name (this phone)</string>
+ <string name="cat_add_server_c2e313591c">To tunnels</string>
+ <string name="cat_add_server_4ab8a632f4">Key (OpenSSH / PEM)</string>
+ <string name="cat_add_server_1ecddf40bf">Copy</string>
+ <string name="cat_add_server_b8648edbfc">Where to forward traffic</string>
+ <string name="cat_add_server_e1f73e35ef">My AmneziaWG: %1$s (%1$s)</string>
+ <string name="cat_add_server_0918b4ba92">Name</string>
+ <string name="cat_add_server_e1b2e98883">Non-root: commands run through sudo (a sudo password or NOPASSWD is required).</string>
+ <string name="cat_add_server_03a077dd69">Invalid port</string>
+ <string name="cat_add_server_f64e21e9cd">New server · step %1$s of 3</string>
+ <string name="cat_add_server_a27b21aa25">A fresh Ubuntu/Debian/RHEL VPS is required. The installer will install PHP, nginx, and the panel code; the browser setup wizard will handle the heavy steps (sing-box, AmneziaWG, certificate).</string>
+ <string name="cat_add_server_9b126710ba">Open setup wizard</string>
+ <string name="cat_add_server_3643a3bf7c">VPS Router panel</string>
+ <string name="cat_add_server_cb1a2074b3">Password</string>
+ <string name="cat_add_server_abbf1ffc6a">Go to panel</string>
+ <string name="cat_add_server_1d4abb6dc3">Connection established</string>
+ <string name="cat_add_server_2a5c42af7c">User</string>
+ <string name="cat_add_server_90947197f8">Port</string>
+ <string name="cat_add_server_bf941c42d8">Ports</string>
+ <string name="cat_add_server_57e72b5372">After the wizard, sign in to the panel from the Panel tab.</string>
+ <string name="cat_add_server_39d67617cb">Install AmneziaWG on this VPS and get a tunnel to your phone right away. Like the AmneziaVPN app, but without a panel.</string>
+ <string name="cat_add_server_fc8c758ee6">Private key</string>
+ <string name="cat_add_server_d6d828dc88">Check connection</string>
+ <string name="cat_add_server_510df62b8d">Relay (for allowlists)</string>
+ <string name="cat_add_server_c8ef877372">Relay forwards %1$s → $targetIp.</string>
+ <string name="cat_add_server_dd56777a23">You can choose the role later in the server card.</string>
+ <string name="cat_add_server_21ce36c65f">Regenerate</string>
+ <string name="cat_add_server_e787406bed">Create an SSH key and use it to sign in (the root password will not be stored)</string>
+ <string name="cat_add_server_28575000be">Find the setup link in the log above.</string>
+ <string name="cat_add_server_43a9ecd421">Save access only</string>
+ <string name="cat_add_server_79bae67314">Copies of this server’s tunnels “via relay” have been added.</string>
+ <string name="cat_add_server_fe4aaf13c9">Tunnel added to the Tunnels tab. Open UDP %1$s in your hosting provider’s external firewall, if present.</string>
+ <string name="cat_add_server_71612f1331">Enter at least one port</string>
+ <string name="cat_add_server_b7cd6fae08">Install</string>
+ <string name="cat_add_server_f5fd89874d">Install VPS Router panel</string>
+ <string name="cat_add_server_55709fb3c8">Target must be an IPv4 address</string>
+ <string name="cat_add_server_404b0d15d1">What should be done on the server?</string>
+ <string name="cat_add_server_dfe1653ab1">To route through it, open the tunnel → “Via relay…”, or add the relay address as a backup panel address.</string>
+ <string name="cat_add_server_d4baa97cab">empty = by IP</string>
+</resources>

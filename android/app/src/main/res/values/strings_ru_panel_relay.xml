@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="cat_panel_relay_031c246782" translatable="false">, добавлено туннелей: $imported</string>
+ <string name="cat_panel_relay_0e7b42f604" translatable="false">IP или домен</string>
+ <string name="cat_panel_relay_2c30a4e36b" translatable="false">SSH-порт</string>
+ <string name="cat_panel_relay_2af47fa5e0" translatable="false">В панели нет роутеров — обновите список на вкладке «Серверы».</string>
+ <string name="cat_panel_relay_176e44dd22" translatable="false">Выполняется…</string>
+ <string name="cat_panel_relay_ef05d57959" translatable="false">Готово</string>
+ <string name="cat_panel_relay_ce8d754cd6" translatable="false">Готово: ретранслятор настроен</string>
+ <string name="cat_panel_relay_b847c69f59" translatable="false">Куда пересылать (роутер)</string>
+ <string name="cat_panel_relay_0918b4ba92" translatable="false">Название</string>
+ <string name="cat_panel_relay_d22cf64631" translatable="false">Не забудьте открыть пересылаемые порты во внешнем файрволе облака ретранслятора.</string>
+ <string name="cat_panel_relay_d67a3d2443" translatable="false">Панель не подключена</string>
+ <string name="cat_panel_relay_761b074a58" translatable="false">Пароль SSH</string>
+ <string name="cat_panel_relay_3983055369" translatable="false">Пароль передаётся панели один раз: она создаст свой SSH-ключ и дальше ходит по ключу. Пароль нигде не сохраняется.</string>
+ <string name="cat_panel_relay_0d63f4c0ce" translatable="false">Пересылка не настроена — см. журнал</string>
+ <string name="cat_panel_relay_2a5c42af7c" translatable="false">Пользователь</string>
+ <string name="cat_panel_relay_3238d3a4de" translatable="false">Ретранслятор через панель</string>
+ <string name="cat_panel_relay_c5354833f2" translatable="false">Создать и настроить</string>
+ <string name="cat_panel_relay_71d6cb294c" translatable="false">Узел-ретранслятор (VPS с «белым» IP)</string>
+ <string name="cat_panel_relay_95f3d6c296" translatable="false">→ Настраиваю пересылку (relay-forward.sh), это может занять минуту…</string>
+ <string name="cat_panel_relay_8a7e4cb5a1" translatable="false">→ Панель входит по паролю и ставит свой SSH-ключ</string>
+ <string name="cat_panel_relay_99de55291c" translatable="false">→ Создаю связь ретранслятор → роутер</string>
+ <string name="cat_panel_relay_0cef901f06" translatable="false">→ Создаю узел «$name» в панели</string>
+</resources>
